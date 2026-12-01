@@ -14,6 +14,7 @@ import (
 	"io"
 	"os"
 	"os/exec"
+	"path/filepath"
 	"regexp"
 	"strings"
 
@@ -128,6 +129,37 @@ func textFromPDF(ctx context.Context, path string) (string, error) {
 	return normalize(string(out)), nil
 }
 
+// isPDFFile se fie aux premiers octets, pas à l'extension donnée au fichier.
+func isPDFFile(path string) bool {
+	f, err := os.Open(path)
+	if err != nil {
+		return false
+	}
+	defer f.Close()
+	header := make([]byte, 5)
+	_, err = io.ReadFull(f, header)
+	return err == nil && string(header) == "%PDF-"
+}
+
+// lastSealedPDF rend la plus récente copie PDF déjà scellée d'une adresse, si
+// le fichier est toujours présent dans l'archive.
+func lastSealedPDF(ctx context.Context, pool *pgxpool.Pool, root, url string) (*archive.Fetched, string, error) {
+	var id int64
+	var key, date string
+	if err := pool.QueryRow(ctx, `
+		SELECT d.id, d.storage_key, to_char(r.fetched_at, 'YYYY-MM-DD')
+		  FROM raw.retrieval r JOIN raw.document d ON d.id = r.document_id
+		 WHERE r.url = $1 AND d.content_type = 'application/pdf'
+		 ORDER BY r.fetched_at DESC LIMIT 1`, url).Scan(&id, &key, &date); err != nil {
+		return nil, "", err
+	}
+	path := filepath.Join(root, key)
+	if !isPDFFile(path) {
+		return nil, "", fmt.Errorf("fichier absent ou illisible : %s", path)
+	}
+	return &archive.Fetched{DocumentID: id, Path: path}, date, nil
+}
+
 func nullable(s string) any {
 	if s == "" {
 		return nil
@@ -229,6 +261,18 @@ func IngestFacts(ctx context.Context, pool *pgxpool.Pool, arch *archive.Archive)
 					if err != nil {
 						return nil, fmt.Errorf("%s : %w", f.ID, err)
 					}
+					// Un document retiré de son adresse peut être remplacé par
+					// une page d'accueil servie avec un code 200 : la preuve est
+					// alors la dernière copie PDF scellée de cette adresse, et
+					// le chargement le dit.
+					if ext == ".pdf" && !isPDFFile(d.Path) {
+						sealed, date, err := lastSealedPDF(ctx, pool, arch.Root, f.URL)
+						if err != nil {
+							return nil, fmt.Errorf("%s : %s ne sert plus de PDF et aucune copie scellée n'est disponible : %w", f.ID, f.URL, err)
+						}
+						fmt.Printf("  %s : adresse sans PDF, copie scellée du %s relue — %s\n", f.ID, date, f.URL)
+						d = sealed
+					}
 					docs[f.URL] = d.DocumentID
 					// Certains registres officiels (le registre public du Conseil de
 					// l'UE, par exemple) servent un PDF sans extension .pdf dans
@@ -244,7 +288,7 @@ func IngestFacts(ctx context.Context, pool *pgxpool.Pool, arch *archive.Archive)
 					isPDF := ext == ".pdf" || (err == nil && string(header) == "%PDF-")
 					if isPDF {
 						if docTexts[f.URL], err = textFromPDF(ctx, d.Path); err != nil {
-							return nil, err
+							return nil, fmt.Errorf("%s : %s : %w", f.ID, f.URL, err)
 						}
 					} else {
 						b, err := os.ReadFile(d.Path)

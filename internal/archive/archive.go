@@ -698,15 +698,20 @@ func (a *Archive) StartRun(ctx context.Context, sourceID int64, version string) 
 	return id, err
 }
 
-// EndRun referme une exécution. Deux pièges l'ont laissée « RUNNING » pour
-// toujours : un statut hors de la contrainte de raw.fetch_run (« OK » au lieu
-// de « SUCCESS », europe-1940) et un contexte déjà annulé par Ctrl-C ou un
-// délai, alors que c'est précisément alors qu'on referme l'exécution en
-// échec. L'écriture se fait donc sur un contexte détaché de l'annulation, et
-// une erreur n'est plus avalée en silence.
+// EndRun referme une exécution. Trois pièges l'ont laissée « RUNNING » pour
+// toujours : des statistiques absentes (nil, le cas de tout échec) refusées
+// par la colonne NOT NULL ; un statut hors de la contrainte de raw.fetch_run
+// (« OK » au lieu de « SUCCESS », europe-1940) ; un contexte déjà annulé par
+// Ctrl-C ou un délai, alors que c'est précisément alors qu'on referme
+// l'exécution en échec. Les statistiques absentes valent donc un objet vide,
+// l'écriture se fait sur un contexte détaché de l'annulation, et une erreur
+// n'est plus avalée en silence.
 func (a *Archive) EndRun(ctx context.Context, runID int64, status string, stats map[string]any, errMsg string) {
 	ctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), 10*time.Second)
 	defer cancel()
+	if stats == nil {
+		stats = map[string]any{}
+	}
 	if _, err := a.Pool.Exec(ctx, `
 		UPDATE raw.fetch_run SET finished_at = now(), status = $2, stats = $3, error = NULLIF($4,'')
 		WHERE id = $1`, runID, status, stats, errMsg); err != nil {

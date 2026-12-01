@@ -42,14 +42,14 @@ const rneBase = "https://static.data.gouv.fr/resources/repertoire-national-des-e
 var rneFiles = []struct {
 	url, mandateType, communeColumn, constituencyColumn, labelColumn string
 }{
-	{rneBase + "20260811-155100/elus-maire-mai.csv", "MAIRE", "Code de la commune", "", ""},
-	{rneBase + "20260811-154802/elus-conseiller-municipal-cm.csv", "CONSEILLER_MUNICIPAL", "Code de la commune", "", ""},
-	{rneBase + "20260811-154854/elus-conseiller-communautaire-epci.csv", "CONSEILLER_COMMUNAUTAIRE", "", "N° SIREN", "Libellé de l'EPCI"},
-	{rneBase + "20260811-154909/elus-conseiller-departemental-cd.csv", "CONSEILLER_DEPARTEMENTAL", "", "Code du canton", ""},
-	{rneBase + "20260811-154932/elus-conseiller-regional-cr.csv", "CONSEILLER_REGIONAL", "", "Code de la région", ""},
-	{rneBase + "20260811-155016/elus-senateur-sen.csv", "SENATEUR", "", "Code du département", ""},
-	{rneBase + "20260811-155035/elus-depute-dep.csv", "DEPUTE", "", "Code de la circonscription législative", ""},
-	{rneBase + "20260811-155000/elus-representant-parlement-europeen-rpe.csv", "DEPUTE_EUROPEEN", "", "", ""},
+	{rneBase + "20261120-104746/elus-maire-mai.csv", "MAIRE", "Code de la commune", "", ""},
+	{rneBase + "20261120-105204/elus-conseiller-municipal-cm.csv", "CONSEILLER_MUNICIPAL", "Code de la commune", "", ""},
+	{rneBase + "20261120-104541/elus-conseiller-communautaire-epci.csv", "CONSEILLER_COMMUNAUTAIRE", "", "N° SIREN", "Libellé de l'EPCI"},
+	{rneBase + "20261120-104558/elus-conseiller-departemental-cd.csv", "CONSEILLER_DEPARTEMENTAL", "", "Code du canton", ""},
+	{rneBase + "20261120-104618/elus-conseiller-regional-cr.csv", "CONSEILLER_REGIONAL", "", "Code de la région", ""},
+	{rneBase + "20261120-104706/elus-senateur-sen.csv", "SENATEUR", "", "Code du département", ""},
+	{rneBase + "20261120-104722/elus-depute-dep.csv", "DEPUTE", "", "Code de la circonscription législative", ""},
+	{rneBase + "20261120-104651/elus-representant-parlement-europeen-rpe.csv", "DEPUTE_EUROPEEN", "", "", ""},
 }
 
 func IngestRNE(ctx context.Context, pool *pgxpool.Pool, arch *archive.Archive) error {
