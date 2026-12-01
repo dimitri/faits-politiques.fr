@@ -344,17 +344,20 @@ func toleranceAuxPannes(opts []pipeline.Options) pipeline.Options {
 }
 
 // concurrenceDuPool : la taille du pool Postgres que contexte doit ouvrir —
-// au moins 4 (le défaut historique de store.Open, jamais réduit), mais
-// élargi si -j demande plus de front que ça. Sans cet ajustement, -j restait
-// sans effet réel au-delà de 4 : reg.Executer lance bien plus de goroutines,
-// mais elles font toutes la queue pour la même poignée de 4 connexions —
-// exactement le défaut qu'actualiserMatviews (plus bas) corrige déjà pour
-// son propre pool, jamais recopié ici jusqu'à présent.
+// une connexion par étape menée de front, plus douze, avec un plancher de
+// quatre étapes. Une connexion par étape ne suffit pas : une étape tient une
+// transaction ouverte et en demande une seconde pour enregistrer ses
+// téléchargements, et la copie intégrale du Journal officiel
+// (jorf.CopierArchive) en tient quatre à la fois. Avec un pool égal à -j,
+// « ingest full -j 4 » s'est figé le 1er décembre 2026 : trois flux COPY sur
+// quatre ouverts, le quatrième et tous les téléchargements attendant une
+// connexion qu'aucun détenteur ne pouvait rendre.
 func concurrenceDuPool(opts []pipeline.Options) int32 {
-	if len(opts) > 0 && int32(opts[0].Concurrency) > 4 {
-		return int32(opts[0].Concurrency)
+	etapes := int32(4)
+	if len(opts) > 0 && int32(opts[0].Concurrency) > etapes {
+		etapes = int32(opts[0].Concurrency)
 	}
-	return 4
+	return etapes + 12
 }
 
 // contexte : ce que chaque point d'entrée (RunAll/RunSource/RunCategorie)
