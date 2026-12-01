@@ -139,3 +139,6 @@ de ces chiffres comme un positionnement idéologique.
   les appartenances terminées : la base de comptage du 10 novembre n'est pas documentée. Seule
   la correspondance parti → groupe est recoupée ici, pas les effectifs. Aucun changement de
   méthode.
+- **v1.3 — 1er décembre 2026.** Même recoupement avec la publication du 28 novembre (25 962
+  votes, dernier scrutin le 26 novembre) : les 81 élus en cours de mandat et les six
+  correspondances sont identiques à la v1.2. Aucun changement de méthode.
