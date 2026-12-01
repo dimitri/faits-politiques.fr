@@ -163,6 +163,7 @@ var families = []*Family{
 		Intro: "Collectivités, logement, outre-mer, agriculture, climat et eau.",
 		Cofog: []string{"GF06", "GF05"}, Topics: []*Topic{
 			{ID: "collectivites", Name: "Collectivités", Doc: "collectivites-donnees", Pages: []LinkPage{{"Budgets et cartes des collectivités", "collectivites/"}}},
+			{ID: "tva-collectivites", Name: "La TVA des collectivités", Doc: "tva-collectivites-donnees", Pages: []LinkPage{{"Budgets et cartes des collectivités", "collectivites/"}}},
 			{ID: "logement", Name: "Logement et territoires", Doc: "logement-territoires-donnees"},
 			{ID: "outre-mer", Name: "Outre-mer", Doc: "outre-mer-donnees"},
 			{ID: "agriculture", Name: "Agriculture et alimentation", Doc: "agriculture-donnees", Pages: []LinkPage{{"Agriculture et alimentation, en graphiques", "agriculture/"}}},

@@ -57,6 +57,7 @@ var ofglAggregates = map[string]string{
 	"Dotation globale de fonctionnement": "ofgl.dgf_par_hab",
 	"Recettes totales":                   "ofgl.recettes_totales_par_hab",
 	"Impôts et taxes":                    "ofgl.impots_taxes_par_hab",
+	"TVA":                                "ofgl.tva_par_hab",
 }
 
 func ofglURL(fiscalYear int) string {

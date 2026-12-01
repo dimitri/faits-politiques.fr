@@ -367,6 +367,14 @@ var checks = []check{
 		min:   7,
 	},
 	{
+		// docs/tva-collectivites-donnees.md : la fraction de TVA des trois
+		// niveaux au-dessus des communes.
+		name: "la fraction de TVA des collectivités est chargée pour les régions, départements et groupements",
+		query: `SELECT count(DISTINCT niveau) FROM core.collectivite_budget
+		         WHERE indicator_code = 'ofgl.tva_par_hab' AND montant > 0`,
+		min: 3,
+	},
+	{
 		name: "les mandats locaux sont chargés, tous niveaux",
 		query: `SELECT count(DISTINCT mandate_type) FROM core.mandate
 		         WHERE mandate_type IN ('MAIRE','CONSEILLER_MUNICIPAL','CONSEILLER_COMMUNAUTAIRE',
