@@ -662,7 +662,7 @@ func normalizeMandates(ctx context.Context, pool *pgxpool.Pool,
 	// chevauchement, c'est le mandat le plus ancien qui est conserve. Un refus
 	// est une anomalie de source, signalee par l'absence, jamais comblee.
 	sort.Slice(mandates, func(i, j int) bool {
-		return mandates[i].DateDebut.String() < mandates[j].DateDebut.String()
+		return mandateBefore(mandates[i], mandates[j])
 	})
 
 	ends := patchOverlaps(mandates, personByUID)
@@ -717,7 +717,23 @@ func normalizeMandates(ctx context.Context, pool *pgxpool.Pool,
 	return nMandates + nAffiliations, nil
 }
 
-// mandateRow/affiliationRow : une ligne prête pour la table temporaire de
+// mandateBefore ordonne les mandats par date de début, et départage sans
+// dépendre de l'ordre de lecture : à même début, le mandat encore ouvert
+// d'abord (il dit la situation présente), puis le plus court. La source publie
+// par exemple deux mandats de député ouverts le 20 juin 2012 pour qui est
+// entré au Gouvernement puis a repris son siège : le plus long, placé premier,
+// échappait à patchOverlaps et faisait rejeter le mandat de 2017.
+func mandateBefore(a, b mandate) bool {
+	if x, y := a.DateDebut.String(), b.DateDebut.String(); x != y {
+		return x < y
+	}
+	if x, y := a.DateFin.String(), b.DateFin.String(); x != y {
+		return x == "" || (y != "" && x < y)
+	}
+	return a.UID.String() < b.UID.String()
+}
+
+// mandateRow/affiliationRow :une ligne prête pour la table temporaire de
 // son lot — mêmes colonnes que l'INSERT qu'applyMandat faisait une par une
 // avant ce lot, jamais recalculées.
 type mandateRow struct {
