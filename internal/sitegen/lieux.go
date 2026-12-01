@@ -475,7 +475,7 @@ func (r *Resolver) locateTerms(p *Person) {
 	if len(p.Terms) == 0 {
 		return
 	}
-	m := p.Terms[0]
+	m, _ := currentTerm(p.Terms)
 	p.Term = labelTerm(m.Type)
 	if m.Type == "MINISTRE" && m.Role != "" {
 		p.Term = m.Role

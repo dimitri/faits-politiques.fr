@@ -22,8 +22,8 @@ var SourceRNE = archive.Source{
 	ReuseClass:  "OPEN",
 	Attribution: "Source : Répertoire national des élus, ministère de l'Intérieur",
 	Cadence:     "trimestrielle",
-	Notes: "Ne contient AUCUNE nuance politique. Ne porte que la mandature en " +
-		"cours : aucune profondeur historique.",
+	Notes: "Ne contient AUCUNE nuance politique. Ne porte que les mandats en " +
+		"cours : un mandat qui en disparaît est conservé et marqué, sans date de fin.",
 }
 
 const rneBase = "https://static.data.gouv.fr/resources/repertoire-national-des-elus-1/"
@@ -71,8 +71,13 @@ func IngestRNE(ctx context.Context, pool *pgxpool.Pool, arch *archive.Archive) e
 	// d'un million d'allers-retours ; tout se fait donc en deux temps : un COPY
 	// des lignes brutes dans une table temporaire, puis des requêtes
 	// ensemblistes qui ne touchent la base qu'une fois chacune.
-	var lignes [][]any
+	var lignes, publications [][]any
 	for _, f := range rneFiles {
+		publie, err := rnePublicationDate(f.url)
+		if err != nil {
+			return fail(err)
+		}
+		publications = append(publications, []any{f.mandateType, publie})
 		fetched, err := arch.Fetch(ctx, srcID, runID, f.url, ".csv")
 		if err != nil {
 			return fail(err)
@@ -108,6 +113,9 @@ func IngestRNE(ctx context.Context, pool *pgxpool.Pool, arch *archive.Archive) e
 				nullIfEmpty(r["Date de naissance"]), debut, nullIfEmpty(r["Libellé de la fonction"]),
 				nullIfEmpty(r["Code de la catégorie socio-professionnelle"]),
 				nullIfEmpty(r["Libellé de la catégorie socio-professionnelle"]),
+				// Le début du mandat, distinct de celui de la fonction : c'est
+				// lui qui dit si l'élu a entamé un autre mandat.
+				firstNonEmpty(r["Date de début du mandat"], debut),
 			})
 		}
 		fmt.Printf("    %-26s %6d lignes\n", f.mandateType, len(recs))
@@ -123,29 +131,15 @@ func IngestRNE(ctx context.Context, pool *pgxpool.Pool, arch *archive.Archive) e
 		CREATE TEMP TABLE rne_in (
 		  mandate_type text, commune_code text, constituency text,
 		  nom text, prenom text, naissance date, debut date, fonction text,
-		  csp_code text, csp_libelle text
+		  csp_code text, csp_libelle text, debut_mandat date
 		) ON COMMIT DROP`); err != nil {
 		return fail(err)
 	}
 	if _, err := tx.CopyFrom(ctx, pgx.Identifier{"rne_in"},
 		[]string{"mandate_type", "commune_code", "constituency", "nom", "prenom",
-			"naissance", "debut", "fonction", "csp_code", "csp_libelle"},
+			"naissance", "debut", "fonction", "csp_code", "csp_libelle", "debut_mandat"},
 		pgx.CopyFromRows(lignes)); err != nil {
 		return fail(fmt.Errorf("copie des élus : %w", err))
-	}
-
-	// Les élus de communes absentes du COG sont écartés, pas rattachés de force.
-	var outsideCOG int64
-	if err := tx.QueryRow(ctx, `
-		WITH d AS (
-		  DELETE FROM rne_in r
-		   WHERE r.commune_code IS NOT NULL
-		     AND NOT EXISTS (SELECT 1 FROM ref.commune c
-		                     WHERE c.code_insee = r.commune_code
-		                       AND c.cog_millesime = $1)
-		  RETURNING 1)
-		SELECT count(*) FROM d`, COGVintage).Scan(&outsideCOG); err != nil {
-		return fail(err)
 	}
 
 	// La clé naturelle : le RNE ne publie aucun identifiant d'élu. Elle est
@@ -159,28 +153,26 @@ func IngestRNE(ctx context.Context, pool *pgxpool.Pool, arch *archive.Archive) e
 		return fail(err)
 	}
 
-	// Les mandats parlementaires que le RNE aurait créés à tort restent
-	// wipés sans condition : un nettoyage historique étroit (voir plus bas
-	// pourquoi), pas le gros du volume de ce connecteur. Un mandat
-	// parlementaire porte l'institution qui l'a publié ; ceux que le RNE crée
-	// n'en portent aucune. Sans le `institution IS NULL`, cette suppression
-	// emportait les mandats de député de toute personne ayant aussi un mandat
-	// local — c'est-à-dire la plupart des députés : 1 419 mandats détruits d'un
-	// coup, dont l'histoire parlementaire remontant à 2002, remplacés par la
-	// version pauvre du RNE qui ne connaît que la date de début. Exactement ce
-	// que la règle « le RNE complète, il n'écrase pas » interdit, écrit trente
-	// lignes plus bas.
-	//
-	// Les cinq types locaux (MAIRE, CONSEILLER_*) ne sont PLUS wipés ici :
-	// voir le MERGE plus bas, qui les remplace — même besoin de « reconstruire,
-	// pas compléter » qu'exprimait le commentaire, mais sans détruire les
-	// 543 000 lignes à chaque passage pour ne rien changer.
-	if _, err := tx.Exec(ctx, `
-		DELETE FROM core.mandate m
-		 WHERE m.institution IS NULL
-		   AND m.mandate_type IN ('DEPUTE','SENATEUR','DEPUTE_EUROPEEN')
-		   AND EXISTS (SELECT 1 FROM core.person_identifier i
-		                WHERE i.person_id = m.person_id AND i.scheme = 'RNE')`); err != nil {
+	// Les élus de communes absentes du COG sont écartés, pas rattachés de force.
+	if _, err := tx.Exec(ctx, fmt.Sprintf(`
+		CREATE TEMP TABLE rne_hors_cog ON COMMIT DROP AS
+		  SELECT DISTINCT r.cle, r.mandate_type FROM rne_in r
+		   WHERE r.commune_code IS NOT NULL
+		     AND NOT EXISTS (SELECT 1 FROM ref.commune c
+		                     WHERE c.code_insee = r.commune_code
+		                       AND c.cog_millesime = %d)`, COGVintage)); err != nil {
+		return fail(err)
+	}
+	var outsideCOG int64
+	if err := tx.QueryRow(ctx, `
+		WITH d AS (
+		  DELETE FROM rne_in r
+		   WHERE r.commune_code IS NOT NULL
+		     AND NOT EXISTS (SELECT 1 FROM ref.commune c
+		                     WHERE c.code_insee = r.commune_code
+		                       AND c.cog_millesime = $1)
+		  RETURNING 1)
+		SELECT count(*) FROM d`, COGVintage).Scan(&outsideCOG); err != nil {
 		return fail(err)
 	}
 
@@ -248,104 +240,46 @@ func IngestRNE(ctx context.Context, pool *pgxpool.Pool, arch *archive.Archive) e
 		return fail(err)
 	}
 
-	// rne_in couvre HUIT types de mandat, pas seulement les cinq locaux : les
-	// fichiers sénateur/député/eurodéputé y versent aussi leurs lignes (voir
-	// rneFiles). Les deux groupes suivent des règles OPPOSÉES, donc deux
-	// requêtes distinctes plutôt qu'une seule :
-	//
-	//  - les CINQ TYPES LOCAUX (MAIRE, CONSEILLER_*) : le RNE en est la seule
-	//    source, un MERGE reconstruit fidèlement l'état courant (voir plus
-	//    bas).
-	//  - les TROIS TYPES NATIONAUX (DEPUTE, SENATEUR, DEPUTE_EUROPEEN) : le
-	//    RNE ne les publie qu'avec une date de début, quand l'Assemblée/le
-	//    Sénat/le Parlement européen publient aussi la date de FIN — une
-	//    donnée plus pauvre qui ne doit jamais écraser la plus riche. La
-	//    règle reste « le RNE complète, il n'écrase pas » : un INSERT qui ne
-	//    comble que les trous (NOT EXISTS sur un chevauchement de validité),
-	//    jamais un MERGE, qui matcherait sans distinguer la source.
-	nationalCount, err := tx.Exec(ctx, `
-		INSERT INTO core.mandate
-		  (person_id, mandate_type, commune_code, constituency, validity, role)
-		SELECT DISTINCT ON (p.person_id, r.mandate_type)
-		       p.person_id, r.mandate_type::core.mandate_type,
-		       r.commune_code, r.constituency,
-		       daterange(r.debut, NULL, '[)'), r.fonction
-		  FROM rne_in r JOIN rne_pers p USING (cle)
-		 WHERE r.mandate_type IN ('DEPUTE', 'SENATEUR', 'DEPUTE_EUROPEEN')
-		   AND NOT EXISTS (
-		         SELECT 1 FROM core.mandate m
-		          WHERE m.person_id = p.person_id
-		            AND m.mandate_type = r.mandate_type::core.mandate_type
-		            AND m.validity && daterange(r.debut, NULL, '[)'))
-		 ORDER BY p.person_id, r.mandate_type, r.debut`)
-	if err != nil {
-		return fail(fmt.Errorf("mandats nationaux : %w", err))
-	}
-
-	// MERGE plutôt que DELETE (543 000 lignes, les cinq types locaux) +
-	// INSERT : l'ancien DELETE détruisait la table entière de ce connecteur à
-	// CHAQUE millésime du RNE, changement ou non — le prix des triggers RI
-	// (core.evidence.mandate_id et core.nuance_assignment.mandate_id sont
-	// tous deux ON DELETE CASCADE) payé pour l'intégralité des élus locaux à
-	// chaque republication, même les 99% qui n'ont pas changé de mandat.
-	//
-	// mandate_rne_person_type_key (migration 0176) est l'index unique
-	// partiel qui rend ce MERGE possible : core.mandate n'a autrement aucune
-	// contrainte sur (person_id, mandate_type), à raison pour les mandats
-	// nationaux (plusieurs mandats de DEPUTE dans le temps) — mais le RNE
-	// n'en publie qu'un par élu et par fonction pour ces cinq types-là,
-	// exactement l'invariant que son propre DISTINCT ON exprimait déjà.
-	//
-	// mandate_local (une vue temporaire, pas core.mandate directement) :
-	// même raison que pour core.ballot (internal/senat/senat.go,
-	// internal/europe/europe.go) — cibler la table entière (617 000 lignes,
-	// tous types de mandat confondus) forcerait Postgres à visiter les
-	// mandats nationaux pour décider qu'il n'y a rien à en faire.
+	// Un mandat publié par personne et par type, le plus ancien s'il y en a
+	// plusieurs. La réconciliation (rne_mandats.go) conserve ce qui a disparu.
 	if _, err := tx.Exec(ctx, `
-		CREATE OR REPLACE TEMPORARY VIEW mandate_local AS
-		  SELECT * FROM core.mandate
-		   WHERE mandate_type IN ('MAIRE','CONSEILLER_MUNICIPAL','CONSEILLER_COMMUNAUTAIRE',
-		                           'CONSEILLER_DEPARTEMENTAL','CONSEILLER_REGIONAL')
-		  WITH LOCAL CHECK OPTION`); err != nil {
+		CREATE TEMP TABLE rne_src ON COMMIT DROP AS
+		  SELECT DISTINCT ON (p.person_id, r.mandate_type)
+		         p.person_id, r.mandate_type::core.mandate_type AS mandate_type,
+		         r.commune_code, r.constituency, r.debut, r.debut_mandat, r.fonction AS role
+		    FROM rne_in r JOIN rne_pers p USING (cle)
+		   ORDER BY p.person_id, r.mandate_type, r.debut;
+		CREATE INDEX ON rne_src (person_id, mandate_type);
+		CREATE TEMP TABLE rne_ecartes ON COMMIT DROP AS
+		  SELECT DISTINCT i.person_id, h.mandate_type::core.mandate_type AS mandate_type
+		    FROM rne_hors_cog h
+		    JOIN core.person_identifier i ON i.scheme = 'RNE' AND i.value = h.cle;
+		CREATE TEMP TABLE rne_publication (mandate_type core.mandate_type, publie date)
+		  ON COMMIT DROP;
+		ANALYZE rne_src`); err != nil {
 		return fail(err)
 	}
-	res, err := tx.Exec(ctx, `
-		WITH src AS (
-			SELECT DISTINCT ON (p.person_id, r.mandate_type)
-			       p.person_id, r.mandate_type::core.mandate_type AS mandate_type,
-			       r.commune_code, r.constituency,
-			       daterange(r.debut, NULL, '[)') AS validity, r.fonction AS role
-			  FROM rne_in r JOIN rne_pers p USING (cle)
-			 WHERE r.mandate_type IN ('MAIRE','CONSEILLER_MUNICIPAL','CONSEILLER_COMMUNAUTAIRE',
-			                           'CONSEILLER_DEPARTEMENTAL','CONSEILLER_REGIONAL')
-			 ORDER BY p.person_id, r.mandate_type, r.debut
-		)
-		MERGE INTO mandate_local AS tgt
-		USING src
-		ON tgt.person_id = src.person_id AND tgt.mandate_type = src.mandate_type
-		WHEN MATCHED AND (tgt.commune_code, tgt.constituency, tgt.validity, tgt.role)
-		                  IS DISTINCT FROM
-		                  (src.commune_code, src.constituency, src.validity, src.role) THEN
-		    UPDATE SET commune_code = src.commune_code, constituency = src.constituency,
-		               validity = src.validity, role = src.role
-		WHEN NOT MATCHED BY TARGET THEN
-		    INSERT (person_id, mandate_type, commune_code, constituency, validity, role)
-		    VALUES (src.person_id, src.mandate_type, src.commune_code, src.constituency,
-		            src.validity, src.role)
-		WHEN NOT MATCHED BY SOURCE THEN DELETE`)
+	if _, err := tx.CopyFrom(ctx, pgx.Identifier{"rne_publication"},
+		[]string{"mandate_type", "publie"}, pgx.CopyFromRows(publications)); err != nil {
+		return fail(fmt.Errorf("dates de publication : %w", err))
+	}
+	bilan, err := reconcileRNEMandates(ctx, tx)
 	if err != nil {
-		return fail(fmt.Errorf("fusion des mandats : %w", err))
+		return fail(fmt.Errorf("réconciliation des mandats : %w", err))
 	}
 
 	if err := tx.Commit(ctx); err != nil {
 		return fail(err)
 	}
-	mandates := res.RowsAffected() + nationalCount.RowsAffected()
 	arch.EndRun(ctx, runID, "SUCCESS", map[string]any{
-		"mandats": mandates, "reconciliees": reconciled, "hors_cog": outsideCOG}, "")
-	fmt.Printf("  RNE : %d mandats touchés (locaux fusionnés + nationaux comblés), "+
-		"%d personnes déjà connues reconnues, %d élus hors COG écartés\n",
-		mandates, reconciled, outsideCOG)
+		"mandats": bilan.Ajoutes + bilan.MisAJour, "ajoutes": bilan.Ajoutes,
+		"mis_a_jour": bilan.MisAJour, "repris": bilan.Repris,
+		"clos_nouveau_mandat": bilan.ClosNouveauMandat, "clos_absents": bilan.ClosAbsents,
+		"reconciliees": reconciled, "hors_cog": outsideCOG}, "")
+	fmt.Printf("  RNE : %d mandats ajoutés, %d mis à jour, %d rouverts, %d clos (nouveau mandat), "+
+		"%d clos (absents du répertoire) ; %d personnes déjà connues reconnues, %d élus hors COG écartés\n",
+		bilan.Ajoutes, bilan.MisAJour, bilan.Repris, bilan.ClosNouveauMandat, bilan.ClosAbsents,
+		reconciled, outsideCOG)
 	return nil
 }
 
