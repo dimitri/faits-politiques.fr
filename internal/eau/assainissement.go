@@ -187,7 +187,7 @@ func IngestAssainissement(ctx context.Context, pool *pgxpool.Pool, arch *archive
 	}
 
 	load := func(url, competence string) ([]sanitationRow, error) {
-		f, err := arch.Fetch(ctx, srcID, runID, url, ".7z")
+		f, err := arch.FetchUsable(ctx, srcID, runID, url, ".7z", archive.Is7z)
 		if err != nil {
 			return nil, err
 		}

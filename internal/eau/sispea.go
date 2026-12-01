@@ -113,7 +113,10 @@ func IngestSISPEAEauPotable(ctx context.Context, pool *pgxpool.Pool, arch *archi
 		return fail(fmt.Errorf("binaire 7z introuvable sur le PATH : %w", err))
 	}
 
-	f, err := arch.Fetch(ctx, srcID, runID, sispeaURLPotable, ".xls")
+	// Le portail de l'OFB oppose parfois sa page de protection aux requêtes
+	// automatiques : la dernière archive scellée est alors relue, sans chercher
+	// à contourner la protection.
+	f, err := arch.FetchUsable(ctx, srcID, runID, sispeaURLPotable, ".xls", archive.Is7z)
 	if err != nil {
 		return fail(err)
 	}

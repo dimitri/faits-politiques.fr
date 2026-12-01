@@ -605,6 +605,10 @@ func (a *Archive) fetchOnce(ctx context.Context, sourceID int64, runID int64, ur
 	if announcedSize >= 0 && n != announcedSize {
 		return nil, fmt.Errorf("%s : %d octets reçus sur %d annoncés", url, n, announcedSize)
 	}
+	// Un corps vide servi avec un code 200 n'est pas un document.
+	if n == 0 {
+		return nil, fmt.Errorf("%s : %w", url, ErrEmptyResponse)
+	}
 
 	sum := hex.EncodeToString(h.Sum(nil))
 	now := time.Now().UTC()
