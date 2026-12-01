@@ -390,6 +390,14 @@ func loadAffiliations(ctx context.Context, pool *pgxpool.Pool, path string,
 			!strings.Contains(err.Error(), "23P01") {
 			return err
 		}
+		// Le mandat ajouté par le répertoire des élus s'efface devant la
+		// période publiée par le Parlement européen.
+		if _, err := pool.Exec(ctx, `
+			DELETE FROM core.mandate
+			 WHERE person_id = $1 AND mandate_type = 'DEPUTE_EUROPEEN' AND institution IS NULL
+			   AND validity && daterange($2::date,$3::date,'[]')`, pid, debut, finArg); err != nil {
+			return err
+		}
 		if _, err := pool.Exec(ctx, `
 			INSERT INTO core.mandate (person_id, mandate_type, institution, validity)
 			VALUES ($1,'DEPUTE_EUROPEEN','PARLEMENT_EUROPEEN', daterange($2::date,$3::date,'[]'))

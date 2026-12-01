@@ -35,6 +35,19 @@ func NormalizeMandates(ctx context.Context, pool *pgxpool.Pool) error {
 		return err
 	}
 
+	// Un mandat que le répertoire des élus avait ajouté faute de mieux s'efface
+	// devant la période publiée par le Sénat.
+	if _, err := tx.Exec(ctx, `
+		DELETE FROM core.mandate m
+		 USING senat_raw.auteur a, core.person_identifier i
+		 WHERE m.institution IS NULL AND m.mandate_type = 'SENATEUR'
+		   AND i.scheme = 'SENAT_MATRICULE' AND i.person_id = m.person_id
+		   AND i.value = trim(a.autmat)
+		   AND a.datdeb IS NOT NULL AND (a.datfin IS NULL OR a.datfin >= a.datdeb)
+		   AND m.validity && daterange(a.datdeb::date, coalesce(a.datfin::date, CURRENT_DATE), '[]')`); err != nil {
+		return fmt.Errorf("mandats du répertoire recouverts : %w", err)
+	}
+
 	// La table des auteurs répète un sénateur UNE FOIS PAR QUALITÉ exercée —
 	// membre d'une commission, rapporteur, président de groupe — avec des
 	// périodes qui se chevauchent largement. Les insérer telles quelles faisait
