@@ -7,6 +7,7 @@ import (
 	"encoding/xml"
 	"fmt"
 	"io"
+	"maps"
 	"strconv"
 	"strings"
 	"time"
@@ -32,7 +33,7 @@ var SourceBANATIC = archive.Source{
 	Attribution: "Source : BANATIC, Direction générale des collectivités locales",
 	Cadence:     "en continu, arrêtés préfectoraux",
 	Notes: "L'export national est un tableau dénormalisé : une ligne par couple " +
-		"(groupement, membre), 125 colonnes de compétences en OUI/NON.",
+		"(groupement, membre), une colonne OUI/NON par compétence.",
 }
 
 const (
@@ -43,23 +44,54 @@ const (
 // Colonnes du tableau national, en numérotation 1. Elles sont repérées par
 // position et non par titre : le titre sert à vérifier qu'on lit la bonne.
 const (
-	colDepartment      = 1
-	colSiren           = 4
-	colName            = 5
-	colNature          = 6
-	colCreationDate    = 10
-	colPopulation      = 40
-	colChairTitle      = 42
-	colChairName       = 43
-	colChairFirstName  = 44
-	colMemberCount     = 45
-	colDelegateCount   = 46
-	colMemberSiren     = 47
-	colMemberName      = 48
-	colCategory        = 49
-	colFirstCompetency = 53
-	colLastCompetency  = 177
+	colDepartment     = 1
+	colSiren          = 4
+	colName           = 5
+	colNature         = 6
+	colCreationDate   = 10
+	colPopulation     = 40
+	colChairTitle     = 42
+	colChairName      = 43
+	colChairFirstName = 44
+	colMemberCount    = 45
+	colDelegateCount  = 46
+	colMemberSiren    = 47
+	colMemberName     = 48
+	colCategory       = 49
 )
+
+// Les colonnes de compétences, elles, sont bornées par leurs voisines : le
+// ministère en ajoute (« Etudes et programmation », publication relevée le
+// 1er décembre 2026), et une borne fixe écartait alors la dernière sans rien
+// dire.
+const (
+	headerBeforeCompetencies = "Nombre de compétences exercées"
+	headerAfterCompetencies  = "Adhésion siren"
+)
+
+// competencyColumns rend les bornes des colonnes de compétences d'après la ligne
+// d'en-têtes. Toute colonne comprise entre elles doit figurer dans la
+// nomenclature : sinon ses « OUI » seraient perdus en silence.
+func competencyColumns(headers map[int]string, index map[string]string) (first, last int, err error) {
+	for i, h := range headers {
+		switch h {
+		case headerBeforeCompetencies:
+			first = i + 1
+		case headerAfterCompetencies:
+			last = i - 1
+		}
+	}
+	if first == 0 || last < first {
+		return 0, 0, fmt.Errorf("colonnes de compétences introuvables entre %q et %q",
+			headerBeforeCompetencies, headerAfterCompetencies)
+	}
+	for i := first; i <= last; i++ {
+		if _, ok := index[headers[i]]; !ok {
+			return 0, 0, fmt.Errorf("colonne %d %q absente de la nomenclature des compétences", i, headers[i])
+		}
+	}
+	return first, last, nil
+}
 
 type competency struct {
 	Code     string `json:"code"`
@@ -131,13 +163,11 @@ func IngestBANATIC(ctx context.Context, pool *pgxpool.Pool, arch *archive.Archiv
 	communesOutsideCOG := map[string]bool{}
 	var memberRows, rejectedCommune, rejectedNonCommune int
 
-	var headers []string
+	var headers map[int]string
+	var firstCompetency, lastCompetency int
 	err = iterateXLSX(fExp.Path, func(n int, row map[int]string) error {
 		if n == 0 {
-			headers = make([]string, colLastCompetency+1)
-			for i := 1; i <= colLastCompetency; i++ {
-				headers[i] = row[i]
-			}
+			headers = maps.Clone(row)
 			// Le tableau est lu par position : si les colonnes bougeaient sans
 			// qu'on s'en aperçoive, on chargerait des compétences fausses sous
 			// des codes justes. Ce contrôle rend la dérive impossible.
@@ -145,7 +175,9 @@ func IngestBANATIC(ctx context.Context, pool *pgxpool.Pool, arch *archive.Archiv
 				return fmt.Errorf("colonnes inattendues : %q en %d, %q en %d",
 					headers[colSiren], colSiren, headers[colMemberSiren], colMemberSiren)
 			}
-			return nil
+			var err error
+			firstCompetency, lastCompetency, err = competencyColumns(headers, competencyIndex)
+			return err
 		}
 		siren := strings.TrimSpace(row[colSiren])
 		if siren == "" {
@@ -169,11 +201,9 @@ func IngestBANATIC(ctx context.Context, pool *pgxpool.Pool, arch *archive.Archiv
 			e.chairTitle = strings.TrimSpace(row[colChairTitle])
 			e.chairName = strings.TrimSpace(row[colChairName])
 			e.chairFirstName = strings.TrimSpace(row[colChairFirstName])
-			for c := colFirstCompetency; c <= colLastCompetency; c++ {
+			for c := firstCompetency; c <= lastCompetency; c++ {
 				if strings.EqualFold(strings.TrimSpace(row[c]), "OUI") {
-					if code, ok := competencyIndex[headers[c]]; ok {
-						e.competencies = append(e.competencies, code)
-					}
+					e.competencies = append(e.competencies, competencyIndex[headers[c]])
 				}
 			}
 			epcis[siren] = e

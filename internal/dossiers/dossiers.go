@@ -225,7 +225,14 @@ func IngestFacts(ctx context.Context, pool *pgxpool.Pool, arch *archive.Archive)
 					if strings.HasSuffix(f.URL, ".pdf") {
 						ext = ".pdf"
 					}
-					d, err := arch.Fetch(ctx, srcID, runID, f.URL, ext)
+					// Une adresse qui ne rend plus le document (page
+					// d'accueil, PDF coupé, corps vide) laisse la preuve dans
+					// la dernière copie scellée, et le chargement le dit.
+					usable := archive.NonEmptyFile
+					if ext == ".pdf" {
+						usable = archive.IsPDF
+					}
+					d, err := arch.FetchUsable(ctx, srcID, runID, f.URL, ext, usable)
 					if err != nil {
 						return nil, fmt.Errorf("%s : %w", f.ID, err)
 					}
@@ -244,7 +251,7 @@ func IngestFacts(ctx context.Context, pool *pgxpool.Pool, arch *archive.Archive)
 					isPDF := ext == ".pdf" || (err == nil && string(header) == "%PDF-")
 					if isPDF {
 						if docTexts[f.URL], err = textFromPDF(ctx, d.Path); err != nil {
-							return nil, err
+							return nil, fmt.Errorf("%s : %s : %w", f.ID, f.URL, err)
 						}
 					} else {
 						b, err := os.ReadFile(d.Path)

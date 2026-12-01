@@ -605,6 +605,10 @@ func (a *Archive) fetchOnce(ctx context.Context, sourceID int64, runID int64, ur
 	if announcedSize >= 0 && n != announcedSize {
 		return nil, fmt.Errorf("%s : %d octets reçus sur %d annoncés", url, n, announcedSize)
 	}
+	// Un corps vide servi avec un code 200 n'est pas un document.
+	if n == 0 {
+		return nil, fmt.Errorf("%s : %w", url, ErrEmptyResponse)
+	}
 
 	sum := hex.EncodeToString(h.Sum(nil))
 	now := time.Now().UTC()
@@ -698,8 +702,23 @@ func (a *Archive) StartRun(ctx context.Context, sourceID int64, version string) 
 	return id, err
 }
 
+// EndRun referme une exécution. Trois pièges l'ont laissée « RUNNING » pour
+// toujours : des statistiques absentes (nil, le cas de tout échec) refusées
+// par la colonne NOT NULL ; un statut hors de la contrainte de raw.fetch_run
+// (« OK » au lieu de « SUCCESS », europe-1940) ; un contexte déjà annulé par
+// Ctrl-C ou un délai, alors que c'est précisément alors qu'on referme
+// l'exécution en échec. Les statistiques absentes valent donc un objet vide,
+// l'écriture se fait sur un contexte détaché de l'annulation, et une erreur
+// n'est plus avalée en silence.
 func (a *Archive) EndRun(ctx context.Context, runID int64, status string, stats map[string]any, errMsg string) {
-	_, _ = a.Pool.Exec(ctx, `
+	ctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), 10*time.Second)
+	defer cancel()
+	if stats == nil {
+		stats = map[string]any{}
+	}
+	if _, err := a.Pool.Exec(ctx, `
 		UPDATE raw.fetch_run SET finished_at = now(), status = $2, stats = $3, error = NULLIF($4,'')
-		WHERE id = $1`, runID, status, stats, errMsg)
+		WHERE id = $1`, runID, status, stats, errMsg); err != nil {
+		fmt.Fprintf(os.Stderr, "  exécution %d : impossible de la refermer en %q : %v\n", runID, status, err)
+	}
 }

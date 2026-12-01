@@ -57,8 +57,14 @@ const (
 )
 
 func saeURL(year int) string {
+	// À partir de l'exercice 2024, la Drees a renommé ses pièces jointes
+	// (« csv7z » au lieu de « csv_7z »).
+	suffix := "csv_7z"
+	if year >= 2024 {
+		suffix = "csv7z"
+	}
 	return fmt.Sprintf("https://data.drees.solidarites-sante.gouv.fr/api/datasets/1.0/708_bases-statistiques-sae/"+
-		"attachments/sae_%d_bases_statistiques_formats_sas_csv_7z/", year)
+		"attachments/sae_%d_bases_statistiques_formats_sas_%s/", year, suffix)
 }
 
 func IngestSAE(ctx context.Context, pool *pgxpool.Pool, arch *archive.Archive) error {

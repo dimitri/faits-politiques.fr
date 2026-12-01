@@ -173,7 +173,7 @@ var actorsNumeriques = []Actor{
 	// Pôles de compétitivité du numérique : chacun se présente ainsi.
 	{Siren: "485364525", Name: "Systematic Paris-Region", Category: "POLE",
 		Basis:   "Association (Sirene : SYSTEM@TIC PARIS REGION) ; se présente comme pôle européen des deep tech, en Île-de-France",
-		Quality: "DECLARATIF", URL: "https://www.systematic-paris-region.org/", Check: "PAGE", Expected: []string{"Le Pôle Systematic Paris-Region"}},
+		Quality: "DECLARATIF", URL: "https://www.systematic-paris-region.org/", Check: "PAGE", Expected: []string{"pôle européen des deep tech"}},
 	{Siren: "489749291", Name: "Cap Digital", Category: "POLE",
 		Basis:   "Association (Sirene) ; se présente comme pôle européen de la transition numérique et écologique, à Paris",
 		Quality: "DECLARATIF", URL: "https://www.capdigital.com/", Check: "PAGE", Expected: []string{"le pôle européen de la transition numérique et écologique"}},

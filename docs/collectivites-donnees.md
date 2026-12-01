@@ -97,6 +97,9 @@ méthodologie détaillée de l'OFGL pour le confirmer. **Une région à faible D
 n'est donc pas une région abandonnée par l'État** : c'est un changement de
 tuyau budgétaire de 2018, pas un désengagement.
 
+La fraction de TVA est désormais chargée à part et présentée dans le dossier
+[La TVA des collectivités](/sujets/tva-collectivites/).
+
 ## Ce que les données ne disent pas
 
 ### 4. Ce que ce chargement ne permet pas encore de faire
@@ -167,6 +170,7 @@ de grandeur.
 
 ## Versions
 
+- **Version 5** (1er décembre 2026) : renvoi vers le dossier sur la TVA des collectivités.
 - **Version 4** (21 septembre 2026) : noms des 13 régions métropolitaines
   ajoutés sur la carte par région (les cartons outre-mer gardent leur
   légende séparée). Infrastructure partagée avec toutes les cartes

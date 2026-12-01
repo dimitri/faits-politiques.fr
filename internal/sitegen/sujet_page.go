@@ -684,6 +684,18 @@ func inBrief(ctx context.Context, pool *pgxpool.Pool, s *Topic, acc *DataHome, c
 	case "defense":
 		cofog("GF02")
 		mission("Défense")
+	case "tva-collectivites":
+		// Un niveau à la fois : les périmètres se recouvrent, jamais de total.
+		for _, n := range []struct{ level, label string }{
+			{"DEPARTEMENT", "de TVA reçue par les départements"},
+			{"REGION", "de TVA reçue par les régions"},
+		} {
+			query(`SELECT exercice, sum(montant)::float8 FROM core.collectivite_budget
+				WHERE niveau='`+n.level+`' AND indicator_code='ofgl.tva_par_hab'
+				GROUP BY exercice ORDER BY exercice DESC LIMIT 1`,
+				n.label, "OFGL, comptes des collectivités",
+				func(v float64) string { return Decimal(v/1e9, 1) + " Md€" })
+		}
 	case "securite-civile":
 		query(`SELECT exercice, sum(montant)::float8 FROM core.collectivite_budget
 			WHERE niveau='SDIS' AND indicator_code='sdis.participation_departements'
