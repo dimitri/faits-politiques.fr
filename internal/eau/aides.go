@@ -73,7 +73,7 @@ const (
 	urlAidesLB12P = "https://aides-redevances.eau-loire-bretagne.fr/files/live/sites/aides-redevances/files/Aides-12prog/Decisions-daides/TAB_decisions_aides_AELB_12P_cumul_20260626.xlsx"
 
 	urlAidesAP1011 = "https://static.data.gouv.fr/resources/conventions-de-subvention-signees/20260513-062710/aidesattribueesaeap-10-11-prg.csv"
-	urlAidesAP12   = "https://static.data.gouv.fr/resources/conventions-de-subvention-signees/20260513-063121/aidesattribueesaeap-12-prg.csv"
+	urlAidesAP12   = "https://static.data.gouv.fr/resources/conventions-de-subvention-signees/20261108-073123/aidesattribueesaeap-12-prg-08112026.csv"
 
 	urlAidesRM = "https://www.eau-rhin-meuse.fr/upload/Bilan_Aides_AERM.xlsx"
 )
@@ -249,6 +249,11 @@ func loadArtoisPicardieCSV(path, programme string) ([]aideRow, error) {
 			return nil, fmt.Errorf("ligne %d illisible : %w", n+1, err)
 		}
 		n++
+		// La publication du 8 novembre 2026 se termine par des milliers de
+		// lignes entièrement vides, qui ne décrivent aucune convention.
+		if strings.TrimSpace(strings.Join(r, "")) == "" {
+			continue
+		}
 		date := get(r, "dateConvention")
 		if len(date) < 4 {
 			return nil, fmt.Errorf("ligne %d : date de convention illisible %q", n, date)
