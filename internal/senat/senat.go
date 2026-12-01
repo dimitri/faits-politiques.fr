@@ -234,9 +234,10 @@ func extract(ctx context.Context, pool *pgxpool.Pool, unchanged bool) (int, int,
 	// toucher que ce qui a réellement changé, plutôt que de tout réécrire à
 	// chaque passage — un scrutin détruit puis réinséré recevrait un id
 	// neuf, et le MERGE ne verrait alors plus jamais rien « déjà en place ».
-	if _, err := pool.Exec(ctx, `DELETE FROM core.mandate WHERE institution = 'SENAT'`); err != nil {
-		return 0, 0, 0, 0, err
-	}
+	// Les mandats ne sont pas effacés ici : NormalizeMandates reconstruit ceux
+	// des sénateurs à matricule, et eux seuls. Un effacement global emportait
+	// les mandats que le fichier de l'Assemblée publie pour des personnes que le
+	// Sénat ne connaît pas — selon que son export avait changé ou non.
 
 	var legID int64
 	if err := pool.QueryRow(ctx, `

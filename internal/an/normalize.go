@@ -856,6 +856,18 @@ func copyMandates(ctx context.Context, tx pgx.Tx, batch []mandateRow) (int, erro
 		pgx.CopyFromRows(rows)); err != nil {
 		return 0, err
 	}
+	// Les mandats nationaux sans institution viennent du répertoire des élus,
+	// qui ne comble que les trous : quand l'Assemblée couvre la période, le sien
+	// s'efface au lieu de faire rejeter le mandat qui porte les dates.
+	if _, err := tx.Exec(ctx, `
+		DELETE FROM core.mandate m
+		 USING tmp_mandat t
+		 WHERE m.institution IS NULL
+		   AND m.mandate_type IN ('DEPUTE','SENATEUR','DEPUTE_EUROPEEN')
+		   AND m.person_id = t.person_id AND m.mandate_type = t.mandate_type::core.mandate_type
+		   AND m.validity && daterange(t.debut::date, t.fin::date, '[]')`); err != nil {
+		return 0, err
+	}
 	res, err := tx.Exec(ctx, `
 		INSERT INTO core.mandate (person_id, mandate_type, institution, constituency, role, portefeuille, validity)
 		SELECT person_id, mandate_type::core.mandate_type, institution::core.institution,
@@ -1078,6 +1090,16 @@ func Normalize(ctx context.Context, pool *pgxpool.Pool) error {
 		`DELETE FROM core.mandate
 		  WHERE institution = 'ASSEMBLEE_NATIONALE'
 		     OR (institution IS NULL AND mandate_type = 'MINISTRE')`,
+		// Le fichier de l'Assemblée publie aussi des mandats de sénateur. Pour
+		// qui n'a pas de matricule du Sénat, ce connecteur en est la seule
+		// source : il les reconstruit, sans quoi une fin de mandat publiée
+		// ensuite serait rejetée par l'ancienne ligne.
+		`DELETE FROM core.mandate m
+		  WHERE m.mandate_type = 'SENATEUR' AND m.institution = 'SENAT'
+		    AND EXISTS (SELECT 1 FROM core.person_identifier i
+		                 WHERE i.person_id = m.person_id AND i.scheme = 'AN_ACTEUR')
+		    AND NOT EXISTS (SELECT 1 FROM core.person_identifier i
+		                     WHERE i.person_id = m.person_id AND i.scheme = 'SENAT_MATRICULE')`,
 		// Les dossiers doivent partir avant les organisations : texte_author et
 		// dossier_author y renvoient.
 		// TOUTES ces suppressions sont bornées à l'Assemblée. Elles ne

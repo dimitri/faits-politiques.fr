@@ -2706,3 +2706,24 @@ des bulletins rattachés) ; le choix a été de ne pas l'inclure, plutôt que de
 **Ce que la décision laisse ouvert.** Le Sénat, si D-014 évolue (une version qui l'inclurait demande
 un nouveau protocole) ; le rapprochement entre un parti et son groupe européen, fait à la main faute
 de `core.ep_national_party_link` (D-020), à valider.
+
+## D-083 — Un mandat qui sort du répertoire des élus est conservé, sans date de fin inventée
+
+Le répertoire national des élus ne publie que les mandats en cours. Le chargement effaçait ceux
+qui en disparaissaient : après la publication du 20 novembre 2026, la fiche d'un sénateur sortant
+ne disait plus qu'il avait siégé. Une date de fin ne peut pas être déduite : la publication est
+postérieure à la fin réelle (30 septembre pour le Sénat) et peut aussi omettre un élu en poste.
+
+**Décidé le 1er décembre 2026.**
+
+- Le mandat est conservé, borné et marqué `cause_fin = 'ABSENT_DU_RNE'`. La borne est la date de la
+  publication qui ne le mentionne plus, ou le début du mandat qui le suit s'il est antérieur. La
+  fiche écrit « depuis le … ; fin non publiée (n'est plus au répertoire des élus au …) ».
+- Un mandat clos que le répertoire mentionne de nouveau, sans nouveau début de mandat, est rouvert.
+- Un fichier qui publie moins de 80 % des mandats ouverts d'un type arrête le chargement.
+- L'Assemblée, le Sénat et le Parlement européen publient des dates : leurs mandats priment, et
+  remplacent celui que le répertoire avait ajouté sur la même période.
+
+**Ce que la décision laisse ouvert.** L'historique n'existe que dans une base conservée d'un
+chargement à l'autre : une base neuve (intégration continue) ne connaît que la dernière
+publication.

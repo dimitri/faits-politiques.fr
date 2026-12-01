@@ -9,6 +9,7 @@ import (
 	"sort"
 	"strings"
 
+	"github.com/faits-politiques/faits-politiques/internal/communes"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
@@ -47,6 +48,27 @@ func loadPersons(ctx context.Context, pool *pgxpool.Pool, totalElections int) (m
 	}
 	rows.Close()
 
+	// Les mandats conservés alors que le répertoire des élus ne les mentionne
+	// plus : leur borne haute n'est pas une date de fin publiée.
+	unpublished := map[termKey]bool{}
+	rows, err = pool.Query(ctx, `
+		SELECT person_id, mandate_type::text, lower(validity)::text
+		FROM core.mandate WHERE cause_fin = $1`, communes.CauseAbsentRNE)
+	if err != nil {
+		return nil, err
+	}
+	for rows.Next() {
+		var k termKey
+		if err := rows.Scan(&k.person, &k.mandateType, &k.start); err != nil {
+			return nil, err
+		}
+		unpublished[k] = true
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	rows.Close()
+
 	// mv.mandate_actif (internal/matview) ne porte déjà que les mandats des
 	// personnes actives — plus le scan de core.mandate (617 196 lignes,
 	// dont 508 788 conseillers municipaux) que cette requête refaisait,
@@ -70,9 +92,13 @@ func loadPersons(ctx context.Context, pool *pgxpool.Pool, totalElections int) (m
 		}
 		m.Period = period(start, end)
 		m.StartISO, m.EndISO = start, end
+		if unpublished[termKey{id, m.Type, start}] {
+			m.EndUnpublished = true
+			m.Period = periodUnpublishedEnd(start, end)
+		}
 		if p, ok := byID[id]; ok {
 			p.Terms = append(p.Terms, m)
-			if p.Term == "" {
+			if p.Term == "" && !m.EndUnpublished {
 				p.Term = strings.ToLower(m.Type)
 				if m.Type == "MINISTRE" && m.Role != "" {
 					p.Term = m.Role
@@ -349,6 +375,34 @@ func period(start, end string) string {
 		return "depuis le " + fr(start)
 	}
 	return "du " + fr(start) + " au " + fr(end)
+}
+
+// termKey désigne un mandat sans identifiant : la personne, le type et le début.
+type termKey struct {
+	person             int64
+	mandateType, start string
+}
+
+// periodUnpublishedEnd dit ce qu'on sait d'un mandat sorti du répertoire des
+// élus : depuis quand il courait, et à quelle date il n'y est plus. Cette
+// seconde date n'est pas présentée comme une fin.
+func periodUnpublishedEnd(start, absent string) string {
+	return "depuis le " + fr(start) + " ; fin non publiée (n’est plus au répertoire des élus au " +
+		fr(absent) + ")"
+}
+
+// currentTerm rend le mandat qui sert de libellé court : le premier dont la
+// fin n'est pas inconnue, à défaut le premier.
+func currentTerm(terms []Term) (Term, bool) {
+	for _, t := range terms {
+		if !t.EndUnpublished {
+			return t, true
+		}
+	}
+	if len(terms) == 0 {
+		return Term{}, false
+	}
+	return terms[0], true
 }
 
 func fr(iso string) string {

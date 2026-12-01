@@ -90,7 +90,10 @@ type Term struct {
 	StartISO, EndISO                        string
 	SubPresidency                           string
 	MunicipalityCode                        string
-	Places                                  []Place
+	// EndUnpublished : le mandat est sorti du répertoire des élus sans date de
+	// fin ; EndISO n'est qu'une borne.
+	EndUnpublished bool
+	Places         []Place
 }
 type Affil struct{ Name, Kind, Period, Via string }
 
