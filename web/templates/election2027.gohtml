@@ -62,6 +62,18 @@ partis sont celles d'experts, citées avec leur source.</p>
 </section>
 {{end}}{{end}}
 
+{{with .Study}}
+<section class="bloc etude" id="etude-fiscalite" style="padding-top:1rem">
+  <div class="tete"><div><span class="sur">Étude</span>
+    <h2 class="h2" style="margin:0">{{.Name}}</h2></div>
+    <a class="plus" href="{{$.Root}}/{{.URL}}">Le dossier d'ensemble →</a></div>
+  <p class="q">Ce qui a changé depuis 2017 pour les ménages, le capital, les entreprises, la TVA, les collectivités et
+  l'écologie, ce que cela finance et ce qu'en disent les contrôles, comparé à l'Europe. Chaque fait est relu dans
+  sa source, sans verdict&nbsp;: un dossier par axe.</p>
+  <ul class="liens-cartes">{{range .Sub}}<li><a href="{{$.Root}}/{{.URL}}">{{.Name}}</a></li>{{end}}</ul>
+</section>
+{{end}}
+
 <section class="bloc" style="padding-top:1rem">
   <div class="tete"><div><span class="sur">Sujets de campagne</span>
     <h2 class="h2" style="margin:0">Les mêmes chiffres pour tous les candidats</h2></div>

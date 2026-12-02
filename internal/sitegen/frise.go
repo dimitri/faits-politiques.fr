@@ -373,19 +373,6 @@ func valueTimeline(v float64) string {
 	return Decimal(v, 1)
 }
 
-func max(a, b int) int {
-	if a > b {
-		return a
-	}
-	return b
-}
-func min(a, b int) int {
-	if a < b {
-		return a
-	}
-	return b
-}
-
 // couleurDelinquance : une teinte fixe par unité de compte — jamais par
 // indicateur (quinze, ce serait une rampe recalculée) ni par valeur. Cinq
 // unités seulement dans ref.indicateur_delinquance : la couleur est un fait

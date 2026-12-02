@@ -33,7 +33,9 @@ var SourceOCDEImpotSocietes = archive.Source{
 		"de plus de 750 M€ de chiffre d'affaires. Tous groupes confondus, pertes comprises : le rapport " +
 		"impôt / bénéfice d'une juridiction mêle groupes bénéficiaires et déficitaires. Certains pays " +
 		"transmettent des données incomplètes ou non consolidées (doubles comptes intragroupe). Taux " +
-		"légaux combinés : contributions exceptionnelles comprises (France 2025 : 36,13 %).",
+		"légaux combinés : contributions exceptionnelles comprises (France 2025 : 36,13 %). Même chargement : " +
+		"les taux de remplacement net du chômage (OCDE, modèles impôts-prestations, direction de l'emploi, du " +
+		"travail et des affaires sociales) pour dix pays, indicateur NRR.NHIDU de core.fiscalite_pays.",
 }
 
 var SourceOCDEIDE = archive.Source{

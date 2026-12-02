@@ -537,6 +537,8 @@ var TablesDirectes = []TableDirecte{
 	{"core.flux_financier_snf", "lu directement par internal/sitegen — 620 lignes"},
 	{"core.execution_etat", "lu directement par internal/sitegen — 806 lignes"},
 	{"core.exoneration_cotisation", "lu directement par internal/sitegen — 890 lignes"},
+	{"core.recette_fiscale", "chiffres et graphiques de l'étude fiscalité 2017-2027 (sujet_fiscalite.go, fiscalite_graphiques.go) — 9 000 lignes environ"},
+	{"core.fiscalite_pays", "taux de l'impôt sur les sociétés dans l'étude fiscalité 2017-2027 — 35 246 lignes"},
 	{"core.ifi_commune", "lu directement par internal/sitegen — 1 112 lignes"},
 	{"core.cedh_arret", "lu directement par internal/sitegen — 1 181 lignes"},
 	{"core.musee_france", "lu directement par internal/sitegen — 1 216 lignes"},

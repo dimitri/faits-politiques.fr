@@ -1198,7 +1198,7 @@ func Sections() []string {
 func Topics() []string {
 	var out []string
 	for _, f := range families {
-		for _, s := range f.Topics {
+		for _, s := range f.AllTopics() {
 			out = append(out, s.ID)
 		}
 	}

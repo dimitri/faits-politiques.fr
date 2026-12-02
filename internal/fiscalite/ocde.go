@@ -32,6 +32,10 @@ var cbcrCounterparts = []string{
 	"WXD", "STLS",
 }
 
+// chomageCountries : les dix États membres comparés dans l'étude sur la fiscalité
+// (l'OCDE ne publie pas de moyenne de l'Union européenne pour ce modèle).
+var chomageCountries = []string{"FRA", "DEU", "ITA", "ESP", "BEL", "NLD", "AUT", "SWE", "DNK", "POL"}
+
 // Mesures CbCR conservées : les montants et effectifs. Les distributions de
 // taux effectifs (percentiles) et les comptages d'activités sont écartés.
 var cbcrMeasures = map[string]bool{
@@ -154,6 +158,16 @@ func IngestOCDEImpotSocietes(ctx context.Context, pool *pgxpool.Pool, arch *arch
 			{"régimes PI", urlOCDE("OECD.CTP.TPS,DSD_QDD_IPR@DF_QDD_IPR,", make([]string, 4), 2017),
 				func(r map[string]string, doc int64) error {
 					return addCountryRow(r, "IPR."+r["MEASURE"], r["REGIME"], doc, true)
+				}},
+			// Taux de remplacement net en cas de chômage : revenu disponible du ménage
+			// au chômage, en pourcentage de celui qu'il avait en emploi. Un seul cas type
+			// (personne seule, sans enfant, salaire moyen, avec les aides sous condition de
+			// ressources auxquelles elle a droit), à trois moments : 2 mois, 12 mois et
+			// 5 ans de chômage. Les modèles de l'OCDE, pas des allocataires réels.
+			{"taux de remplacement du chômage", urlOCDE("OECD.ELS.JAI,DSD_TAXBEN_NRR@DF_NRR,1.0",
+				[]string{strings.Join(chomageCountries, "+"), "NHIDU", "", "S_C0", "", "AW100", "_Z", "M2+M12+M60", "YES", "YES", ""}, 2017),
+				func(r map[string]string, doc int64) error {
+					return addCountryRow(r, "NRR."+r["MEASURE"], r["HOUSEHOLD_TYPE"]+"."+r["INCOME_PREV"]+"."+r["UNEMP_DURATION"], doc, false)
 				}},
 		}
 		for _, q := range queries {

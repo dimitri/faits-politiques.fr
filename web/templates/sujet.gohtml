@@ -2,7 +2,7 @@
 {{$s := .S}}
 <p class="fil"><a href="{{.Root}}/">Accueil</a> ›
   {{if eq $s.Family.Base "argent-public"}}<a href="{{.Root}}/argent-public/">Argent public</a>{{else}}<a href="{{.Root}}/sujets/">Sujets</a> ›
-  <a href="{{.Root}}/sujets/#{{$s.Family.ID}}">{{$s.Family.Name}}</a>{{end}} › <span>{{$s.Name}}</span></p>
+  <a href="{{.Root}}/sujets/#{{$s.Family.ID}}">{{$s.Family.Name}}</a>{{end}}{{with $s.Parent}} › <a href="{{$.Root}}/{{.URL}}">{{.Name}}</a>{{end}} › <span>{{$s.Name}}</span></p>
 
 <header class="sujet-tete">
   <span class="sur">{{$s.Family.Name}}{{if $s.Family.PerThousand}} · {{$s.Family.PerThousand}}&nbsp;€ sur 1&nbsp;000 de dépense publique{{end}}</span>
@@ -10,18 +10,52 @@
   {{if $s.Lead}}<p class="lede">{{$s.Lead}}</p>{{end}}
 </header>
 
+{{with $s.Parent}}
+<nav class="axes" aria-label="Dans la même étude">
+  <span class="sur">Un volet de l'étude <a href="{{$.Root}}/{{.URL}}">{{.Name}}</a></span>
+  <ul class="liens-cartes">{{range .Sub}}{{if ne .ID $s.ID}}<li><a href="{{$.Root}}/{{.URL}}">{{.Name}}</a></li>{{end}}{{end}}</ul>
+</nav>
+{{end}}
+
 <section class="en-bref" aria-label="En bref">
   <span class="sur">En bref</span>
-  {{if $s.InBrief}}<div class="chiffres-cles">
+  {{if $s.Evolutions}}<div class="evolutions">
+    {{range $s.Evolutions}}<div>
+      <span class="quoi">{{.Label}}</span>
+      <p class="paire"><span><small>{{.Then.Year}}</small><b>{{.Then.Value}}</b></span><i aria-hidden="true">→</i><span><small>{{.Now.Year}}</small><b>{{.Now.Value}}</b></span></p>
+      <strong class="ecart">{{.Change}}</strong>
+      <em>{{.Source}}</em>
+    </div>{{end}}
+  </div>{{else if $s.InBrief}}<div class="chiffres-cles">
     {{range $s.InBrief}}<div><b>{{.Value}}</b><span>{{.Label}}</span><em>{{.Source}}</em></div>{{end}}
   </div>{{end}}
   <p class="compte">{{if $s.CountFramework}}{{$s.CountFramework}} texte{{if gt $s.CountFramework 1}}s{{end}} de cadre{{end}}{{if and $s.CountFramework $s.CountControl}} · {{end}}{{if $s.CountControl}}{{$s.CountControl}} constat{{if gt $s.CountControl 1}}s{{end}} d'institutions de contrôle{{end}}{{if or $s.CountFramework $s.CountControl}}, chacun relu dans sa source.{{end}}</p>
   <nav class="aller" aria-label="Aller à">
+    {{if $s.Sub}}<a href="#volets">Les {{len $s.Sub}} volets</a>{{end}}
     {{if $s.Data}}<a href="#les-chiffres">Les chiffres</a>{{end}}
     {{range $s.Sections}}{{if not .Collapsed}}<a href="#{{.ID}}">{{.Title}}</a>{{end}}{{end}}
     {{range $s.Pages}}<a class="ext" href="{{$.Root}}/{{.URL}}">{{.Title}} →</a>{{end}}
   </nav>
 </section>
+
+{{if $s.Sub}}
+<section class="volets" id="volets" aria-labelledby="volets-titre">
+  <span class="sur">L'étude, axe par axe</span>
+  <h2 id="volets-titre">Les {{len $s.Sub}} volets de l'étude</h2>
+  <p class="q">Chaque volet est un dossier complet, avec son contexte, ses enjeux, son cadre, ses contrôles et ses chiffres.
+  Celui-ci les relie et compare la France à l'Europe.</p>
+  <ul class="cartes-volets">
+    {{range $s.Sub}}<li><a href="{{$.Root}}/{{.URL}}">
+      <h3>{{.Name}}</h3>
+      <p class="accroche">{{.Hook}}</p>
+      {{with .Evolutions}}{{$e := index . 0}}<p class="repere"><span class="quoi">{{$e.Label}}</span>
+        <span class="paire"><small>{{$e.Then.Year}}</small> <b>{{$e.Then.Value}}</b> <i aria-hidden="true">→</i> <small>{{$e.Now.Year}}</small> <b>{{$e.Now.Value}}</b></span>
+        <span class="ecart">{{$e.Change}}</span></p>{{end}}
+      <span class="ouvrir">Ouvrir le dossier →</span>
+    </a></li>{{end}}
+  </ul>
+</section>
+{{end}}
 
 {{if $s.Data}}
 <section class="donnees-sujet" id="les-chiffres">
@@ -49,6 +83,6 @@
 <p class="note abs" style="margin-top:2.5rem">Page construite depuis le dossier
 <code>docs/{{$s.D.File}}</code>{{if $s.Version}} ({{$s.Version}}){{end}} et depuis la base : les faits, les
 crédits et les mentions en séance sont relus à chaque construction du site.
-{{if gt (len $s.Family.Topics) 1}}Dans la même famille&nbsp;:
+{{if and (not $s.Parent) (gt (len $s.Family.Topics) 1)}}Dans la même famille&nbsp;:
 {{range $i, $o := $s.Family.Topics}}{{if ne $o.ID $s.ID}}{{if $o.D}} <a href="{{$.Root}}/{{$o.URL}}">{{$o.Name}}</a>{{end}}{{end}}{{end}}.{{end}}</p>
 {{end}}

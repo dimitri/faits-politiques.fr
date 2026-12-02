@@ -73,6 +73,13 @@ var checksTaxation = []check{
 		sources: []string{"fiscalite-ocde"},
 	},
 	{
+		name: "taux de remplacement du chômage chargés pour les dix pays comparés (2 mois, 12 mois, 5 ans)",
+		query: `SELECT count(*) FROM (SELECT pays, variante FROM core.fiscalite_pays
+		         WHERE indicateur = 'NRR.NHIDU' AND annee = 2017 GROUP BY pays, variante) x`,
+		min:     30,
+		sources: []string{"fiscalite-ocde"},
+	},
+	{
 		name:    "revenus d'IDE de la France chargés",
 		query:   `SELECT count(DISTINCT annee) FROM core.ide_revenu WHERE pays_declarant = 'FRA' AND contrepartie = 'W'`,
 		min:     10,

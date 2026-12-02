@@ -46,6 +46,7 @@ unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304
   --rampe0:#FDE6D6; --rampe1:#F9BE98; --rampe2:#F0914F; --rampe3:#D5601F; --rampe4:#8F3508;
   --pour:#1C6B45; --contre:#A32C2A; --abst:#7E5C0E; --absent:#6B675F;
   --absent-f:#E2DFD9; --seuil:#17181D; --eau:#6E9CB5;
+  --s1:#00819B; --s2:#C27C00; --s3:#8E3B6E;
   --rayon:12px; --rayon-s:7px;
   --sans:Plex,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --mono:PlexMono,ui-monospace,SFMono-Regular,Menlo,monospace;
@@ -58,6 +59,7 @@ unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304
   --rampe0:#3A2C26; --rampe1:#6B4030; --rampe2:#A65A33; --rampe3:#DA7A45; --rampe4:#FFB27A;
   --pour:#58C089; --contre:#E87D76; --abst:#DAAE45; --absent:#918D85;
   --absent-f:#2B2A28; --seuil:#EEEBE4; --eau:#5E93B0;
+  --s1:#2BA3BD; --s2:#B8860B; --s3:#A8548C;
 }}
 [data-theme=dark]{
   --papier:#131419; --papier2:#0E0F14; --carte:#1B1C22;
@@ -66,6 +68,7 @@ unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304
   --rampe0:#3A2C26; --rampe1:#6B4030; --rampe2:#A65A33; --rampe3:#DA7A45; --rampe4:#FFB27A;
   --pour:#58C089; --contre:#E87D76; --abst:#DAAE45; --absent:#918D85;
   --absent-f:#2B2A28; --seuil:#EEEBE4; --eau:#5E93B0;
+  --s1:#2BA3BD; --s2:#B8860B; --s3:#A8548C;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -1590,6 +1593,8 @@ grid-template-columns:1fr}}
    Chiffres clés d'abord, graphiques ensuite, faits en frise, sections
    techniques repliées. */
 .sujet-tete{margin:.4rem 0 1.2rem}
+.axes{margin:0 0 1.6rem}
+.axes .liens-cartes{margin:.4rem 0 0}
 .sujet-tete h1{font:500 clamp(1.9rem,4vw,2.7rem)/1.1 var(--titre);letter-spacing:-.02em;margin:.2rem 0 .8rem;max-width:26ch;text-wrap:balance}
 .sujet-tete .lede{font-size:1.1rem;max-width:44rem}
 .en-bref{background:var(--papier2);border:1px solid var(--filet);border-radius:var(--rayon);padding:1.2rem 1.3rem 1rem;margin:0 0 2.2rem}
@@ -1990,3 +1995,139 @@ background:var(--encre);color:var(--papier);border-color:var(--encre)}
 ol.vg-etapes{padding-left:1.3rem;display:grid;gap:.7rem;max-width:46rem}
 ol.vg-etapes code{font:500 .86rem/1.4 var(--mono);background:var(--papier2);padding:.05rem .3rem;border-radius:4px}
 ul.vg-limites{padding-left:1.1rem;display:grid;gap:.6rem;max-width:46rem}
+
+/* ── Graphiques et schémas des dossiers (graphiques.go) ─────────────────
+   La couleur dit quelle série ; le texte reste à l'encre. Sur un écran
+   étroit, le dessin défile dans sa toile plutôt que de rapetisser. */
+.graphiques{display:grid;gap:2.2rem;margin:.6rem 0 0;grid-template-columns:minmax(0,1fr)}
+.graphique{margin:0;max-width:46rem;min-width:0}
+.graphique figcaption b{display:block;font:500 1.2rem/1.3 var(--titre);text-wrap:balance}
+.graphique figcaption span{display:block;margin-top:.3rem;font-size:.86rem;line-height:1.5;color:var(--attenue)}
+.graphique .series{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;margin:.7rem 0 .2rem;font-size:.82rem}
+.graphique .series span{display:inline-flex;align-items:center;gap:.4rem}
+.graphique .series i{width:12px;height:12px;border-radius:3px;flex:0 0 auto}
+.graphique .series .s1{background:var(--s1)}.graphique .series .s2{background:var(--s2)}
+.graphique .series .s3{background:var(--s3)}
+.graphique .toile{overflow-x:auto;margin-top:.5rem}
+.graphique svg{display:block;width:100%;height:auto}
+.graphique svg.plan{min-width:33rem}
+.graphique svg path.s1,.graphique svg .pt.s1{fill:var(--s1)}
+.graphique svg path.s2,.graphique svg .pt.s2{fill:var(--s2)}
+.graphique svg path.s3,.graphique svg .pt.s3{fill:var(--s3)}
+.graphique svg path.trait{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.graphique svg path.trait.s1{stroke:var(--s1)}.graphique svg path.trait.s2{stroke:var(--s2)}
+.graphique svg path.trait.s3{stroke:var(--s3)}
+.graphique svg .pt{stroke:var(--papier);stroke-width:2}
+.graphique svg .depart{fill:var(--papier);stroke:var(--s1);stroke-width:2}
+.graphique svg .cible{fill:transparent}
+.graphique svg .grille{stroke:var(--filet);stroke-width:1}
+.graphique svg .base{stroke:var(--attenue);stroke-width:1}
+.graphique svg .lien{stroke:var(--attenue);stroke-width:2;opacity:.5}
+.graphique svg text{font-family:var(--sans);fill:var(--encre)}
+.graphique svg .grad,.graphique svg .an{font:400 11.5px var(--mono);fill:var(--attenue)}
+.graphique svg .grad{text-anchor:end}
+.graphique svg .an{text-anchor:middle}
+.graphique svg .val{font:600 12.5px var(--sans);text-anchor:middle;
+  paint-order:stroke;stroke:var(--papier);stroke-width:3px;stroke-linejoin:round}
+.graphique svg .val.deb{text-anchor:start}.graphique svg .val.fin{text-anchor:end}
+/* Le dessin tient dans l'écran : le texte grossit à mesure qu'il rapetisse. */
+@media(max-width:36rem){
+  .graphique svg:not(.plan) .grad,.graphique svg:not(.plan) .an{font-size:17px}
+  .graphique svg:not(.plan) .val{font-size:18px}
+  .graphique svg:not(.plan) .ligne{font-size:19px}
+}
+.graphique svg .ligne{font:400 13px var(--sans)}
+.graphique .source{margin:.4rem 0 0;font:400 .72rem/1.5 var(--mono);color:var(--attenue)}
+.graphique details{margin-top:.4rem;font-size:.84rem}
+.graphique details summary{cursor:pointer;color:var(--accent)}
+.graphique details table{border-collapse:collapse;margin-top:.5rem;font-variant-numeric:tabular-nums}
+.graphique details th,.graphique details td{padding:.25rem .8rem .25rem 0;border-bottom:1px solid var(--filet);text-align:left;vertical-align:top}
+.graphique details .r{text-align:right}
+
+/* Trois budgets : nœuds et flux. */
+
+/* Qui a perdu quelle ressource. */
+.schema.remplacement{display:grid;gap:1.1rem;margin-top:.8rem}
+.schema.remplacement h3{margin:0 0 .4rem;font:600 .95rem/1.3 var(--sans)}
+.schema.remplacement ol{list-style:none;margin:0;padding:0;display:grid;gap:.45rem}
+.schema.remplacement li{display:grid;grid-template-columns:3.2rem minmax(0,1fr) 1.4rem minmax(0,1fr);gap:.5rem;align-items:stretch}
+.schema.remplacement .quand{font:500 .8rem/1 var(--mono);color:var(--attenue);align-self:center}
+.schema.remplacement .perd,.schema.remplacement .recoit{border:1px solid var(--filet);border-radius:var(--rayon-s);padding:.45rem .7rem;font-size:.86rem;line-height:1.4}
+.schema.remplacement .perd{border-style:dashed}
+.schema.remplacement .recoit{background:var(--carte);border-width:2px;border-color:var(--s1)}
+.schema.remplacement .recoit.tva{border-color:var(--s3)}
+.schema.remplacement em{display:block;font:400 .68rem/1.5 var(--mono);font-style:normal;color:var(--attenue)}
+.schema.remplacement .fleche{align-self:center;text-align:center;color:var(--attenue)}
+@media(max-width:36rem){
+  .schema.remplacement li{grid-template-columns:minmax(0,1fr)}
+  .schema.remplacement .fleche{transform:rotate(90deg);line-height:1}
+}
+
+/* Frise des gouvernements et des budgets. */
+.schema.frise-budgets{list-style:none;margin:.9rem 0 0;padding:0;display:grid;gap:.9rem}
+.schema.frise-budgets li{margin:0}
+.schema.frise-budgets > li{align-items:start}
+.schema.frise-budgets > li{display:grid;grid-template-columns:3.6rem minmax(0,1fr);gap:.8rem}
+.schema.frise-budgets .millesime{font:500 1.05rem/1.4 var(--titre)}
+.schema.frise-budgets ul{list-style:none;margin:0;padding:0 0 0 .9rem;border-left:2px solid var(--filet);display:grid;gap:.4rem}
+.schema.frise-budgets ul li{display:flex;flex-wrap:wrap;gap:.2rem .6rem;align-items:baseline;font-size:.88rem;line-height:1.45}
+.schema.frise-budgets .date{font:400 .74rem/1.5 var(--mono);color:var(--attenue);min-width:6.2rem}
+.schema.frise-budgets .genre{font:500 .66rem/1.6 var(--mono);text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--filet);border-radius:3px;padding:0 .3rem}
+.schema.frise-budgets .force .genre,.schema.frise-budgets .censure .genre,.schema.frise-budgets .speciale .genre{background:var(--encre);border-color:var(--encre);color:var(--papier)}
+.schema.frise-budgets .gouv{font-weight:600}
+
+/* En bref des dossiers de l'étude : 2017 et la dernière année, côte à côte. */
+.evolutions{display:grid;gap:1.1rem 1.6rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));margin:.4rem 0 .9rem}
+.evolutions > div{border-top:2px solid var(--encre);padding-top:.55rem;min-width:0}
+.evolutions .quoi{display:block;font-size:.9rem;line-height:1.4}
+.evolutions .paire{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.2rem .7rem;margin:.45rem 0 .2rem}
+.evolutions .paire span{display:flex;flex-direction:column}
+.evolutions .paire small{font:500 .7rem/1.4 var(--mono);letter-spacing:.06em;color:var(--attenue)}
+.evolutions .paire b{font:500 1.55rem/1.1 var(--titre);letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.evolutions .paire span:first-child b{color:var(--attenue)}
+.evolutions .paire i{font-style:normal;font-size:1.3rem;line-height:1.6;color:var(--attenue)}
+.evolutions .ecart{display:block;font:600 .88rem/1.4 var(--sans)}
+.evolutions em{display:block;font:400 .7rem/1.4 var(--mono);font-style:normal;color:var(--attenue);margin-top:.3rem}
+
+/* La TVA en rubans : deux panneaux à la même échelle. */
+.graphique .panneaux{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1.4rem 1.6rem;margin-top:.8rem}
+.graphique .panneau{min-width:0}
+.graphique .panneau-titre{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem .6rem;margin:0 0 .3rem}
+.graphique .panneau-titre b{font:500 1.5rem/1.2 var(--titre)}
+.graphique .panneau-titre span{font:400 .78rem/1.4 var(--mono);color:var(--attenue)}
+.graphique svg .ruban{stroke:none;fill-opacity:.45}
+.graphique svg .ruban.s1,.graphique svg .barre.s1{fill:var(--s1)}
+.graphique svg .ruban.s2,.graphique svg .barre.s2{fill:var(--s2)}
+.graphique svg .ruban.s3,.graphique svg .barre.s3{fill:var(--s3)}
+.graphique svg .ruban.s0,.graphique svg .barre.s0{fill:var(--attenue)}
+.graphique svg .barre.s9{fill:var(--encre)}
+.graphique svg .etq-nom{font:600 13.5px var(--sans)}
+.graphique svg .etq-val{font:400 12.5px var(--mono);fill:var(--attenue)}
+
+/* Tableaux de l'étude : un nombre, une année ou un montant ne se coupe pas ;
+   un tableau trop large défile dans son conteneur au lieu de s'écraser. */
+.scroll td.n,.scroll th.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.graphique details td,.graphique details th{white-space:nowrap}
+
+/* Les volets d'une étude : des cartes, pas des pastilles. */
+.volets{margin:2.2rem 0 1rem;padding-top:1.4rem;border-top:2px solid var(--encre)}
+.volets h2{margin:.1rem 0 .4rem;font:500 1.5rem/1.25 var(--titre);text-wrap:balance}
+.volets .q{margin:0 0 1.1rem;max-width:44rem;color:var(--attenue)}
+.cartes-volets{list-style:none;margin:0;padding:0;display:grid;gap:.9rem;
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,19rem),1fr))}
+.cartes-volets li{margin:0;min-width:0}
+.cartes-volets a{display:flex;flex-direction:column;gap:.45rem;height:100%;box-sizing:border-box;padding:1rem 1.05rem .9rem;
+  background:var(--carte);border:1px solid var(--filet);border-radius:var(--rayon);color:var(--encre);text-decoration:none}
+.cartes-volets a:hover,.cartes-volets a:focus-visible{border-color:var(--accent)}
+.cartes-volets h3{margin:0;font:500 1.15rem/1.3 var(--titre)}
+.cartes-volets .accroche{margin:0;font-size:.88rem;line-height:1.5}
+.cartes-volets .repere{margin:.2rem 0 0;padding-top:.55rem;border-top:1px solid var(--filet);display:flex;flex-direction:column;gap:.15rem}
+.cartes-volets .repere .quoi{font-size:.78rem;line-height:1.4;color:var(--attenue)}
+.cartes-volets .repere .paire{display:flex;flex-wrap:wrap;align-items:baseline;gap:.1rem .45rem}
+.cartes-volets .repere b{font:500 1.2rem/1.2 var(--titre);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cartes-volets .repere small{font:500 .68rem/1.4 var(--mono);color:var(--attenue)}
+.cartes-volets .repere i{font-style:normal;color:var(--attenue)}
+.cartes-volets .repere .ecart{font:600 .8rem/1.4 var(--sans)}
+.cartes-volets .ouvrir{margin-top:auto;padding-top:.5rem;font:600 .82rem/1.4 var(--sans);color:var(--accent)}
+.etude .liens-cartes{margin-top:.2rem}
+.etude-renvoi{margin-top:0}

@@ -308,8 +308,9 @@ func buildRegistry(env *environment) *pipeline.Registry {
 		func(l Layout, fr *StatsTimeline) (string, any) {
 			return filepath.Join(e.out, "frise", "index.html"), struct {
 				Layout
-				F *StatsTimeline
-			}{l, fr}
+				F     *StatsTimeline
+				Study *Topic
+			}{l, fr, studyTopic()}
 		})
 	addPageNode(region, e, "dette", nil, "La dette publique", "dette.gohtml",
 		func(ctx context.Context, _ pipeline.Results) (*StatsDebt, error) { return loadDebt(ctx, e.pool) },
@@ -592,7 +593,8 @@ func buildRegistry(env *environment) *pipeline.Registry {
 				Layout
 				E       *Stats2027
 				Echelle *EchelleCandidats
-			}{l, e27, dep[*EchelleCandidats](d, "echelle-candidats")}); err != nil {
+				Study   *Topic
+			}{l, e27, dep[*EchelleCandidats](d, "echelle-candidats"), studyTopic()}); err != nil {
 				return nil, err
 			}
 			views := map[string]bool{}

@@ -28,14 +28,21 @@ type LinkPage struct{ Title, URL string }
 
 type Topic struct {
 	ID, Name, Doc string
-	Pages         []LinkPage
-	Family        *Family
-	D             *Doc
+	// Hook : ce que le volet d'une étude traite, en une phrase.
+	Hook   string
+	Pages  []LinkPage
+	Family *Family
+	D      *Doc
+	// Sub : les sous-dossiers d'un dossier chapeau. Les listes de la famille
+	// ne montrent que le chapeau ; chaque sous-dossier a sa page.
+	Sub    []*Topic
+	Parent *Topic
 
 	// Rempli par preparerSujets (sujet_page.go).
 	Lead                         template.HTML
 	Version                      string
 	InBrief                      []FigureKey
+	Evolutions                   []Evolution
 	Data                         template.HTML
 	Sections                     []SectionTopic
 	CountFramework, CountControl int
@@ -106,6 +113,15 @@ var families = []*Family{
 	{ID: "fiscalite", Name: "Fiscalité et patrimoine", Base: "sujets",
 		Intro: "La TVA, les niches fiscales, la fraude et l'évasion, les montages patrimoniaux, la richesse.",
 		Topics: []*Topic{
+			{ID: "fiscalite-2017-2027", Name: "La fiscalité de 2017 à 2027", Doc: "fiscalite-2017-2027-donnees", Sub: []*Topic{
+				{ID: "fiscalite-menages", Name: "Les ménages", Hook: "Impôt sur le revenu, CSG, cotisations salariales, primes et heures supplémentaires : ce qui a changé pour ceux qui travaillent et pour les retraités.", Doc: "fiscalite-menages-2017-2027-donnees"},
+				{ID: "fiscalite-capital", Name: "La fortune et le capital", Hook: "De l'ISF à l'IFI, les successions, les dividendes et les prélèvements sur le patrimoine des ménages.", Doc: "fiscalite-capital-2017-2027-donnees"},
+				{ID: "fiscalite-trois-budgets", Name: "Les trois budgets et les exonérations", Hook: "État, Sécurité sociale, collectivités : ce que chacun reçoit, ce qu'il se transfère, et la compensation des exonérations de cotisations.", Doc: "fiscalite-trois-budgets-2017-2027-donnees"},
+				{ID: "fiscalite-tva", Name: "Qui reçoit la TVA", Hook: "Comment la TVA est partagée entre l'État, la Sécurité sociale et les collectivités, texte après texte.", Doc: "fiscalite-tva-2017-2027-donnees"},
+				{ID: "fiscalite-collectivites", Name: "Les collectivités et les impôts locaux", Hook: "Taxe d'habitation, CVAE, contrats de Cahors, efforts demandés : ce que les collectivités ont perdu, et ce qu'elles reçoivent à la place.", Doc: "fiscalite-collectivites-2017-2027-donnees"},
+				{ID: "fiscalite-entreprises", Name: "Les entreprises", Hook: "Taux de l'impôt sur les sociétés, CICE, suppression de la CVAE, contributions exceptionnelles sur les grandes entreprises.", Doc: "fiscalite-entreprises-2017-2027-donnees"},
+				{ID: "fiscalite-ecologie", Name: "L'écologie et l'énergie", Hook: "Taxe carbone arrêtée, électricité, malus automobile, boucliers énergétiques, recettes des taxes environnementales.", Doc: "fiscalite-ecologie-2017-2027-donnees"},
+			}},
 			{ID: "tva", Name: "TVA", Doc: "tva-donnees"},
 			{ID: "depenses-fiscales", Name: "Dépenses fiscales (niches)", Doc: "depenses-fiscales-donnees"},
 			{ID: "fraude-fiscale", Name: "Fraude fiscale", Doc: "fraude-fiscale-donnees"},
@@ -217,8 +233,21 @@ func init() {
 	for _, f := range families {
 		for _, s := range f.Topics {
 			s.Family = f
+			for _, sub := range s.Sub {
+				sub.Family, sub.Parent = f, s
+			}
 		}
 	}
+}
+
+// AllTopics : les sujets de la famille, chacun suivi de ses sous-dossiers —
+// tout ce qui a une page. f.Topics seul sert aux listes et aux décomptes.
+func (f *Family) AllTopics() []*Topic {
+	var out []*Topic
+	for _, s := range f.Topics {
+		out = append(append(out, s), s.Sub...)
+	}
+	return out
 }
 
 // familiesTopics : les neuf familles de l'entrée « Sujets », sans l'argent public.
@@ -244,7 +273,7 @@ func familyMoney() *Family {
 // topicDuDoc : le sujet qu'un dossier alimente, s'il en alimente un.
 func topicDuDoc(slug string) *Topic {
 	for _, f := range families {
-		for _, s := range f.Topics {
+		for _, s := range f.AllTopics() {
 			if s.Doc == slug {
 				return s
 			}
@@ -513,7 +542,7 @@ func rattacherDocs(docs []*Doc) error {
 	}
 	var missing []string
 	for _, f := range families {
-		for _, s := range f.Topics {
+		for _, s := range f.AllTopics() {
 			if s.Doc == "" {
 				continue
 			}
@@ -528,6 +557,24 @@ func rattacherDocs(docs []*Doc) error {
 		return fmt.Errorf("dossiers absents de docs/ : %s", strings.Join(missing, ", "))
 	}
 	return nil
+}
+
+var reSiteLink = regexp.MustCompile(`<a href="/([^/"][^"]*)?"`)
+
+// prefixSiteLinks pose le préfixe du site devant les liens qu'un dossier écrit
+// depuis la racine (« /depute/… ») : sans lui, ils sortent d'un site publié
+// sous un sous-répertoire.
+func prefixSiteLinks(body, root string) string {
+	if root == "" {
+		return body
+	}
+	return reSiteLink.ReplaceAllStringFunc(body, func(m string) string {
+		path := strings.TrimPrefix(m, `<a href="`)
+		if strings.HasPrefix(path, root+"/") {
+			return m
+		}
+		return `<a href="` + root + path
+	})
 }
 
 var reLinkMD = regexp.MustCompile(`<a href="(?:\.\./)?(?:docs/)?([A-Za-z0-9_-]+)\.md(#[^"]*)?">([^<]*)</a>`)
@@ -549,6 +596,7 @@ func rewriteLinksDocs(docs []*Doc, root string) {
 		titles[d.Slug] = d.Title
 	}
 	for _, d := range docs {
+		d.Body = template.HTML(prefixSiteLinks(string(d.Body), root))
 		d.Body = template.HTML(reLinkMD.ReplaceAllStringFunc(string(d.Body), func(m string) string {
 			g := reLinkMD.FindStringSubmatch(m)
 			slug, fragment, text := g[1], g[2], g[3]
@@ -645,4 +693,17 @@ func mosaicThousand(a *DataHome) string {
 	}
 	b.WriteString(`</svg>`)
 	return b.String()
+}
+
+// studyTopic : le dossier d'ensemble de l'étude sur la fiscalité 2017-2027,
+// pour les pages qui y renvoient (présidentielle 2027, fresque de la Ve République).
+func studyTopic() *Topic {
+	for _, f := range families {
+		for _, t := range f.Topics {
+			if t.ID == "fiscalite-2017-2027" {
+				return t
+			}
+		}
+	}
+	return nil
 }

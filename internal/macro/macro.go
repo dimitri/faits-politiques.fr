@@ -421,7 +421,7 @@ func buildSeries() []series {
 			Query: "gov_10a_exp?format=JSON&lang=FR&geo=FR&sector=S13&unit=MIO_EUR&na_item=TE&cofog99=" + c.code,
 		})
 	}
-	return out
+	return append(out, fiscalStudySeries()...)
 }
 
 func Ingest(ctx context.Context, pool *pgxpool.Pool, arch *archive.Archive) error {
