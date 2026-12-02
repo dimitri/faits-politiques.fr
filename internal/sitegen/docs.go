@@ -159,6 +159,9 @@ func loadDocs(dir string) ([]*Doc, error) {
 		// page ne défile jamais latéralement.
 		body = strings.ReplaceAll(body, "<table>", `<div class="scroll"><table>`)
 		body = strings.ReplaceAll(body, "</table>", `</table></div>`)
+		if strings.HasPrefix(e.Name(), "fiscalite-") {
+			body = markShortCells(body)
+		}
 
 		d := &Doc{
 			Slug:  strings.TrimSuffix(e.Name(), ".md"),

@@ -375,6 +375,39 @@ var checks = []check{
 		min: 3,
 	},
 	{
+		// docs/fiscalite-*-2017-2027-donnees.md : les impôts de chacun des
+		// trois ensembles publics, et leur total.
+		name: "les recettes fiscales sont réparties entre les trois ensembles publics",
+		query: `SELECT count(DISTINCT secteur) FROM core.recette_fiscale
+		         WHERE secteur IN ('S13','S1311','S1313','S1314')`,
+		min: 4,
+	},
+	{
+		// Un impôt est compté dans un seul des trois ensembles : leur somme
+		// redonne le total, à l'arrondi près.
+		name: "la TVA, les impôts et les cotisations des trois ensembles recomposent le total",
+		query: `SELECT count(*) FROM (
+		          SELECT poste, annee FROM core.recette_fiscale
+		           WHERE poste IN ('D211','D2','D5','D61')
+		           GROUP BY poste, annee
+		          HAVING abs(sum(montant_meur) FILTER (WHERE secteur = 'S13')
+		                   - sum(montant_meur) FILTER (WHERE secteur <> 'S13')) > 2) x`,
+	},
+	{
+		name: "le PIB et la comparaison européenne des prélèvements sont chargés",
+		query: `SELECT count(DISTINCT serie_code) FROM core.macro_value
+		         WHERE serie_code = 'pib.meur' OR serie_code LIKE 'prelevements.pib.%'`,
+		min: 12,
+	},
+	{
+		// 8 mesures (six fonctions, taux de remplacement, reste à charge) dans
+		// 11 pays : de quoi comparer ce que les prélèvements financent.
+		name: "la contrepartie des prélèvements est chargée pour les onze pays comparés",
+		query: `SELECT count(DISTINCT serie_code) FROM core.macro_value
+		         WHERE serie_code LIKE 'contrepartie.%' AND annee = 2017`,
+		min: 88,
+	},
+	{
 		name: "les mandats locaux sont chargés, tous niveaux",
 		query: `SELECT count(DISTINCT mandate_type) FROM core.mandate
 		         WHERE mandate_type IN ('MAIRE','CONSEILLER_MUNICIPAL','CONSEILLER_COMMUNAUTAIRE',

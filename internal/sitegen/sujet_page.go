@@ -824,7 +824,7 @@ func prepareTopics(ctx context.Context, pool *pgxpool.Pool, out, root, dataDir s
 		return err
 	}
 	for _, f := range families {
-		for _, s := range f.Topics {
+		for _, s := range f.AllTopics() {
 			if s.D == nil {
 				continue
 			}
@@ -837,6 +837,14 @@ func prepareTopics(ctx context.Context, pool *pgxpool.Pool, out, root, dataDir s
 			splitDossier(s, facts[s.Doc], credits[s.Doc], root, judicial)
 			s.InBrief = inBrief(ctx, pool, s, acc, credits[s.Doc])
 			switch {
+			case strings.HasPrefix(s.ID, "fiscalite-"):
+				s.Evolutions = studyEvolutions(ctx, pool, s.ID)
+				for _, e := range s.Evolutions {
+					s.InBrief = append(s.InBrief, e.Compact())
+				}
+				if s.Data, err = fiscalFigures(ctx, pool, s.ID, root); err != nil {
+					return fmt.Errorf("%s : %w", s.ID, err)
+				}
 			case s.ID == "collectivites":
 				s.Data = dataAuthorities(out, root)
 			case len(s.Pages) > 0:

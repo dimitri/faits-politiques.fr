@@ -13,8 +13,11 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
-// Les 93 postes de recettes fiscales et sociales publiés par Eurostat pour la
-// France, de 1995 à aujourd'hui.
+// Les postes de recettes fiscales et sociales publiés par Eurostat pour la
+// France, de 1995 à aujourd'hui, pour l'ensemble des administrations publiques
+// (S13) et pour chacun de ses trois ensembles : administration centrale,
+// administrations locales, administrations de sécurité sociale. Un impôt y est
+// compté dans l'ensemble qui le reçoit — la TVA partagée aussi.
 //
 // Pourquoi une table dédiée plutôt que 93 entrées dans ref.macro_serie : cette
 // dernière est éditoriale — chaque série y porte une définition écrite à la
@@ -22,9 +25,8 @@ import (
 // vingt-treize postes ne sont pas quatre-vingt-treize décisions éditoriales,
 // c'est une NOMENCLATURE. Elle se charge telle que la source la publie, avec
 // ses libellés, et le travail éditorial porte sur la façon de la lire.
-const fiscalQuery = "gov_10a_taxag?format=JSON&lang=FR&geo=FR&sector=S13&unit=MIO_EUR"
-
-const fiscalSector = "S13"
+const fiscalQuery = "gov_10a_taxag?format=JSON&lang=FR&geo=FR&unit=MIO_EUR" +
+	"&sector=S13&sector=S1311&sector=S1313&sector=S1314"
 
 func IngestTaxRevenue(ctx context.Context, pool *pgxpool.Pool, arch *archive.Archive) error {
 	srcID, err := arch.EnsureSource(ctx, SourceEurostat)
@@ -49,40 +51,13 @@ func IngestTaxRevenue(ctx context.Context, pool *pgxpool.Pool, arch *archive.Arc
 		return fail(err)
 	}
 
-	var doc struct {
-		Value     map[string]float64 `json:"value"`
-		Dimension map[string]struct {
-			Category struct {
-				Index map[string]int    `json:"index"`
-				Label map[string]string `json:"label"`
-			} `json:"category"`
-		} `json:"dimension"`
-	}
-	if err := json.Unmarshal(raw, &doc); err != nil {
-		return fail(fmt.Errorf("réponse Eurostat illisible : %w", err))
-	}
-	items := doc.Dimension["na_item"].Category
-	timeDim := doc.Dimension["time"].Category
-	if len(items.Index) == 0 || len(timeDim.Index) == 0 {
-		return fail(fmt.Errorf("dimensions na_item ou time absentes"))
+	labels, values, rejectedKey, err := decodeTaxRevenue(raw)
+	if err != nil {
+		return fail(err)
 	}
 
-	// La réponse est un tableau aplati : l'indice d'une valeur encode la
-	// position dans le produit cartésien des dimensions. Ici deux dimensions
-	// varient seulement, poste et année, dans cet ordre.
-	itemByIndex := make([]string, len(items.Index))
-	for code, i := range items.Index {
-		itemByIndex[i] = code
-	}
-	yearByIndex := make([]string, len(timeDim.Index))
-	for y, i := range timeDim.Index {
-		yearByIndex[i] = y
-	}
-	yearCount := len(yearByIndex)
-
-	refRows := make([][]any, 0, len(items.Index))
-	for code := range items.Index {
-		label := items.Label[code]
+	refRows := make([][]any, 0, len(labels))
+	for code, label := range labels {
 		if label == "" {
 			label = code
 		}
@@ -91,22 +66,9 @@ func IngestTaxRevenue(ctx context.Context, pool *pgxpool.Pool, arch *archive.Arc
 		// une seconde fois à ses propres composantes.
 		refRows = append(refRows, []any{code, label, strings.Contains(code, "_"), itemDepth(code)})
 	}
-
-	var valRows [][]any
-	var rejectedKey, rejectedItem int
-	for k, v := range doc.Value {
-		i, err := strconv.Atoi(k)
-		if err != nil || i < 0 || i >= len(itemByIndex)*yearCount {
-			rejectedKey++
-			continue
-		}
-		code := itemByIndex[i/yearCount]
-		year, err := strconv.Atoi(yearByIndex[i%yearCount])
-		if code == "" || err != nil {
-			rejectedItem++
-			continue
-		}
-		valRows = append(valRows, []any{code, fiscalSector, year, v, srcID})
+	valRows := make([][]any, len(values))
+	for i, v := range values {
+		valRows[i] = []any{v.item, v.sector, v.year, v.value, srcID}
 	}
 
 	tx, err := pool.Begin(ctx)
@@ -165,14 +127,89 @@ func IngestTaxRevenue(ctx context.Context, pool *pgxpool.Pool, arch *archive.Arc
 	}
 
 	arch.EndRun(ctx, runID, "SUCCESS", map[string]any{
-		"lignes_recues":       len(doc.Value),
+		"lignes_recues":       len(values) + rejectedKey,
 		"lignes_chargees":     len(valRows),
 		"rejet_cle_illisible": rejectedKey,
-		"rejet_poste_inconnu": rejectedItem,
 		"postes":              len(refRows),
 	}, "")
 	fmt.Printf("  recettes fiscales : %d postes, %d valeurs\n", len(refRows), len(valRows))
 	return nil
+}
+
+type taxValue struct {
+	item, sector string
+	year         int
+	value        float64
+}
+
+// decodeTaxRevenue lit la réponse JSON-stat : un tableau aplati dont l'indice
+// encode la position dans le produit cartésien des dimensions, dans l'ordre de
+// « id » et selon les tailles de « size ». Elle rend les libellés des postes,
+// les valeurs publiées et le nombre d'indices illisibles.
+func decodeTaxRevenue(raw []byte) (items map[string]string, values []taxValue, rejected int, err error) {
+	var doc struct {
+		ID        []string           `json:"id"`
+		Size      []int              `json:"size"`
+		Value     map[string]float64 `json:"value"`
+		Dimension map[string]struct {
+			Category struct {
+				Index map[string]int    `json:"index"`
+				Label map[string]string `json:"label"`
+			} `json:"category"`
+		} `json:"dimension"`
+	}
+	if err := json.Unmarshal(raw, &doc); err != nil {
+		return nil, nil, 0, fmt.Errorf("réponse Eurostat illisible : %w", err)
+	}
+	if len(doc.ID) == 0 || len(doc.ID) != len(doc.Size) {
+		return nil, nil, 0, fmt.Errorf("dimensions et tailles incohérentes")
+	}
+	codes := make([][]string, len(doc.ID))
+	position := map[string]int{}
+	total := 1
+	for d, name := range doc.ID {
+		position[name] = d
+		codes[d] = make([]string, doc.Size[d])
+		for code, i := range doc.Dimension[name].Category.Index {
+			if i < 0 || i >= doc.Size[d] {
+				return nil, nil, 0, fmt.Errorf("dimension %s : indice %d hors taille", name, i)
+			}
+			codes[d][i] = code
+		}
+		total *= doc.Size[d]
+		if name != "na_item" && name != "sector" && name != "time" && doc.Size[d] != 1 {
+			return nil, nil, 0, fmt.Errorf("dimension %s : %d modalités, une seule attendue", name, doc.Size[d])
+		}
+	}
+	for _, name := range []string{"na_item", "sector", "time"} {
+		if _, ok := position[name]; !ok {
+			return nil, nil, 0, fmt.Errorf("dimension %s absente", name)
+		}
+	}
+	items = map[string]string{}
+	itemLabels := doc.Dimension["na_item"].Category.Label
+	for _, code := range codes[position["na_item"]] {
+		items[code] = itemLabels[code]
+	}
+	for k, v := range doc.Value {
+		i, err := strconv.Atoi(k)
+		if err != nil || i < 0 || i >= total {
+			rejected++
+			continue
+		}
+		at := make([]string, len(doc.ID))
+		for d := len(doc.ID) - 1; d >= 0; d-- {
+			at[d] = codes[d][i%doc.Size[d]]
+			i /= doc.Size[d]
+		}
+		year, err := strconv.Atoi(at[position["time"]])
+		if err != nil {
+			rejected++
+			continue
+		}
+		values = append(values, taxValue{at[position["na_item"]], at[position["sector"]], year, v})
+	}
+	return items, values, rejected, nil
 }
 
 // itemDepth : combien de niveaux le code descend dans la nomenclature.
