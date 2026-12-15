@@ -12,3 +12,11 @@
 /inventaire
 
 /.claude/worktrees/
+
+# Dossiers de travail nominatifs : jamais publiés, jamais commités.
+/enquete/
+# Pages partagées par leur seule adresse : hors de git, le dépôt est public.
+/docs/partage/
+
+# Script du dossier Worldline : son texte nomme des personnes, il reste hors de git.
+/scripts/diagramme_worldline.py
