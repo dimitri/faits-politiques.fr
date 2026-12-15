@@ -1,0 +1,15 @@
+{{define "content"}}
+<p class="note abs">Document de travail partagé par son adresse : il n'est lié à aucune page du site et les moteurs de
+recherche sont priés de ne pas l'indexer. Il décrit sans porter de verdict.</p>
+<div class="doc-page">
+  <article class="prose">
+    {{.D.Body}}
+  </article>
+  {{if gt (len .D.Sections) 2}}
+  <nav class="doc-toc" aria-label="Sommaire">
+    <p class="lb">Sommaire</p>
+    <ul>{{range .D.Sections}}<li><a href="#{{.ID}}">{{.Title}}</a></li>{{end}}</ul>
+  </nav>
+  {{end}}
+</div>
+{{end}}

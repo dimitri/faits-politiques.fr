@@ -845,6 +845,13 @@ func prepareTopics(ctx context.Context, pool *pgxpool.Pool, out, root, dataDir s
 				if s.Data, err = fiscalFigures(ctx, pool, s.ID, root); err != nil {
 					return fmt.Errorf("%s : %w", s.ID, err)
 				}
+			case s.ID == "commande-publique":
+				if s.Evolutions, err = publicProcurementEvolutions(ctx, pool); err != nil {
+					return fmt.Errorf("%s : %w", s.ID, err)
+				}
+				if s.Data, err = publicProcurementFigures(ctx, pool); err != nil {
+					return fmt.Errorf("%s : %w", s.ID, err)
+				}
 			case s.ID == "collectivites":
 				s.Data = dataAuthorities(out, root)
 			case len(s.Pages) > 0:

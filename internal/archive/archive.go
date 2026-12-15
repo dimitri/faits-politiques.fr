@@ -613,6 +613,19 @@ func (a *Archive) fetchOnce(ctx context.Context, sourceID int64, runID int64, ur
 	sum := hex.EncodeToString(h.Sum(nil))
 	now := time.Now().UTC()
 	key := filepath.Join(fmt.Sprintf("%04d/%02d/%02d", now.Year(), now.Month(), now.Day()), sum+ext)
+	// Le chemin porte la date : un contenu déjà scellé un autre jour garde son
+	// premier fichier, sinon chaque nouveau téléchargement en écrirait une
+	// copie que la base ne désigne pas.
+	var known *string
+	if err := a.Pool.QueryRow(ctx, `SELECT storage_key FROM raw.document WHERE sha256 = decode($1,'hex')`,
+		sum).Scan(&known); err != nil && !errors.Is(err, pgx.ErrNoRows) {
+		return nil, err
+	}
+	if known != nil {
+		if _, err := os.Stat(filepath.Join(a.Root, *known)); err == nil {
+			key = *known
+		}
+	}
 	dst := filepath.Join(a.Root, key)
 	if err := os.MkdirAll(filepath.Dir(dst), 0o755); err != nil {
 		return nil, err

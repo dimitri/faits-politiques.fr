@@ -408,6 +408,13 @@ var checks = []check{
 		min: 88,
 	},
 	{
+		name: "le répertoire des représentants d'intérêts est chargé, avec ses actions déclarées",
+		query: `SELECT least(count(DISTINCT (type_identifiant, identifiant)) / 2000, 1)
+		             + least(count(*) / 50000, 1) FROM core.representant_activite`,
+		min:     2,
+		sources: []string{"hatvp-repertoire"},
+	},
+	{
 		name: "les mandats locaux sont chargés, tous niveaux",
 		query: `SELECT count(DISTINCT mandate_type) FROM core.mandate
 		         WHERE mandate_type IN ('MAIRE','CONSEILLER_MUNICIPAL','CONSEILLER_COMMUNAUTAIRE',
@@ -1164,6 +1171,22 @@ var checks = []check{
 		// marginale plutôt que de devenir majoritaire sans qu'on s'en aperçoive.
 		name:  "les DECP : moins de 0,1 % de dates de notification antérieures à 2000",
 		query: `SELECT (count(*) FILTER (WHERE date_notification < '2000-01-01') > count(*) / 1000) ::int FROM core.public_contract`,
+	},
+	{
+		// docs/commande-publique-aides-2017-2027-donnees.md donne des montants
+		// « sans les montants signalés anormaux » : si le producteur cessait
+		// de signaler ses plus grosses valeurs, ces totaux exploseraient.
+		name: "les DECP : au plus dix montants de 10 Md€ ou plus sans signalement d'anomalie",
+		query: `SELECT (count(*) > 10)::int FROM core.public_contract
+		         WHERE montant >= 1e10 AND coalesce(montant_anomalie, '') = ''`,
+	},
+	{
+		// Le graphique du même dossier sépare les dépenses fiscales des
+		// entreprises : sans la nature du bénéficiaire, il serait vide.
+		name: "les dépenses fiscales des entreprises sont identifiées de 2018 à 2025",
+		query: `SELECT count(DISTINCT annee) FROM derived.depense_fiscale_retenue
+		         WHERE nature = 'ENTREPRISES' AND annee BETWEEN 2018 AND 2025`,
+		min: 8,
 	},
 	{
 		// Le total d'ETP d'un établissement ne peut pas être inférieur à ses

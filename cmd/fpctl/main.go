@@ -72,6 +72,8 @@ func main() {
 		commandProvision(),
 		commandSync(),
 		commandDump(),
+		commandPrune(),
+		commandINPI(),
 	)
 	// Remplace l'aide générée par cobra (une liste d'options) par la vraie
 	// page de manuel : « fpctl help » et « fpctl help <verbe> » doivent se

@@ -954,7 +954,8 @@ func buildGuidesAndTopics(e *environment, docs []*Doc, year int) error {
 			return err
 		}
 	}
-	return nil
+	// Les documents partagés par leur seule adresse, hors navigation (partage.go).
+	return buildShared(e)
 }
 
 // buildProfilePages reprend verbatim les cinq boucles de fiches (personnes,

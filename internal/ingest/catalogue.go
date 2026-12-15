@@ -27,6 +27,7 @@ import (
 	"github.com/faits-politiques/faits-politiques/internal/hatvp"
 	"github.com/faits-politiques/faits-politiques/internal/hydro"
 	"github.com/faits-politiques/faits-politiques/internal/immigration"
+	"github.com/faits-politiques/faits-politiques/internal/inpi"
 	"github.com/faits-politiques/faits-politiques/internal/international"
 	"github.com/faits-politiques/faits-politiques/internal/jeunesse"
 	"github.com/faits-politiques/faits-politiques/internal/jorf"
@@ -540,6 +541,14 @@ var catalogue = []Source{
 	{Nom: "hatvp", Categorie: CategorieSocial, Description: "déclarations d'intérêts et de patrimoine (HATVP)",
 		Executer: func(ctx context.Context, pool *pgxpool.Pool, arch *archive.Archive, rawDir string) error {
 			return hatvp.Ingest(ctx, pool, arch)
+		}},
+	{Nom: "hatvp-repertoire", Categorie: CategorieTransparence, Description: "répertoire des représentants d'intérêts (HATVP)",
+		Executer: func(ctx context.Context, pool *pgxpool.Pool, arch *archive.Archive, rawDir string) error {
+			return hatvp.IngestRepertoire(ctx, pool, arch)
+		}},
+	{Nom: "inpi-rne", Categorie: CategorieTransparence, Description: "Registre national des entreprises, dirigeants (compte INPI requis, stock de 15 Go)",
+		Executer: func(ctx context.Context, pool *pgxpool.Pool, arch *archive.Archive, rawDir string) error {
+			return inpi.Ingest(ctx, pool, arch)
 		}},
 	{Nom: "vieillesse", Categorie: CategorieSocial, Description: "branche autonomie (APA à domicile)",
 		Executer: func(ctx context.Context, pool *pgxpool.Pool, arch *archive.Archive, rawDir string) error {

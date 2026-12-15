@@ -60,6 +60,10 @@ func writeSitemap(out, canonicalBase string) (int, error) {
 		if rel != "/" {
 			rel += "/"
 		}
+		// Les pages partagées par leur seule adresse ne sont pas annoncées.
+		if strings.HasPrefix(rel, "/partage/") {
+			return nil
+		}
 		section := "accueil"
 		if seg := strings.SplitN(strings.TrimPrefix(rel, "/"), "/", 2); seg[0] != "" {
 			section = seg[0]
