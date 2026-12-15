@@ -37,6 +37,10 @@ type Topic struct {
 	// ne montrent que le chapeau ; chaque sous-dossier a sa page.
 	Sub    []*Topic
 	Parent *Topic
+	// Study : le chapeau est une étude découpée en volets qui le composent ;
+	// sinon, les sous-dossiers complètent un dossier qui se lit seul. Seul le
+	// texte de la page change.
+	Study bool
 
 	// Rempli par preparerSujets (sujet_page.go).
 	Lead                         template.HTML
@@ -113,7 +117,7 @@ var families = []*Family{
 	{ID: "fiscalite", Name: "Fiscalité et patrimoine", Base: "sujets",
 		Intro: "La TVA, les niches fiscales, la fraude et l'évasion, les montages patrimoniaux, la richesse.",
 		Topics: []*Topic{
-			{ID: "fiscalite-2017-2027", Name: "La fiscalité de 2017 à 2027", Doc: "fiscalite-2017-2027-donnees", Sub: []*Topic{
+			{ID: "fiscalite-2017-2027", Name: "La fiscalité de 2017 à 2027", Doc: "fiscalite-2017-2027-donnees", Study: true, Sub: []*Topic{
 				{ID: "fiscalite-menages", Name: "Les ménages", Hook: "Impôt sur le revenu, CSG, cotisations salariales, primes et heures supplémentaires : ce qui a changé pour ceux qui travaillent et pour les retraités.", Doc: "fiscalite-menages-2017-2027-donnees"},
 				{ID: "fiscalite-capital", Name: "La fortune et le capital", Hook: "De l'ISF à l'IFI, les successions, les dividendes et les prélèvements sur le patrimoine des ménages.", Doc: "fiscalite-capital-2017-2027-donnees"},
 				{ID: "fiscalite-trois-budgets", Name: "Les trois budgets et les exonérations", Hook: "État, Sécurité sociale, collectivités : ce que chacun reçoit, ce qu'il se transfère, et la compensation des exonérations de cotisations.", Doc: "fiscalite-trois-budgets-2017-2027-donnees"},
@@ -135,12 +139,15 @@ var families = []*Family{
 	// industrielle et les filières stratégiques (« Industrie et
 	// souveraineté », juste après).
 	{ID: "economie-entreprises", Name: "Économie et entreprises", Base: "sujets",
-		Intro: "L'État actionnaire, l'investissement public, l'emploi et les aides aux entreprises.",
+		Intro: "L'État actionnaire, l'investissement public, l'emploi, la commande publique et les aides aux entreprises.",
 		Cofog: []string{"GF04"}, Topics: []*Topic{
 			{ID: "economie", Name: "Économie et participations de l'État", Doc: "economie-participations-donnees", Pages: []LinkPage{{"Dividendes et participations", "dividendes/"}}},
 			{ID: "investissement", Name: "Investissement et dividendes des entreprises", Doc: "investissement-entreprises-donnees"},
 			{ID: "nationalisation-privatisation", Name: "Nationalisations et privatisations", Doc: "nationalisation-privatisation-donnees"},
 			{ID: "emploi", Name: "Emploi et aides aux entreprises", Doc: "emploi-aides-entreprises-donnees"},
+			{ID: "commande-publique", Name: "Commande publique et aides aux entreprises", Doc: "commande-publique-aides-2017-2027-donnees", Sub: []*Topic{
+				{ID: "commande-publique-societes-recentes", Name: "Sociétés créées peu avant un marché ou une aide", Hook: "Combien de sociétés obtiennent un marché public ou une aide d'État d'au moins 400 000 euros dans les huit mois qui suivent leur création, sans les nommer.", Doc: "commande-publique-societes-recentes-donnees"},
+			}},
 		}},
 	{ID: "industrie-souverainete", Name: "Industrie et souveraineté", Base: "sujets",
 		Intro: "France 2030, souveraineté numérique, l'appareil productif, les grands ports.",

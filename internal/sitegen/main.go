@@ -71,6 +71,8 @@ type Layout struct {
 	Image          string
 	ImageW, ImageH int
 	CanonicalBase  string
+	// NoIndex : la page demande aux moteurs de ne pas l'indexer (partage.go).
+	NoIndex bool
 	// SchemaExtra : un second bloc JSON-LD propre à la page (Person pour un
 	// député ou un candidat, GovernmentOrganization pour un groupe ou un
 	// parti...), en plus du WebSite/Organization que base.gohtml pose sur

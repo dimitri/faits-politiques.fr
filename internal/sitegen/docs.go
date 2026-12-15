@@ -159,7 +159,7 @@ func loadDocs(dir string) ([]*Doc, error) {
 		// page ne défile jamais latéralement.
 		body = strings.ReplaceAll(body, "<table>", `<div class="scroll"><table>`)
 		body = strings.ReplaceAll(body, "</table>", `</table></div>`)
-		if strings.HasPrefix(e.Name(), "fiscalite-") {
+		if strings.HasPrefix(e.Name(), "fiscalite-") || strings.HasPrefix(e.Name(), "commande-publique-") || dir == sharedDir {
 			body = markShortCells(body)
 		}
 

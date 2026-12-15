@@ -2017,8 +2017,8 @@ ul.vg-limites{padding-left:1.1rem;display:grid;gap:.6rem;max-width:46rem}
 .graphique svg path.trait{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .graphique svg path.trait.s1{stroke:var(--s1)}.graphique svg path.trait.s2{stroke:var(--s2)}
 .graphique svg path.trait.s3{stroke:var(--s3)}
-.graphique svg .pt{stroke:var(--papier);stroke-width:2}
-.graphique svg .depart{fill:var(--papier);stroke:var(--s1);stroke-width:2}
+.graphique svg .pt{stroke:var(--carte);stroke-width:2}
+.graphique svg .depart{fill:var(--carte);stroke:var(--s1);stroke-width:2}
 .graphique svg .cible{fill:transparent}
 .graphique svg .grille{stroke:var(--filet);stroke-width:1}
 .graphique svg .base{stroke:var(--attenue);stroke-width:1}
@@ -2106,7 +2106,7 @@ ul.vg-limites{padding-left:1.1rem;display:grid;gap:.6rem;max-width:46rem}
 
 /* Tableaux de l'étude : un nombre, une année ou un montant ne se coupe pas ;
    un tableau trop large défile dans son conteneur au lieu de s'écraser. */
-.scroll td.n,.scroll th.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll td.nw,.scroll th.nw{white-space:nowrap;font-variant-numeric:tabular-nums}
 .graphique details td,.graphique details th{white-space:nowrap}
 
 /* Les volets d'une étude : des cartes, pas des pastilles. */
@@ -2131,3 +2131,109 @@ ul.vg-limites{padding-left:1.1rem;display:grid;gap:.6rem;max-width:46rem}
 .cartes-volets .ouvrir{margin-top:auto;padding-top:.5rem;font:600 .82rem/1.4 var(--sans);color:var(--accent)}
 .etude .liens-cartes{margin-top:.2rem}
 .etude-renvoi{margin-top:0}
+
+/* Barres couchées qui suivent la largeur : libellé, barre, valeur écrite. */
+.barres-h{list-style:none;margin:.7rem 0 0;padding:0;display:grid;gap:.45rem}
+.barres-h li{margin:0;display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:.1rem .8rem;align-items:center}
+.barres-h .quoi{font-size:.84rem;line-height:1.35}
+.barres-h .piste{display:flex;align-items:center;gap:.45rem;border-left:1px solid var(--attenue);min-width:0}
+.barres-h i{display:block;height:.85rem;border-radius:0 4px 4px 0;flex:0 0 auto}
+.barres-h i.s1{background:var(--s1)}.barres-h i.s2{background:var(--s2)}.barres-h i.s3{background:var(--s3)}
+.barres-h b{font-size:.82rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:34rem){.barres-h li{grid-template-columns:minmax(0,1fr)}}
+
+/* Diagrammes de relations : un nœud central, des groupes autour ; en colonne
+   sur un téléphone. */
+.noeud-central{margin:0;justify-self:center;text-align:center;border:2px solid var(--encre);border-radius:var(--rayon);
+  padding:.6rem 1.4rem;background:var(--carte);font:600 1.15rem/1.3 var(--titre)}
+.noeud-central span{display:block;font:400 .78rem/1.4 var(--sans);color:var(--attenue)}
+.schema-liens{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin:.8rem 0}
+.schema-liens > .noeud-central{grid-column:1/-1;grid-row:2}
+.schema-liens section{border:1px solid var(--filet);border-radius:var(--rayon);background:var(--carte);padding:.7rem .85rem;min-width:0}
+.schema-liens h4{margin:0 0 .4rem;font:600 .86rem/1.35 var(--sans)}
+.schema-liens ul{margin:.2rem 0 0;padding-left:0;list-style:none}
+.schema-liens li{margin:.35rem 0;font-size:.85rem;line-height:1.4}
+.schema-liens .barres-h li{grid-template-columns:minmax(0,1fr)}
+.arbre{display:flex;flex-direction:column;align-items:center;margin:.8rem 0}
+.arbre .branches{list-style:none;width:100%;margin:0;padding:1rem 0 0;display:grid;gap:1rem;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));align-items:start;border-top:0}
+.arbre > .noeud-central{position:relative;margin-bottom:.9rem}
+.arbre > .noeud-central::after{content:"";position:absolute;left:50%;top:100%;height:.9rem;border-left:2px solid var(--attenue)}
+.arbre .branches > li{margin:0;border-top:2px solid var(--attenue);padding-top:.5rem}
+.arbre .qui{margin:0 0 .25rem;font-weight:600;font-size:.92rem}
+.arbre .branches ul{list-style:none;margin:0 0 0 .35rem;padding:0;border-left:1.5px solid var(--filet)}
+.arbre .branches ul li{position:relative;margin:0;padding:.28rem 0 .28rem 1rem;font-size:.82rem;line-height:1.4}
+.arbre .branches ul li::before{content:"";position:absolute;left:0;top:.95rem;width:.7rem;border-top:1.5px solid var(--filet)}
+.arbre em{font:500 .68rem/1.5 var(--mono);font-style:normal;border:1px solid currentColor;border-radius:3px;padding:0 .3rem;white-space:nowrap}
+.arbre em.m{color:var(--s1)}.arbre em.l{color:var(--s3)}.arbre em.a{color:var(--s2)}
+@media(max-width:40rem){.schema-liens{grid-template-columns:minmax(0,1fr)}.schema-liens > .noeud-central{grid-row:1}}
+
+/* Un même cadre pour chaque graphique ou diagramme, pour le détacher du texte. */
+.graphique,.barres-h,.arbre,.schema-liens{background:var(--carte);border:1px solid var(--filet);
+  border-radius:var(--rayon);padding:1rem 1.1rem;box-sizing:border-box}
+.graphique{max-width:48rem}
+.graphique .barres-h,.schema-liens .barres-h{background:none;border:0;padding:0}
+.schema-liens section,.schema-liens > .noeud-central,.arbre > .noeud-central{background:var(--papier)}
+@media(max-width:36rem){.graphique,.barres-h,.arbre,.schema-liens{padding:.8rem .7rem}}
+
+/* Dossier vidéosurveillance : frise du cadre, titulaires, plafond. */
+.frise-cadre,.titulaires,.plafond{background:var(--carte);border:1px solid var(--filet);border-radius:var(--rayon);
+  padding:1rem 1.1rem;margin:1.2rem 0}
+.frise-cadre .titre,.titulaires .titre,.plafond .titre{margin:0 0 .7rem;font:600 .95rem/1.35 var(--sans)}
+.plafond .barres-h{background:none;border:0;padding:0}
+.ligne-temps{position:relative;height:1.5rem;background:var(--papier2);border-radius:4px;overflow:hidden}
+.periode{position:absolute;top:0;bottom:0}
+.periode.permise,.legende-temps i.permise{background:var(--s1)}
+.periode.interrompue,.legende-temps i.interrompue{background:repeating-linear-gradient(135deg,var(--s2) 0 4px,transparent 4px 8px)}
+.annees{position:relative;height:1.2rem;margin-top:.15rem;font:400 .66rem/1.2 var(--mono);color:var(--attenue)}
+.annees span{position:absolute;border-left:1px solid var(--filet);padding-left:.15rem}
+.legende-temps{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;margin:.4rem 0 .6rem;font-size:.78rem}
+.legende-temps span{display:inline-flex;align-items:center;gap:.4rem}
+.legende-temps i{width:14px;height:12px;border-radius:2px;display:block}
+.jalons{list-style:none;margin:0;padding:0 0 0 .2rem;border-left:2px solid var(--filet)}
+.prose .jalons li,.jalons li{margin:0;padding:.3rem 0 .3rem .8rem;font-size:.84rem;line-height:1.45}
+.jalons li b{display:inline-block;min-width:11rem;font:500 .74rem/1.45 var(--mono);color:var(--attenue)}
+.jalons li.fin{border-left:3px solid var(--s2);margin-left:-.16rem}
+.titulaires .legende-lots,.titulaires .pied,.plafond .pied{font:400 .72rem/1.5 var(--mono);color:var(--attenue);margin:0 0 .6rem}
+.titulaires .pied,.plafond .pied{margin:.7rem 0 0}
+.titulaires .cartes{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr))}
+.titulaires section{border:1px solid var(--filet);border-radius:var(--rayon);background:var(--papier);padding:.6rem .7rem;
+  display:flex;flex-direction:column}
+.titulaires h4{margin:0 0 .4rem;font:600 .86rem/1.3 var(--sans)}
+.titulaires ul{list-style:none;display:flex;flex-wrap:wrap;gap:.3rem;margin:0 0 .5rem;padding:0}
+.titulaires ul li{margin:0;border:1px solid var(--filet);border-radius:3px;padding:.05rem .35rem;font:500 .72rem/1.6 var(--mono)}
+.titulaires ul li.premier{border-color:var(--s1);color:var(--s1)}
+.titulaires ul li em{font-style:normal;color:var(--attenue);margin-left:.3rem}
+.titulaires .emploi{margin:auto 0 0;padding-top:.45rem;border-top:1px solid var(--filet);font-size:.82rem;color:var(--attenue)}
+.titulaires .emploi span{display:block;font:500 .66rem/1.5 var(--mono);letter-spacing:.07em;text-transform:uppercase}
+.titulaires .emploi.oui{color:var(--encre);font-weight:600}
+@media(max-width:36rem){.jalons li b{display:block}}
+
+/* Carte des autorisations de vidéosurveillance algorithmique : une seule
+   teinte, du clair au foncé. */
+.carte-vsa-cadre{background:var(--carte);border:1px solid var(--filet);border-radius:var(--rayon);padding:1rem 1.1rem;margin:1.2rem 0}
+.carte-vsa-cadre .titre{margin:0 0 .7rem;font:600 .95rem/1.35 var(--sans)}
+.carte-vsa-cadre .cartes{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));align-items:center}
+.carte-vsa-cadre .cartes p{margin:.3rem 0 0;text-align:center;font:400 .72rem/1.4 var(--mono);color:var(--attenue)}
+.carte-vsa{display:block;width:100%;height:auto}
+.carte-vsa path{stroke:var(--carte);stroke-width:1;vector-effect:non-scaling-stroke}
+.carte-vsa .c0{fill:var(--papier2);stroke:var(--attenue);stroke-width:.4}
+.carte-vsa .c1{fill:color-mix(in srgb,var(--s1) 30%,var(--carte))}
+.carte-vsa .c2{fill:color-mix(in srgb,var(--s1) 55%,var(--carte))}
+.carte-vsa .c3{fill:color-mix(in srgb,var(--s1) 78%,var(--carte))}
+.carte-vsa .c4{fill:var(--s1)}
+.carte-vsa text{font-family:var(--sans);font-weight:700;text-anchor:middle;fill:var(--encre)}
+.carte-vsa text.clair{fill:var(--carte)}
+.classement-vsa{list-style:none;display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;margin:.8rem 0 0;padding:0}
+.classement-vsa li{margin:0;font-size:.84rem}
+.carte-vsa-cadre .pied{margin:.6rem 0 0;font:400 .72rem/1.5 var(--mono);color:var(--attenue)}
+
+/* Cartes de la vidéosurveillance : un onglet par période, comme les autres cartes. */
+.onglets-vsa .panneaux > .panneau{display:none}
+#vsa1:checked ~ .panneaux .p1,#vsa2:checked ~ .panneaux .p2{display:block}
+#vsa1:checked ~ .etiquettes label[for=vsa1],#vsa2:checked ~ .etiquettes label[for=vsa2]{
+  background:var(--encre);color:var(--papier);border-color:var(--encre)}
+#vsa1:focus-visible ~ .etiquettes label[for=vsa1],#vsa2:focus-visible ~ .etiquettes label[for=vsa2]{
+  outline:2px solid var(--accent);outline-offset:2px}
+.onglets-vsa details{margin-top:.7rem;font-size:.84rem}
+.onglets-vsa details summary{cursor:pointer;color:var(--accent)}
