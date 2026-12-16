@@ -62,6 +62,53 @@ partis sont celles d'experts, citées avec leur source.</p>
 </section>
 {{end}}{{end}}
 
+{{if .Ministere}}
+<section class="bloc" id="ministere" style="padding-top:1rem">
+  <div class="tete"><div><span class="sur">Le classement officiel</span>
+    <h2 class="h2" style="margin:0">Où le ministère de l'Intérieur les range</h2></div></div>
+  <p class="echelle-intro">Pour publier les résultats des élections, le ministre de l'Intérieur fixe par circulaire une grille
+  de «&nbsp;nuances&nbsp;», regroupées en six blocs, de l'extrême gauche à l'extrême droite. C'est le classement de l'État français.
+  Le voici pour chaque candidat, à côté de la position que les experts du Chapel Hill Expert Survey donnent à son parti.</p>
+  <div class="scroll"><table class="pile">
+  <thead><tr><th>Candidat</th><th>Son organisation, dans la grille du ministère</th><th>Les listes municipales qu'il ou elle a conduites</th>
+    <th>Experts (CHES 2024), gauche&nbsp;0 – droite&nbsp;10</th></tr></thead>
+  <tbody>{{range .Ministere}}<tr>
+    <td data-l="Candidat"><a href="{{$.Root}}/candidat/{{.Slug}}/"><b>{{.FirstName}} {{.Name}}</b></a>
+      {{if .Organization}}<br><span class="small muted">{{.Organization}}</span>{{end}}</td>
+    <td data-l="Organisation">{{with .C}}{{if .Parti.Bloc}}<b>{{.Parti.Bloc}}</b><br><span class="small muted">nuance «&nbsp;{{.Parti.Nuance}}&nbsp;» ({{.Parti.Code}}){{if .Parti.Detail}}. {{.Parti.Detail}}{{end}}</span>
+      {{else}}<span class="small muted">{{.Parti.Detail}}</span>{{end}}{{end}}</td>
+    <td class="small" data-l="Ses listes">{{with .C}}{{range .Listes}}{{.Commune}}, {{.Annee}}&nbsp;: <b>{{.Nuance}}</b> ({{.Code}})<br>{{else}}<span class="z">—</span>{{end}}{{end}}</td>
+    <td data-l="Experts">{{if .GaucheCHES}}{{.GaucheCHES}}{{else}}<span class="z small">non mesuré</span>{{end}}</td>
+  </tr>{{end}}</tbody></table></div>
+
+  <div class="echelle-valeurs">
+    <h2 class="h2">Pourquoi ce classement est déjà un acte politique</h2>
+    <div>
+      <p class="note"><strong>Il est décidé par un membre du Gouvernement</strong>, scrutin par scrutin, et appliqué liste par liste par les
+      préfets. Rien n'oblige à le reprendre&nbsp;: le rapporteur public au Conseil d'État rappelle qu'il «&nbsp;ne lie personne, notamment pas
+      les médias&nbsp;», et qu'il n'a pas pour objet de «&nbsp;fournir une analyse de science politique&nbsp;».</p>
+      <p class="note"><strong>Le bloc d'un parti dépend de ses alliances.</strong> Toujours selon le rapporteur public, un parti peut changer
+      de bloc «&nbsp;à la seule faveur d'un changement d'alliances, indépendamment de l'évolution de ses orientations programmatiques&nbsp;».
+      C'est au nom de ce critère que la circulaire de février 2026 range La France insoumise à l'extrême gauche, quand le Parti socialiste,
+      le Parti communiste et Les Écologistes sont à gauche.</p>
+      <p class="note"><strong>Il est contesté, et parfois corrigé par le juge.</strong> En janvier 2020, le Conseil d'État a suspendu le
+      classement de Debout la France à l'extrême droite&nbsp;; en 2022, il a imposé le regroupement des partis de la Nupes&nbsp;; le
+      27 février 2026, il a rejeté les recours de LFI et de l'UDR, en ne contrôlant que l'«&nbsp;erreur manifeste d'appréciation&nbsp;».</p>
+      <p class="note"><strong>Une même personne peut changer de case.</strong> La nuance d'une liste dépend de ses soutiens, de ses
+      colistiers et de ses concurrents&nbsp;: la colonne des listes municipales le montre d'une élection à l'autre.</p>
+    </div>
+  </div>
+  <p class="src-bloc">Sources&nbsp;: grille des partis,
+  <a href="https://www.gossement-avocats.com/wp-content/uploads/2026/08/circulaire-Attribution-des-nuances-aux-candidats-des-elections-senatoriales-de-2026.pdf" target="_blank" rel="noopener">circulaire du 23 août 2026, NOR&nbsp;INTP2618666C</a>
+  (sénatoriales&nbsp;; copie mise en ligne par Gossement avocats). Municipales&nbsp;:
+  <a href="https://www.legifrance.gouv.fr/circulaire/id/45645" target="_blank" rel="noopener">circulaire du 2 février 2026, NOR&nbsp;INTP2602966C</a>.
+  Contrôle du juge&nbsp;: <a href="https://www.conseil-etat.fr/fr/arianeweb/CE/decision/2026-02-27/512694" target="_blank" rel="noopener">Conseil d'État, 27 février 2026, n°&nbsp;512694</a> et
+  <a href="https://conseil-etat.fr/fr/arianeweb/CRP/conclusion/2026-02-27/512694?download_pdf=" target="_blank" rel="noopener">conclusions du rapporteur public</a>, d'où viennent les citations et les précédents de 2020 et 2022.
+  Listes municipales&nbsp;: <a href="https://www.resultats-elections.interieur.gouv.fr/" target="_blank" rel="noopener">résultats du ministère de l'Intérieur</a>, premier tour.
+  La saisie, ligne à ligne&nbsp;: <code>data/candidats-nuances-ministere.csv</code>.</p>
+</section>
+{{end}}
+
 {{with .Study}}
 <section class="bloc etude" id="etude-fiscalite" style="padding-top:1rem">
   <div class="tete"><div><span class="sur">Étude</span>

@@ -963,6 +963,10 @@ func buildGuidesAndTopics(e *environment, docs []*Doc, year int) error {
 // section -only "fiches", exactement comme cmd/fpctl/build.go les groupe
 // déjà.
 func buildProfilePages(e *environment, d pipeline.Results) error {
+	nuances, err := loadNuancesMinistere(e.dataDir + "/candidats-nuances-ministere.csv")
+	if err != nil {
+		return err
+	}
 	id := dep[identityBundle](d, "identite")
 	e27 := dep[*Stats2027](d, "election2027")
 	premises := dep[map[string]*ReconciliationRNE](d, "mandats-locaux")
@@ -1000,9 +1004,11 @@ func buildProfilePages(e *environment, d pipeline.Results) error {
 			Defs           template.HTML
 			TotalElections int
 			Sponsor        *CandidateSponsorships
-		}{l, p, byCand[p.Slug], nil, nil, "", e.layout.Cov.Elections, nil}
+			Ministere      *ClassementMinistere
+		}{l, p, byCand[p.Slug], nil, nil, "", e.layout.Cov.Elections, nil, nil}
 		if c := byCand[p.Slug]; c != nil {
 			data.Local, data.K = premises[c.Slug], per2027[c.Slug]
+			data.Ministere = nuances[c.Slug]
 			if data.K != nil && !data.K.Overview.Empty {
 				data.Defs = e27.Defs
 			}
@@ -1039,7 +1045,8 @@ func buildProfilePages(e *environment, d pipeline.Results) error {
 			Defs           template.HTML
 			TotalElections int
 			Sponsor        *CandidateSponsorships
-		}{l, p, c, premises[c.Slug], k, defs, e.layout.Cov.Elections, sponsors.Candidate[c.Slug]}
+			Ministere      *ClassementMinistere
+		}{l, p, c, premises[c.Slug], k, defs, e.layout.Cov.Elections, sponsors.Candidate[c.Slug], nuances[c.Slug]}
 		if err := e.writeSection("fiches", tp, filepath.Join(e.out, "candidat", c.Slug, "index.html"), data); err != nil {
 			return err
 		}

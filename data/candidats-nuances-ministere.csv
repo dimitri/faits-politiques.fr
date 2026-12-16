@@ -1,0 +1,70 @@
+# Comment le ministère de l'Intérieur classe les candidats à la présidentielle 2027.
+#
+# Deux sortes de lignes.
+#
+# PARTI : la nuance que la grille du ministère réserve à l'organisation du
+# candidat. Source : circulaire du 23 août 2026, NOR INTP2618666C, attribution
+# des nuances aux élections sénatoriales du 27 septembre 2026, annexe 1 (nuances
+# individuelles) ou, pour les partis nommés seulement dans la grille des listes,
+# annexe 2. C'est la grille la plus récente, et elle nomme les partis.
+# Une organisation que la grille ne nomme pas a une ligne sans bloc : ce site ne
+# la classe pas à la place du ministère.
+#
+# LISTE : la nuance attribuée par la préfecture à une liste municipale que le
+# candidat conduisait lui-même, au premier tour. Source : résultats du ministère
+# (core.municipal_list). En 2020 le fichier porte le nom de la tête de liste ; en
+# 2026 la tête de liste a été relue sur resultats-elections.interieur.gouv.fr ou
+# figure dans le libellé. Cette liste peut être incomplète : une ligne n'est
+# ajoutée que si la personne est identifiée sans doute possible (un Benoît
+# Mathieu tête de liste à Cavaillon en 2020 n'est pas rattaché, par exemple).
+#
+# Toute modification de ce fichier est une décision éditoriale et doit être
+# relue comme telle.
+candidat_slug,type,annee,commune,liste,code,nuance,bloc,detail
+fabien-roussel,PARTI,2026,,,COM,Parti communiste français,Gauche,
+fabien-roussel,LISTE,2026,Saint-Amand-les-Eaux,Ensemble Saint-Amand au cœur,LDVG,Liste divers gauche,Gauche,
+jean-luc-melenchon,PARTI,2026,,,FI,La France insoumise,Extrême gauche,
+marine-tondelier,PARTI,2026,,,VEC,Les Écologistes,Gauche,
+marine-tondelier,LISTE,2020,Hénin-Beaumont,Osons pour Hénin-Beaumont,LDVG,Liste divers gauche,Gauche,
+delphine-batho,PARTI,2026,,,,,,"Génération écologie n'est pas nommée. La grille range en « écologiste » (bloc « autres ») les partis écologistes autres que Les Écologistes, sans les énumérer."
+karim-bouamrane,PARTI,2026,,,SOC,Parti socialiste,Gauche,
+karim-bouamrane,LISTE,2020,Saint-Ouen-sur-Seine,Réinventons Saint-Ouen,LSOC,Liste du Parti socialiste,Gauche,
+karim-bouamrane,LISTE,2026,Saint-Ouen-sur-Seine,Saint-Ouen je t'aime,LUG,Liste d'union de la gauche,Gauche,
+nathalie-arthaud,PARTI,2026,,,EXG,Extrême gauche,Extrême gauche,"Lutte ouvrière est nommée dans cette nuance, avec le NPA et le Parti ouvrier indépendant."
+nathalie-arthaud,LISTE,2020,Pantin,Lutte ouvrière - Faire entendre le camp des travailleurs,LEXG,Liste d'extrême gauche,Extrême gauche,
+edouard-philippe,PARTI,2026,,,HOR,Horizons,Centre,
+edouard-philippe,LISTE,2020,Le Havre,Le Havre !,LDVC,Liste divers centre,Centre,
+edouard-philippe,LISTE,2026,Le Havre,Le Havre !,LUC,Liste d'union du centre,Centre,
+gabriel-attal,PARTI,2026,,,REN,Renaissance,Centre,
+bruno-retailleau,PARTI,2026,,,LR,Les Républicains,Droite,
+david-lisnard,PARTI,2026,,,,,,"Nouvelle Énergie n'est pas nommée dans la grille."
+david-lisnard,LISTE,2020,Cannes,Cannes avance avec David Lisnard,LLR,Liste Les Républicains,Droite,
+david-lisnard,LISTE,2026,Cannes,Cannes gagne avec David Lisnard,LDVD,Liste divers droite,Droite,
+nicolas-dupont-aignan,PARTI,2026,,,DSV,Droite souverainiste,Droite,"Debout la France est nommé dans cette nuance."
+florian-philippot,PARTI,2026,,,EXD,Extrême droite,Extrême droite,"Les Patriotes sont nommés dans cette nuance."
+florian-philippot,LISTE,2020,Forbach,Pour Forbach !,LEXD,Liste d'extrême droite,Extrême droite,
+francois-asselineau,PARTI,2026,,,,,,"L'Union populaire républicaine n'est pas nommée dans la grille."
+marine-le-pen,PARTI,2026,,,RN,Rassemblement national,Extrême droite,
+xavier-bertrand,PARTI,2026,,,,,,"Nous France n'est pas nommé dans la grille."
+bernard-cazeneuve,PARTI,2026,,,,,,"La Convention n'est pas nommée dans la grille."
+anasse-kazib,PARTI,2026,,,,,,"Révolution permanente n'est pas nommée dans la grille."
+selma-labib,PARTI,2026,,,,,,"La grille classe « le Nouveau Parti anticapitaliste » à l'extrême gauche ; le NPA – Révolutionnaires, issu de sa scission, n'y est pas nommé en tant que tel."
+francis-lalanne,PARTI,2026,,,,,,"France Libre n'est pas nommée dans la grille."
+sylvain-durif,PARTI,2026,,,,,,"Elvita n'est pas nommé dans la grille."
+benoit-mathieu,PARTI,2026,,,,,,"Aucune organisation déclarée."
+manolo-mlekuz,PARTI,2026,,,,,,"Trajectoire n'est pas nommée dans la grille."
+raphael-glucksmann,PARTI,2026,,,PLP,Place publique,Gauche,"Nuance propre pour les candidats ; une liste Place publique seule est classée « divers gauche »."
+natacha-polony,PARTI,2026,,,,,,"Aucune organisation déclarée."
+eric-zemmour,PARTI,2026,,,REC,Reconquête,Extrême droite,
+olivier-becht,PARTI,2026,,,,,,"Aucune organisation déclarée."
+gilles-platret,PARTI,2026,,,,,,"Aucune organisation déclarée."
+gilles-platret,LISTE,2020,Chalon-sur-Saône,En avant Chalon,LLR,Liste Les Républicains,Droite,
+gilles-platret,LISTE,2026,Chalon-sur-Saône,En avant Chalon,LDVD,Liste divers droite,Droite,
+mira-markovic,PARTI,2026,,,LDIV,Liste divers,Divers,"Le Parti animaliste est nommé dans la nuance de liste « divers », celle des listes « inclassables »."
+antoine-mikolajczak,PARTI,2026,,,LDVG,Liste divers gauche,Gauche,"Équinoxe est nommé dans la nuance de liste « divers gauche »."
+francois-ruffin,PARTI,2026,,,LDVG,Liste divers gauche,Gauche,"Debout ! est nommé dans la nuance de liste « divers gauche »."
+teddy-riner,PARTI,2026,,,,,,"La France qu'on veut n'est pas nommée dans la grille."
+juan-branco,PARTI,2026,,,,,,"Aucune organisation déclarée."
+clara-egger,PARTI,2026,,,,,,"Solution démocratique n'est pas nommée dans la grille."
+erwan-rohou,PARTI,2026,,,,,,"Le Mouvement écologiste indépendant n'est pas nommé. La grille range en « écologiste » (bloc « autres ») les partis écologistes autres que Les Écologistes, sans les énumérer."
+dominique-de-villepin,PARTI,2026,,,,,,"La France humaniste n'est pas nommée dans la grille."

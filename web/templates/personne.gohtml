@@ -91,6 +91,22 @@ consultée le {{.Cand.SourceConsulted}}.</span></p>
 </tr>{{end}}</tbody></table></div>
 {{end}}
 
+{{with .Ministere}}
+<h2>Comment le ministère de l'Intérieur classe</h2>
+<div class="scroll"><table class="pile">
+<thead><tr><th>Quoi</th><th>Nuance</th><th>Bloc</th></tr></thead>
+<tbody>
+<tr><td data-l="Quoi">Son organisation{{if $.Cand.Organization}}, {{$.Cand.Organization}}{{end}}</td>
+  {{if .Parti.Bloc}}<td data-l="Nuance">{{.Parti.Nuance}} ({{.Parti.Code}}){{if .Parti.Detail}}<br><span class="small muted">{{.Parti.Detail}}</span>{{end}}</td><td data-l="Bloc"><b>{{.Parti.Bloc}}</b></td>
+  {{else}}<td data-l="Nuance" colspan="2"><span class="small muted">{{.Parti.Detail}}</span></td>{{end}}</tr>
+{{range .Listes}}<tr><td data-l="Quoi">Sa liste «&nbsp;{{.Liste}}&nbsp;», {{.Commune}}, municipales {{.Annee}}</td>
+  <td data-l="Nuance">{{.Nuance}} ({{.Code}})</td><td data-l="Bloc"><b>{{.Bloc}}</b></td></tr>{{end}}
+</tbody></table></div>
+<p class="small muted">La grille des partis est celle de la circulaire du 23 août 2026&nbsp;; la nuance d'une liste est attribuée par la préfecture.
+Ce classement est une décision administrative et politique, qui n'engage pas ce site&nbsp;:
+<a href="{{$.Root}}/2027/#ministere">comment il est fait, et ce qu'on peut en dire</a>.</p>
+{{end}}
+
 {{with .Sponsor}}
 <h2>Les maires qui ont parrainé sa candidature</h2>
 <div class="parrain-cartes">
