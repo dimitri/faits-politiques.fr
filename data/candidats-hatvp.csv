@@ -1,0 +1,17 @@
+# Rapprochement entre les candidats à la présidentielle 2027 et les déclarations
+# d'intérêts publiées en données ouvertes par la HATVP.
+#
+# Nom, prénom et date de naissance tels que la HATVP les publie : les trois
+# doivent concorder. Un candidat absent de ce fichier n'a pas de déclaration
+# d'intérêts dans les données ouvertes de la HATVP à la date de relecture
+# (16 décembre 2026), ce qui ne dit pas qu'il n'en a jamais déposé.
+slug,nom,prenom,date_naissance
+delphine-batho,BATHO,Delphine,1973-03-23
+david-lisnard,LISNARD,DAVID,1969-02-02
+francois-ruffin,Ruffin,François,1975-10-18
+gabriel-attal,ATTAL,GABRIEL,1989-03-16
+karim-bouamrane,BOUAMRANE,KARIM,1973-02-21
+marine-le-pen,LE PEN,Marine,1968-08-05
+olivier-becht,BECHT,Olivier,1976-04-28
+raphael-glucksmann,Glucksmann,Raphael,1979-10-15
+xavier-bertrand,BERTRAND,Xavier,1965-03-21

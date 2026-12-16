@@ -99,38 +99,12 @@ func load2027(ctx context.Context, pool *pgxpool.Pool, candidates []*Candidate,
 	}
 	st := &Stats2027{Defs: vign.Defs}
 
-	// Les déclarations HATVP de tous les candidats en une requête, plutôt
-	// qu'une par candidat — un dizaine de candidats déclarés, mais le même
-	// patron N+1 qu'ailleurs dans ce fichier.
-	var idsPeople []int64
-	for _, c := range candidates {
-		if c.Person != nil {
-			idsPeople = append(idsPeople, c.Person.ID)
-		}
-	}
-	countInterestPerPerson := map[int64]int{}
-	if len(idsPeople) > 0 {
-		rows, err := pool.Query(ctx, `
-			SELECT d.person_id, count(*) FROM core.declaration_item i
-			JOIN core.declaration d ON d.id = i.declaration_id
-			WHERE d.person_id = ANY($1)
-			GROUP BY d.person_id`, idsPeople)
-		if err != nil {
-			return nil, err
-		}
-		for rows.Next() {
-			var pid int64
-			var n int
-			if err := rows.Scan(&pid, &n); err != nil {
-				rows.Close()
-				return nil, err
-			}
-			countInterestPerPerson[pid] = n
-		}
-		rows.Close()
-		if err := rows.Err(); err != nil {
-			return nil, err
-		}
+	// Les déclarations d'intérêts, par le rapprochement relu de
+	// data/candidats-hatvp.csv : la personne d'un candidat n'est pas toujours
+	// celle à laquelle la HATVP est rattachée en base.
+	interets, err := loadDeclarationsCandidats(ctx, pool, dataDir+"/candidats-hatvp.csv")
+	if err != nil {
+		return nil, err
 	}
 
 	// Le terrain municipal se calcule PAR NUANCE, pas par candidat : deux
@@ -272,8 +246,8 @@ func load2027(ctx context.Context, pool *pgxpool.Pool, candidates []*Candidate,
 		}
 
 		// 4. Les intérêts déclarés.
-		if c.Person != nil {
-			k.CountInterest = countInterestPerPerson[c.Person.ID]
+		if d := interets[c.Slug]; d != nil {
+			k.CountInterest = d.Elements()
 		}
 		if k.CountInterest > 0 {
 			k.Interest = Angle{Present: true}

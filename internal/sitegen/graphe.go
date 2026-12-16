@@ -1206,8 +1206,8 @@ func buildRegistry(env *environment) *pipeline.Registry {
 	})
 	region.Add(pipeline.Step{Name: "fiches", Description: "fiches personnes/candidats/organisations",
 		Dependencies: []string{"identite", "election2027", "mandats-locaux", "votes-bulk", "parrainages-maires"},
-		Run: func(_ context.Context, d pipeline.Results) (any, error) {
-			return nil, buildProfilePages(e, d)
+		Run: func(ctx context.Context, d pipeline.Results) (any, error) {
+			return nil, buildProfilePages(ctx, e, d)
 		}})
 
 	// --- recherche : écrit en dernier dans le code d'origine (référence

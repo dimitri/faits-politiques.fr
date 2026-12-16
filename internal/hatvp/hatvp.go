@@ -31,7 +31,7 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
-const ConnectorVersion = "hatvp-v1"
+const ConnectorVersion = "hatvp-v2"
 
 var Source = archive.Source{
 	Slug: "hatvp", Label: "HATVP — déclarations d'intérêts et de patrimoine",
@@ -83,6 +83,11 @@ var retainedBlocks = map[string]bool{
 type item struct {
 	Block        string
 	Rank         int
+	Element      int
+	Start, End   string
+	Shares       string
+	Capital      string
+	Valuation    string
 	Description  string
 	Employer     string
 	Comment      string
@@ -232,7 +237,8 @@ func Ingest(ctx context.Context, pool *pgxpool.Pool, arch *archive.Archive) erro
 	if _, err := tx.Exec(ctx, `
 		CREATE TEMP TABLE tmp_declaration_item (
 			declaration_id bigint, bloc text, rang int, description text, employeur text,
-			commentaire text, annee int, montant numeric, non_publie boolean
+			commentaire text, annee int, montant numeric, non_publie boolean,
+			element int, date_debut text, date_fin text, parts text, capital_detenu text, evaluation text
 		) ON COMMIT DROP`); err != nil {
 		return fail(err)
 	}
@@ -244,12 +250,15 @@ func Ingest(ctx context.Context, pool *pgxpool.Pool, arch *archive.Archive) erro
 		}
 		for _, it := range d.Items {
 			itemRows = append(itemRows, []any{declID, it.Block, it.Rank, nilIfEmpty(it.Description),
-				nilIfEmpty(it.Employer), nilIfEmpty(it.Comment), it.Year, it.Amount, it.NotPublished})
+				nilIfEmpty(it.Employer), nilIfEmpty(it.Comment), it.Year, it.Amount, it.NotPublished,
+				it.Element, nilIfEmpty(it.Start), nilIfEmpty(it.End), nilIfEmpty(it.Shares),
+				nilIfEmpty(it.Capital), nilIfEmpty(it.Valuation)})
 		}
 	}
 	if _, err := tx.CopyFrom(ctx, pgx.Identifier{"tmp_declaration_item"},
 		[]string{"declaration_id", "bloc", "rang", "description", "employeur", "commentaire",
-			"annee", "montant", "non_publie"},
+			"annee", "montant", "non_publie",
+			"element", "date_debut", "date_fin", "parts", "capital_detenu", "evaluation"},
 		pgx.CopyFromRows(itemRows)); err != nil {
 		return fail(fmt.Errorf("copie des items : %w", err))
 	}
@@ -260,18 +269,25 @@ func Ingest(ctx context.Context, pool *pgxpool.Pool, arch *archive.Archive) erro
 			USING tmp_declaration_item AS src
 			ON tgt.declaration_id = src.declaration_id AND tgt.bloc = src.bloc AND tgt.rang = src.rang
 			WHEN MATCHED AND (tgt.description, tgt.employeur, tgt.commentaire, tgt.annee,
-			                   tgt.montant, tgt.non_publie)
+			                   tgt.montant, tgt.non_publie, tgt.element, tgt.date_debut,
+			                   tgt.date_fin, tgt.parts, tgt.capital_detenu, tgt.evaluation)
 			                  IS DISTINCT FROM
 			                  (src.description, src.employeur, src.commentaire, src.annee,
-			                   src.montant, src.non_publie) THEN
+			                   src.montant, src.non_publie, src.element, src.date_debut,
+			                   src.date_fin, src.parts, src.capital_detenu, src.evaluation) THEN
 			    UPDATE SET description = src.description, employeur = src.employeur,
 			               commentaire = src.commentaire, annee = src.annee,
-			               montant = src.montant, non_publie = src.non_publie
+			               montant = src.montant, non_publie = src.non_publie,
+			               element = src.element, date_debut = src.date_debut,
+			               date_fin = src.date_fin, parts = src.parts,
+			               capital_detenu = src.capital_detenu, evaluation = src.evaluation
 			WHEN NOT MATCHED BY TARGET THEN
 			    INSERT (declaration_id, bloc, rang, description, employeur, commentaire,
-			            annee, montant, non_publie)
+			            annee, montant, non_publie, element, date_debut, date_fin,
+			            parts, capital_detenu, evaluation)
 			    VALUES (src.declaration_id, src.bloc, src.rang, src.description, src.employeur,
-			            src.commentaire, src.annee, src.montant, src.non_publie)
+			            src.commentaire, src.annee, src.montant, src.non_publie, src.element,
+			            src.date_debut, src.date_fin, src.parts, src.capital_detenu, src.evaluation)
 			WHEN NOT MATCHED BY SOURCE THEN DELETE`)
 		if err != nil {
 			return err
@@ -481,6 +497,10 @@ func readBlock(dec *xml.Decoder, block string) ([]item, error) {
 	cur := item{Block: block}
 	var year *int
 	opened := false
+	// first : première ligne de l'élément en cours. Les dates et les parts
+	// suivent les montants dans le XML : elles sont reportées sur toutes les
+	// lignes de l'élément au moment où il se ferme.
+	first, element := 0, 0
 
 	push := func() {
 		if cur.Description != "" || cur.Employer != "" || cur.Amount != nil ||
@@ -488,7 +508,17 @@ func readBlock(dec *xml.Decoder, block string) ([]item, error) {
 			cur.Rank = len(out)
 			out = append(out, cur)
 		}
+		if len(out) > first {
+			for i := first; i < len(out); i++ {
+				l := &out[i]
+				l.Element = element
+				l.Start, l.End = cur.Start, cur.End
+				l.Shares, l.Capital, l.Valuation = cur.Shares, cur.Capital, cur.Valuation
+			}
+			first, element = len(out), element+1
+		}
 		cur = item{Block: block}
+		year = nil
 	}
 
 	for {
@@ -521,13 +551,23 @@ func readBlock(dec *xml.Decoder, block string) ([]item, error) {
 				break
 			}
 			switch path[len(path)-1] {
-			case "description", "descriptionMandat", "nomStructure", "denomination",
+			case "dateDebut":
+				cur.Start = v
+			case "dateFin":
+				cur.End = v
+			case "nombreParts":
+				cur.Shares = v
+			case "capitalDetenu":
+				cur.Capital = v
+			case "evaluation":
+				cur.Valuation = v
+			case "description", "descriptionMandat", "activite", "descriptionActivite", "denomination",
 				"libelle", "nature", "natureBien", "typeCompte", "regimeJuridique",
 				"origine", "titulaire", "souscripteur":
 				if cur.Description == "" {
 					cur.Description = truncate(v)
 				}
-			case "employeur", "nomEmployeur", "societe", "etablissement":
+			case "employeur", "nomEmployeur", "societe", "nomSociete", "nomStructure", "etablissement":
 				if cur.Employer == "" {
 					cur.Employer = truncate(v)
 				}

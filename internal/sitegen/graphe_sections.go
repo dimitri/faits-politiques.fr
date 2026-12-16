@@ -962,8 +962,16 @@ func buildGuidesAndTopics(e *environment, docs []*Doc, year int) error {
 // candidats, organisations, référentiels, groupes) — toutes sous la même
 // section -only "fiches", exactement comme cmd/fpctl/build.go les groupe
 // déjà.
-func buildProfilePages(e *environment, d pipeline.Results) error {
+func buildProfilePages(ctx context.Context, e *environment, d pipeline.Results) error {
 	nuances, err := loadNuancesMinistere(e.dataDir + "/candidats-nuances-ministere.csv")
+	if err != nil {
+		return err
+	}
+	interets, err := loadDeclarationsCandidats(ctx, e.pool, e.dataDir+"/candidats-hatvp.csv")
+	if err != nil {
+		return err
+	}
+	societes, err := loadSocietesCandidats(e.dataDir + "/candidats-societes.csv")
 	if err != nil {
 		return err
 	}
@@ -1005,10 +1013,13 @@ func buildProfilePages(e *environment, d pipeline.Results) error {
 			TotalElections int
 			Sponsor        *CandidateSponsorships
 			Ministere      *ClassementMinistere
-		}{l, p, byCand[p.Slug], nil, nil, "", e.layout.Cov.Elections, nil, nil}
+			Interets       *DeclarationCandidat
+			Societes       *SocietesCandidat
+		}{l, p, byCand[p.Slug], nil, nil, "", e.layout.Cov.Elections, nil, nil, nil, nil}
 		if c := byCand[p.Slug]; c != nil {
 			data.Local, data.K = premises[c.Slug], per2027[c.Slug]
 			data.Ministere = nuances[c.Slug]
+			data.Interets, data.Societes = interets[c.Slug], societes[c.Slug]
 			if data.K != nil && !data.K.Overview.Empty {
 				data.Defs = e27.Defs
 			}
@@ -1046,7 +1057,9 @@ func buildProfilePages(e *environment, d pipeline.Results) error {
 			TotalElections int
 			Sponsor        *CandidateSponsorships
 			Ministere      *ClassementMinistere
-		}{l, p, c, premises[c.Slug], k, defs, e.layout.Cov.Elections, sponsors.Candidate[c.Slug], nuances[c.Slug]}
+			Interets       *DeclarationCandidat
+			Societes       *SocietesCandidat
+		}{l, p, c, premises[c.Slug], k, defs, e.layout.Cov.Elections, sponsors.Candidate[c.Slug], nuances[c.Slug], interets[c.Slug], societes[c.Slug]}
 		if err := e.writeSection("fiches", tp, filepath.Join(e.out, "candidat", c.Slug, "index.html"), data); err != nil {
 			return err
 		}
