@@ -181,12 +181,12 @@ for l in lignes:
                     max((r["dateparution"][:4] for r in annonces), default="")]}
     e["familles"] = [{"famille": f, "nombre": n} for f, n in e["familles"]]
     liste = actes(siren)
+    if liste is not None:
+        c = collections.Counter(t for x in liste for t in x["types"])
+        e["actes_nombre"] = len(liste)
+        e["actes_types"] = [{"famille": t, "nombre": n} for t, n in sorted(c.items(), key=lambda x: (-x[1], x[0]))]
     if civile:
         e["personnes"] = len(a.get("dirigeants") or [])
-        if liste is not None:
-            c = collections.Counter(t for x in liste for t in x["types"])
-            e["actes_nombre"] = len(liste)
-            e["actes_types"] = [{"famille": t, "nombre": n} for t, n in sorted(c.items(), key=lambda x: (-x[1], x[0]))]
     else:
         e.update(commune=(a.get("siege") or {}).get("libelle_commune") or "",
                  personnes_morales=personnes_morales(siren), finances=finances(a),
@@ -195,7 +195,6 @@ for l in lignes:
                             "objet": objet_annonce(r), "url": r.get("url_complete") or ""} for r in annonces])
         if liste is not None:
             e["actes"] = liste
-            e["actes_nombre"] = len(liste)
     societes.append(e)
 
 json.dump({"releve": datetime.date.today().isoformat(), "societes": societes},

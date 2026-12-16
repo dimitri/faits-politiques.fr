@@ -13,6 +13,37 @@
     "2008",
     "2024"
    ],
+   "actes_nombre": 90,
+   "actes_types": [
+    {
+     "famille": "Acte",
+     "nombre": 58
+    },
+    {
+     "famille": "Statuts mis à jour",
+     "nombre": 28
+    },
+    {
+     "famille": "Acte sous seing privé",
+     "nombre": 23
+    },
+    {
+     "famille": "Procès-verbal d'assemblée générale extraordinaire",
+     "nombre": 21
+    },
+    {
+     "famille": "Procès-verbal d'assemblée générale mixte",
+     "nombre": 7
+    },
+    {
+     "famille": "Procès-verbal d'assemblée générale ordinaire",
+     "nombre": 1
+    },
+    {
+     "famille": "Procès-verbal d'assemblée générale ordinaire et extraordinaire",
+     "nombre": 1
+    }
+   ],
    "commune": "PARIS",
    "personnes_morales": [],
    "finances": [],
@@ -129,6 +160,597 @@
      "objet": "",
      "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B200801331275"
     }
+   ],
+   "actes": [
+    {
+     "date": "2026-07-07",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-07-07",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-07-07",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-07-07",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-07-07",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-07-07",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-07-07",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-07-07",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-07-07",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-07-07",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-07-07",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-07-07",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-07-07",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-07-07",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-07-07",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-07-07",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-07-07",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-07-07",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-07-07",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-07-07",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-07-07",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-07-07",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-07-07",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-07-07",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-07-07",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-07-07",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-07-07",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-07-07",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-07-07",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-07-07",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-07-07",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-07-07",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-07-02",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-06-11",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2023-06-11",
+     "types": [
+      "Acte sous seing privé",
+      "Procès-verbal d'assemblée générale extraordinaire",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2021-11-02",
+     "types": [
+      "Procès-verbal d'assemblée générale extraordinaire",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2021-03-19",
+     "types": [
+      "Procès-verbal d'assemblée générale extraordinaire",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2021-03-19",
+     "types": [
+      "Procès-verbal d'assemblée générale extraordinaire",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2020-12-21",
+     "types": [
+      "Procès-verbal d'assemblée générale extraordinaire",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2019-04-26",
+     "types": [
+      "Acte sous seing privé",
+      "Procès-verbal d'assemblée générale extraordinaire",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2017-09-01",
+     "types": [
+      "Acte sous seing privé",
+      "Procès-verbal d'assemblée générale extraordinaire",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2016-05-20",
+     "types": [
+      "Acte sous seing privé",
+      "Procès-verbal d'assemblée générale extraordinaire",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2015-12-07",
+     "types": [
+      "Acte sous seing privé",
+      "Procès-verbal d'assemblée générale extraordinaire",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2015-12-07",
+     "types": [
+      "Acte sous seing privé",
+      "Procès-verbal d'assemblée générale extraordinaire",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2015-12-07",
+     "types": [
+      "Acte sous seing privé",
+      "Procès-verbal d'assemblée générale extraordinaire",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2015-12-07",
+     "types": [
+      "Acte sous seing privé",
+      "Procès-verbal d'assemblée générale extraordinaire",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2014-08-12",
+     "types": [
+      "Acte sous seing privé",
+      "Procès-verbal d'assemblée générale extraordinaire",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2014-05-26",
+     "types": [
+      "Acte sous seing privé",
+      "Procès-verbal d'assemblée générale extraordinaire"
+     ]
+    },
+    {
+     "date": "2014-04-10",
+     "types": [
+      "Procès-verbal d'assemblée générale extraordinaire",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2012-11-20",
+     "types": [
+      "Acte sous seing privé",
+      "Procès-verbal d'assemblée générale extraordinaire",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2012-03-02",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2012-03-02",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2012-03-02",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2011-07-28",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2011-07-28",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2011-07-28",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2011-07-28",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2011-07-28",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2011-07-28",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2011-07-28",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2010-01-27",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2010-01-27",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2010-01-27",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2010-01-27",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2010-01-27",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2010-01-27",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2008-12-22",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2008-06-09",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2008-06-09",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2008-06-09",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2008-04-01",
+     "types": [
+      "Procès-verbal d'assemblée générale mixte",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2006-10-18",
+     "types": [
+      "Procès-verbal d'assemblée générale mixte",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2006-10-18",
+     "types": [
+      "Acte sous seing privé",
+      "Procès-verbal d'assemblée générale mixte",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2006-10-18",
+     "types": [
+      "Acte sous seing privé",
+      "Procès-verbal d'assemblée générale mixte",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2006-10-18",
+     "types": [
+      "Acte sous seing privé",
+      "Procès-verbal d'assemblée générale extraordinaire",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2006-10-18",
+     "types": [
+      "Acte sous seing privé",
+      "Procès-verbal d'assemblée générale extraordinaire",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2005-08-09",
+     "types": [
+      "Procès-verbal d'assemblée générale mixte",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2005-08-09",
+     "types": [
+      "Acte sous seing privé"
+     ]
+    },
+    {
+     "date": "2005-06-30",
+     "types": [
+      "Acte sous seing privé",
+      "Procès-verbal d'assemblée générale mixte",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2005-06-27",
+     "types": [
+      "Procès-verbal d'assemblée générale extraordinaire",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2005-06-27",
+     "types": [
+      "Acte sous seing privé",
+      "Procès-verbal d'assemblée générale mixte",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2005-06-27",
+     "types": [
+      "Acte sous seing privé"
+     ]
+    },
+    {
+     "date": "2005-06-16",
+     "types": [
+      "Acte sous seing privé",
+      "Procès-verbal d'assemblée générale extraordinaire",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2005-03-22",
+     "types": [
+      "Acte sous seing privé",
+      "Procès-verbal d'assemblée générale extraordinaire",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2001-10-26",
+     "types": [
+      "Acte",
+      "Acte sous seing privé",
+      "Procès-verbal d'assemblée générale ordinaire et extraordinaire",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2001-01-04",
+     "types": [
+      "Procès-verbal d'assemblée générale ordinaire"
+     ]
+    },
+    {
+     "date": "1999-02-09",
+     "types": [
+      "Acte sous seing privé"
+     ]
+    },
+    {
+     "date": "",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "",
+     "types": [
+      "Acte"
+     ]
+    }
    ]
   },
   {
@@ -147,6 +769,29 @@
     "2013",
     "2025"
    ],
+   "actes_nombre": 5,
+   "actes_types": [
+    {
+     "famille": "Acte",
+     "nombre": 3
+    },
+    {
+     "famille": "Acte sous seing privé",
+     "nombre": 1
+    },
+    {
+     "famille": "Procès-verbal d'assemblée générale extraordinaire",
+     "nombre": 1
+    },
+    {
+     "famille": "Statuts constitutifs",
+     "nombre": 1
+    },
+    {
+     "famille": "Statuts mis à jour",
+     "nombre": 1
+    }
+   ],
    "personnes": 1
   },
   {
@@ -160,6 +805,13 @@
    "annees": [
     "2026",
     "2026"
+   ],
+   "actes_nombre": 4,
+   "actes_types": [
+    {
+     "famille": "Acte",
+     "nombre": 4
+    }
    ],
    "commune": "CANNES",
    "personnes_morales": [],
@@ -237,6 +889,32 @@
      "objet": "",
      "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:A20260037216"
     }
+   ],
+   "actes": [
+    {
+     "date": "2026-01-27",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-01-27",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-01-09",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2025-12-24",
+     "types": [
+      "Acte"
+     ]
+    }
    ]
   },
   {
@@ -258,6 +936,37 @@
    "annees": [
     "2008",
     "2025"
+   ],
+   "actes_nombre": 16,
+   "actes_types": [
+    {
+     "famille": "Statuts mis à jour",
+     "nombre": 8
+    },
+    {
+     "famille": "Extrait de procès-verbal",
+     "nombre": 6
+    },
+    {
+     "famille": "Décision(s) de l'associé unique",
+     "nombre": 4
+    },
+    {
+     "famille": "Acte",
+     "nombre": 2
+    },
+    {
+     "famille": "Décision(s) du président",
+     "nombre": 2
+    },
+    {
+     "famille": "Ordonnance",
+     "nombre": 1
+    },
+    {
+     "famille": "Procès-verbal",
+     "nombre": 1
+    }
    ],
    "commune": "PARIS",
    "personnes_morales": [],
@@ -412,6 +1121,112 @@
      "objet": "",
      "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:A200801142026"
     }
+   ],
+   "actes": [
+    {
+     "date": "2022-05-09",
+     "types": [
+      "Extrait de procès-verbal"
+     ]
+    },
+    {
+     "date": "2022-03-24",
+     "types": [
+      "Décision(s) de l'associé unique",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2021-10-25",
+     "types": [
+      "Décision(s) du président",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2021-10-15",
+     "types": [
+      "Ordonnance"
+     ]
+    },
+    {
+     "date": "2019-02-22",
+     "types": [
+      "Décision(s) du président",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2019-02-11",
+     "types": [
+      "Procès-verbal",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2018-12-13",
+     "types": [
+      "Extrait de procès-verbal"
+     ]
+    },
+    {
+     "date": "2018-12-03",
+     "types": [
+      "Extrait de procès-verbal"
+     ]
+    },
+    {
+     "date": "2015-11-12",
+     "types": [
+      "Extrait de procès-verbal",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2015-09-15",
+     "types": [
+      "Extrait de procès-verbal"
+     ]
+    },
+    {
+     "date": "2015-08-04",
+     "types": [
+      "Décision(s) de l'associé unique",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2010-11-26",
+     "types": [
+      "Décision(s) de l'associé unique",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2010-11-26",
+     "types": [
+      "Décision(s) de l'associé unique",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2010-02-08",
+     "types": [
+      "Extrait de procès-verbal"
+     ]
+    },
+    {
+     "date": "2009-05-27",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2008-02-28",
+     "types": [
+      "Acte"
+     ]
+    }
    ]
   },
   {
@@ -429,6 +1244,37 @@
    "annees": [
     "2009",
     "2021"
+   ],
+   "actes_nombre": 13,
+   "actes_types": [
+    {
+     "famille": "Acte",
+     "nombre": 7
+    },
+    {
+     "famille": "Statuts mis à jour",
+     "nombre": 6
+    },
+    {
+     "famille": "Acte sous seing privé",
+     "nombre": 3
+    },
+    {
+     "famille": "Procès-verbal d'assemblée générale extraordinaire",
+     "nombre": 3
+    },
+    {
+     "famille": "Décision de gérance",
+     "nombre": 1
+    },
+    {
+     "famille": "Extrait de procès-verbal",
+     "nombre": 1
+    },
+    {
+     "famille": "Statuts constitutifs",
+     "nombre": 1
+    }
    ],
    "personnes": 4
   },
@@ -452,6 +1298,37 @@
     "2009",
     "2023"
    ],
+   "actes_nombre": 7,
+   "actes_types": [
+    {
+     "famille": "Acte",
+     "nombre": 2
+    },
+    {
+     "famille": "Extrait de procès-verbal",
+     "nombre": 2
+    },
+    {
+     "famille": "Statuts mis à jour",
+     "nombre": 2
+    },
+    {
+     "famille": "Comptes de clôture de la liquidation",
+     "nombre": 1
+    },
+    {
+     "famille": "Décision de gérance",
+     "nombre": 1
+    },
+    {
+     "famille": "Expédition",
+     "nombre": 1
+    },
+    {
+     "famille": "Procès-verbal",
+     "nombre": 1
+    }
+   ],
    "personnes": 4
   },
   {
@@ -474,6 +1351,29 @@
     "2012",
     "2024"
    ],
+   "actes_nombre": 6,
+   "actes_types": [
+    {
+     "famille": "Acte",
+     "nombre": 2
+    },
+    {
+     "famille": "Décision de gérance",
+     "nombre": 2
+    },
+    {
+     "famille": "Extrait de procès-verbal",
+     "nombre": 2
+    },
+    {
+     "famille": "Statuts mis à jour",
+     "nombre": 2
+    },
+    {
+     "famille": "Comptes de clôture de la liquidation",
+     "nombre": 1
+    }
+   ],
    "personnes": 4
   },
   {
@@ -487,6 +1387,13 @@
    "annees": [
     "2025",
     "2025"
+   ],
+   "actes_nombre": 2,
+   "actes_types": [
+    {
+     "famille": "Acte",
+     "nombre": 2
+    }
    ],
    "personnes": 4
   },
@@ -505,6 +1412,37 @@
    "annees": [
     "2009",
     "2022"
+   ],
+   "actes_nombre": 11,
+   "actes_types": [
+    {
+     "famille": "Procès-verbal du conseil d'administration",
+     "nombre": 9
+    },
+    {
+     "famille": "Statuts mis à jour",
+     "nombre": 5
+    },
+    {
+     "famille": "Divers",
+     "nombre": 3
+    },
+    {
+     "famille": "Acte de nomination d'organe(s) de gestion, direction, administration, surveillance ou contrôle",
+     "nombre": 1
+    },
+    {
+     "famille": "Arrêté",
+     "nombre": 1
+    },
+    {
+     "famille": "Procès-verbal d'assemblée générale",
+     "nombre": 1
+    },
+    {
+     "famille": "Statuts constitutifs",
+     "nombre": 1
+    }
    ],
    "commune": "LE HAVRE",
    "personnes_morales": [],
@@ -577,6 +1515,84 @@
      "objet": "",
      "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:A200900811159"
     }
+   ],
+   "actes": [
+    {
+     "date": "2022-09-15",
+     "types": [
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2021-01-18",
+     "types": [
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2019-10-07",
+     "types": [
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2018-10-16",
+     "types": [
+      "Procès-verbal d'assemblée générale"
+     ]
+    },
+    {
+     "date": "2016-06-01",
+     "types": [
+      "Procès-verbal du conseil d'administration",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2014-01-15",
+     "types": [
+      "Arrêté",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2011-11-10",
+     "types": [
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2011-10-12",
+     "types": [
+      "Divers",
+      "Procès-verbal du conseil d'administration",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2011-10-12",
+     "types": [
+      "Divers",
+      "Procès-verbal du conseil d'administration",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2011-10-12",
+     "types": [
+      "Divers",
+      "Procès-verbal du conseil d'administration",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2009-04-15",
+     "types": [
+      "Acte de nomination d'organe(s) de gestion, direction, administration, surveillance ou contrôle",
+      "Procès-verbal du conseil d'administration",
+      "Statuts constitutifs"
+     ]
+    }
    ]
   },
   {
@@ -594,6 +1610,25 @@
    "annees": [
     "2018",
     "2026"
+   ],
+   "actes_nombre": 5,
+   "actes_types": [
+    {
+     "famille": "Procès-verbal du conseil d'administration",
+     "nombre": 3
+    },
+    {
+     "famille": "Acte",
+     "nombre": 2
+    },
+    {
+     "famille": "Acte sous seing privé",
+     "nombre": 1
+    },
+    {
+     "famille": "Statuts constitutifs",
+     "nombre": 1
+    }
    ],
    "commune": "LE HAVRE",
    "personnes_morales": [],
@@ -628,6 +1663,40 @@
      "objet": "",
      "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:A201800381416"
     }
+   ],
+   "actes": [
+    {
+     "date": "2026-01-06",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-01-02",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2021-03-24",
+     "types": [
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2021-03-24",
+     "types": [
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2018-02-16",
+     "types": [
+      "Acte sous seing privé",
+      "Procès-verbal du conseil d'administration",
+      "Statuts constitutifs"
+     ]
+    }
    ]
   },
   {
@@ -645,6 +1714,21 @@
    "annees": [
     "2022",
     "2024"
+   ],
+   "actes_nombre": 4,
+   "actes_types": [
+    {
+     "famille": "Procès-verbal d'assemblée générale",
+     "nombre": 3
+    },
+    {
+     "famille": "Contrat constitutif de groupement d'intérêt économique",
+     "nombre": 1
+    },
+    {
+     "famille": "Procès-verbal d'assemblée générale extraordinaire",
+     "nombre": 1
+    }
    ],
    "commune": "LE HAVRE",
    "personnes_morales": [
@@ -682,6 +1766,33 @@
      "objet": "",
      "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:A202200931932"
     }
+   ],
+   "actes": [
+    {
+     "date": "2024-06-24",
+     "types": [
+      "Procès-verbal d'assemblée générale"
+     ]
+    },
+    {
+     "date": "2022-09-22",
+     "types": [
+      "Procès-verbal d'assemblée générale"
+     ]
+    },
+    {
+     "date": "2022-06-20",
+     "types": [
+      "Procès-verbal d'assemblée générale extraordinaire"
+     ]
+    },
+    {
+     "date": "2022-04-19",
+     "types": [
+      "Contrat constitutif de groupement d'intérêt économique",
+      "Procès-verbal d'assemblée générale"
+     ]
+    }
    ]
   },
   {
@@ -703,6 +1814,25 @@
    "annees": [
     "2008",
     "2026"
+   ],
+   "actes_nombre": 6,
+   "actes_types": [
+    {
+     "famille": "Acte",
+     "nombre": 4
+    },
+    {
+     "famille": "Procès-verbal d'assemblée générale extraordinaire",
+     "nombre": 1
+    },
+    {
+     "famille": "Statuts constitutifs",
+     "nombre": 1
+    },
+    {
+     "famille": "Statuts mis à jour",
+     "nombre": 1
+    }
    ],
    "commune": "PARIS",
    "personnes_morales": [],
@@ -767,6 +1897,45 @@
      "objet": "",
      "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:A200801801077"
     }
+   ],
+   "actes": [
+    {
+     "date": "2025-07-01",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2025-05-15",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2021-07-19",
+     "types": [
+      "Procès-verbal d'assemblée générale extraordinaire",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2012-03-07",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2012-03-07",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2008-09-18",
+     "types": [
+      "Statuts constitutifs"
+     ]
+    }
    ]
   },
   {
@@ -789,6 +1958,29 @@
     "2008",
     "2026"
    ],
+   "actes_nombre": 6,
+   "actes_types": [
+    {
+     "famille": "Acte sous seing privé",
+     "nombre": 4
+    },
+    {
+     "famille": "Liste des sièges sociaux antérieurs",
+     "nombre": 4
+    },
+    {
+     "famille": "Procès-verbal d'assemblée",
+     "nombre": 4
+    },
+    {
+     "famille": "Statuts mis à jour",
+     "nombre": 4
+    },
+    {
+     "famille": "Acte",
+     "nombre": 2
+    }
+   ],
    "personnes": 2
   },
   {
@@ -807,6 +1999,21 @@
     "2021",
     "2023"
    ],
+   "actes_nombre": 2,
+   "actes_types": [
+    {
+     "famille": "Décision(s) des associés",
+     "nombre": 1
+    },
+    {
+     "famille": "Statuts constitutifs",
+     "nombre": 1
+    },
+    {
+     "famille": "Statuts mis à jour",
+     "nombre": 1
+    }
+   ],
    "personnes": 5
   },
   {
@@ -824,6 +2031,29 @@
    "annees": [
     "2009",
     "2026"
+   ],
+   "actes_nombre": 15,
+   "actes_types": [
+    {
+     "famille": "Procès-verbal d'assemblée",
+     "nombre": 13
+    },
+    {
+     "famille": "Acte sous seing privé",
+     "nombre": 5
+    },
+    {
+     "famille": "Procès-verbal du conseil d'administration",
+     "nombre": 5
+    },
+    {
+     "famille": "Statuts mis à jour",
+     "nombre": 3
+    },
+    {
+     "famille": "Acte",
+     "nombre": 2
+    }
    ],
    "commune": "CHALON-SUR-SAONE",
    "personnes_morales": [],
@@ -923,6 +2153,111 @@
      "objet": "",
      "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:A20090137549"
     }
+   ],
+   "actes": [
+    {
+     "date": "2026-07-02",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-07-01",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2019-07-11",
+     "types": [
+      "Procès-verbal d'assemblée",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2019-07-11",
+     "types": [
+      "Procès-verbal d'assemblée",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2019-07-11",
+     "types": [
+      "Procès-verbal d'assemblée",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2015-03-03",
+     "types": [
+      "Procès-verbal d'assemblée"
+     ]
+    },
+    {
+     "date": "2015-03-03",
+     "types": [
+      "Procès-verbal d'assemblée"
+     ]
+    },
+    {
+     "date": "2014-06-27",
+     "types": [
+      "Procès-verbal d'assemblée"
+     ]
+    },
+    {
+     "date": "2012-06-04",
+     "types": [
+      "Procès-verbal d'assemblée"
+     ]
+    },
+    {
+     "date": "2012-06-04",
+     "types": [
+      "Procès-verbal d'assemblée"
+     ]
+    },
+    {
+     "date": "2009-07-02",
+     "types": [
+      "Acte sous seing privé",
+      "Procès-verbal d'assemblée",
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2009-07-02",
+     "types": [
+      "Acte sous seing privé",
+      "Procès-verbal d'assemblée",
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2009-07-02",
+     "types": [
+      "Acte sous seing privé",
+      "Procès-verbal d'assemblée",
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2009-07-02",
+     "types": [
+      "Acte sous seing privé",
+      "Procès-verbal d'assemblée",
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2009-07-02",
+     "types": [
+      "Acte sous seing privé",
+      "Procès-verbal d'assemblée",
+      "Procès-verbal du conseil d'administration"
+     ]
+    }
    ]
   },
   {
@@ -936,6 +2271,13 @@
    "annees": [
     "2026",
     "2026"
+   ],
+   "actes_nombre": 4,
+   "actes_types": [
+    {
+     "famille": "Acte",
+     "nombre": 4
+    }
    ],
    "commune": "PARIS",
    "personnes_morales": [],
@@ -951,6 +2293,32 @@
      "famille": "Radiations",
      "objet": "",
      "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202600991353"
+    }
+   ],
+   "actes": [
+    {
+     "date": "2025-12-31",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2025-12-31",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2025-12-31",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "",
+     "types": [
+      "Acte"
+     ]
     }
    ]
   },
@@ -969,6 +2337,65 @@
    "annees": [
     "2008",
     "2026"
+   ],
+   "actes_nombre": 68,
+   "actes_types": [
+    {
+     "famille": "Acte",
+     "nombre": 30
+    },
+    {
+     "famille": "Procès-verbal du conseil d'administration",
+     "nombre": 19
+    },
+    {
+     "famille": "Procès-verbal d'assemblée générale ordinaire",
+     "nombre": 15
+    },
+    {
+     "famille": "Statuts mis à jour",
+     "nombre": 12
+    },
+    {
+     "famille": "Procès-verbal d'assemblée générale extraordinaire",
+     "nombre": 10
+    },
+    {
+     "famille": "Extrait de procès-verbal du conseil d'administration",
+     "nombre": 7
+    },
+    {
+     "famille": "Ordonnance",
+     "nombre": 5
+    },
+    {
+     "famille": "Acte modificatif",
+     "nombre": 3
+    },
+    {
+     "famille": "Extrait de procès-verbal",
+     "nombre": 3
+    },
+    {
+     "famille": "Rapport du commissaire aux comptes",
+     "nombre": 3
+    },
+    {
+     "famille": "Document relatif au bénéficiaire effectif",
+     "nombre": 1
+    },
+    {
+     "famille": "Lettre de démission",
+     "nombre": 1
+    },
+    {
+     "famille": "Ordonnance du juge commis à la surveillance du RCS",
+     "nombre": 1
+    },
+    {
+     "famille": "Procès-verbal d'assemblée générale mixte",
+     "nombre": 1
+    }
    ],
    "commune": "SAINT-OUEN-SUR-SEINE",
    "personnes_morales": [
@@ -1353,6 +2780,459 @@
      "objet": "Comptes annuels et rapports, exercice clos le 31/12/2007",
      "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C2008005110359"
     }
+   ],
+   "actes": [
+    {
+     "date": "2026-07-15",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-07-15",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-07-15",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-01-07",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2025-12-23",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2025-12-23",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2025-12-23",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2025-12-17",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2025-12-16",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2025-11-28",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2025-11-28",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2025-07-30",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2025-06-30",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2024-09-08",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2024-07-21",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2023-06-14",
+     "types": [
+      "Procès-verbal d'assemblée générale ordinaire"
+     ]
+    },
+    {
+     "date": "2023-06-05",
+     "types": [
+      "Extrait de procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2022-10-25",
+     "types": [
+      "Extrait de procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2022-04-11",
+     "types": [
+      "Extrait de procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2021-03-12",
+     "types": [
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2020-12-24",
+     "types": [
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2020-10-23",
+     "types": [
+      "Ordonnance"
+     ]
+    },
+    {
+     "date": "2020-10-23",
+     "types": [
+      "Ordonnance"
+     ]
+    },
+    {
+     "date": "2019-12-27",
+     "types": [
+      "Document relatif au bénéficiaire effectif",
+      "Procès-verbal d'assemblée générale ordinaire",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2019-08-27",
+     "types": [
+      "Extrait de procès-verbal du conseil d'administration",
+      "Procès-verbal d'assemblée générale ordinaire",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2019-03-19",
+     "types": [
+      "Lettre de démission"
+     ]
+    },
+    {
+     "date": "2018-10-11",
+     "types": [
+      "Ordonnance du juge commis à la surveillance du RCS",
+      "Procès-verbal d'assemblée générale mixte",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2017-12-20",
+     "types": [
+      "Procès-verbal d'assemblée générale extraordinaire"
+     ]
+    },
+    {
+     "date": "2017-10-16",
+     "types": [
+      "Ordonnance"
+     ]
+    },
+    {
+     "date": "2017-06-26",
+     "types": [
+      "Ordonnance"
+     ]
+    },
+    {
+     "date": "2017-04-03",
+     "types": [
+      "Extrait de procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2016-05-03",
+     "types": [
+      "Ordonnance"
+     ]
+    },
+    {
+     "date": "2015-10-21",
+     "types": [
+      "Acte",
+      "Extrait de procès-verbal",
+      "Procès-verbal d'assemblée générale ordinaire"
+     ]
+    },
+    {
+     "date": "2015-10-21",
+     "types": [
+      "Acte",
+      "Extrait de procès-verbal",
+      "Procès-verbal d'assemblée générale ordinaire"
+     ]
+    },
+    {
+     "date": "2015-01-20",
+     "types": [
+      "Extrait de procès-verbal"
+     ]
+    },
+    {
+     "date": "2014-07-28",
+     "types": [
+      "Extrait de procès-verbal du conseil d'administration",
+      "Procès-verbal d'assemblée générale ordinaire"
+     ]
+    },
+    {
+     "date": "2014-07-28",
+     "types": [
+      "Extrait de procès-verbal du conseil d'administration",
+      "Procès-verbal d'assemblée générale ordinaire"
+     ]
+    },
+    {
+     "date": "2012-06-12",
+     "types": [
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2011-01-25",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2010-10-26",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2009-12-14",
+     "types": [
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2009-12-14",
+     "types": [
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2009-12-14",
+     "types": [
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2009-10-26",
+     "types": [
+      "Procès-verbal d'assemblée générale ordinaire"
+     ]
+    },
+    {
+     "date": "2007-11-30",
+     "types": [
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2006-10-27",
+     "types": [
+      "Procès-verbal d'assemblée générale ordinaire",
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2005-06-29",
+     "types": [
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2005-05-24",
+     "types": [
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2002-05-21",
+     "types": [
+      "Acte",
+      "Procès-verbal d'assemblée générale extraordinaire",
+      "Procès-verbal du conseil d'administration",
+      "Rapport du commissaire aux comptes",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2002-05-21",
+     "types": [
+      "Acte",
+      "Procès-verbal d'assemblée générale extraordinaire",
+      "Procès-verbal du conseil d'administration",
+      "Rapport du commissaire aux comptes",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2002-05-21",
+     "types": [
+      "Acte",
+      "Procès-verbal d'assemblée générale extraordinaire",
+      "Procès-verbal du conseil d'administration",
+      "Rapport du commissaire aux comptes",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2002-04-26",
+     "types": [
+      "Procès-verbal d'assemblée générale extraordinaire",
+      "Procès-verbal d'assemblée générale ordinaire",
+      "Procès-verbal du conseil d'administration",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2002-04-26",
+     "types": [
+      "Procès-verbal d'assemblée générale extraordinaire",
+      "Procès-verbal d'assemblée générale ordinaire",
+      "Procès-verbal du conseil d'administration",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2000-05-11",
+     "types": [
+      "Procès-verbal d'assemblée générale extraordinaire",
+      "Procès-verbal d'assemblée générale ordinaire",
+      "Procès-verbal du conseil d'administration",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2000-05-11",
+     "types": [
+      "Procès-verbal d'assemblée générale extraordinaire",
+      "Procès-verbal d'assemblée générale ordinaire",
+      "Procès-verbal du conseil d'administration",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2000-05-11",
+     "types": [
+      "Procès-verbal d'assemblée générale extraordinaire",
+      "Procès-verbal d'assemblée générale ordinaire",
+      "Procès-verbal du conseil d'administration",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2000-05-11",
+     "types": [
+      "Procès-verbal d'assemblée générale extraordinaire",
+      "Procès-verbal d'assemblée générale ordinaire",
+      "Procès-verbal du conseil d'administration",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "1996-09-25",
+     "types": [
+      "Acte modificatif"
+     ]
+    },
+    {
+     "date": "1996-03-29",
+     "types": [
+      "Acte modificatif"
+     ]
+    },
+    {
+     "date": "1996-03-29",
+     "types": [
+      "Acte modificatif"
+     ]
+    },
+    {
+     "date": "",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "",
+     "types": [
+      "Acte"
+     ]
+    }
    ]
   },
   {
@@ -1374,6 +3254,13 @@
    "annees": [
     "2025",
     "2026"
+   ],
+   "actes_nombre": 19,
+   "actes_types": [
+    {
+     "famille": "Acte",
+     "nombre": 19
+    }
    ],
    "commune": "MONTPELLIER",
    "personnes_morales": [
@@ -1421,6 +3308,122 @@
      "objet": "",
      "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:A20250162910"
     }
+   ],
+   "actes": [
+    {
+     "date": "2026-10-13",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-10-13",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-10-13",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-10-13",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-10-13",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-10-13",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-10-13",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-10-13",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-10-13",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-10-13",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-10-13",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-10-13",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-10-13",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-10-13",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-10-13",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2025-08-20",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2025-08-08",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2025-08-08",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2025-08-08",
+     "types": [
+      "Acte"
+     ]
+    }
    ]
   },
   {
@@ -1434,6 +3437,25 @@
    "annees": [
     "2013",
     "2013"
+   ],
+   "actes_nombre": 2,
+   "actes_types": [
+    {
+     "famille": "Acte",
+     "nombre": 1
+    },
+    {
+     "famille": "Décision(s) de l'associé unique",
+     "nombre": 1
+    },
+    {
+     "famille": "Rapport du commissaire à la transformation",
+     "nombre": 1
+    },
+    {
+     "famille": "Statuts mis à jour",
+     "nombre": 1
+    }
    ],
    "commune": "PARIS",
    "personnes_morales": [],
@@ -1449,6 +3471,22 @@
      "famille": "Dépôts des comptes",
      "objet": "Comptes annuels et rapports, exercice clos le 31/12/2011",
      "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C2013000610073"
+    }
+   ],
+   "actes": [
+    {
+     "date": "2013-02-20",
+     "types": [
+      "Décision(s) de l'associé unique",
+      "Rapport du commissaire à la transformation",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2011-07-11",
+     "types": [
+      "Acte"
+     ]
     }
    ]
   },
@@ -1468,6 +3506,25 @@
     "2013",
     "2023"
    ],
+   "actes_nombre": 3,
+   "actes_types": [
+    {
+     "famille": "Expédition",
+     "nombre": 2
+    },
+    {
+     "famille": "Procès-verbal d'assemblée générale extraordinaire",
+     "nombre": 2
+    },
+    {
+     "famille": "Statuts mis à jour",
+     "nombre": 2
+    },
+    {
+     "famille": "Statuts constitutifs",
+     "nombre": 1
+    }
+   ],
    "personnes": 2
   },
   {
@@ -1477,6 +3534,13 @@
     "",
     ""
    ],
+   "actes_nombre": 1,
+   "actes_types": [
+    {
+     "famille": "Statuts constitutifs",
+     "nombre": 1
+    }
+   ],
    "commune": "PARIS",
    "personnes_morales": [],
    "finances": [],
@@ -1485,7 +3549,15 @@
     "passes": null
    },
    "aides": null,
-   "annonces": []
+   "annonces": [],
+   "actes": [
+    {
+     "date": "2004-01-27",
+     "types": [
+      "Statuts constitutifs"
+     ]
+    }
+   ]
   },
   {
    "page": "riner-estate",
@@ -1510,6 +3582,37 @@
    "annees": [
     "2014",
     "2026"
+   ],
+   "actes_nombre": 8,
+   "actes_types": [
+    {
+     "famille": "Statuts mis à jour",
+     "nombre": 5
+    },
+    {
+     "famille": "Acte",
+     "nombre": 3
+    },
+    {
+     "famille": "Décision de gérance",
+     "nombre": 2
+    },
+    {
+     "famille": "Décision(s) de l'associé unique",
+     "nombre": 2
+    },
+    {
+     "famille": "Liste des sièges sociaux antérieurs",
+     "nombre": 2
+    },
+    {
+     "famille": "Procès-verbal d'assemblée générale extraordinaire",
+     "nombre": 2
+    },
+    {
+     "famille": "Acte sous seing privé",
+     "nombre": 1
+    }
    ],
    "commune": "LEVALLOIS-PERRET",
    "personnes_morales": [],
@@ -1586,6 +3689,65 @@
      "objet": "",
      "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:A20140151994"
     }
+   ],
+   "actes": [
+    {
+     "date": "2025-11-27",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2022-10-21",
+     "types": [
+      "Acte sous seing privé",
+      "Procès-verbal d'assemblée générale extraordinaire",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2018-04-10",
+     "types": [
+      "Décision(s) de l'associé unique",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2018-04-10",
+     "types": [
+      "Décision(s) de l'associé unique",
+      "Procès-verbal d'assemblée générale extraordinaire",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2017-03-06",
+     "types": [
+      "Décision de gérance",
+      "Liste des sièges sociaux antérieurs",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2017-03-06",
+     "types": [
+      "Décision de gérance",
+      "Liste des sièges sociaux antérieurs",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2017-02-22",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2014-07-24",
+     "types": [
+      "Acte"
+     ]
+    }
    ]
   },
   {
@@ -1603,6 +3765,37 @@
    "annees": [
     "2017",
     "2025"
+   ],
+   "actes_nombre": 5,
+   "actes_types": [
+    {
+     "famille": "Statuts mis à jour",
+     "nombre": 3
+    },
+    {
+     "famille": "Procès-verbal d'assemblée générale extraordinaire",
+     "nombre": 2
+    },
+    {
+     "famille": "Acte",
+     "nombre": 1
+    },
+    {
+     "famille": "Certificat",
+     "nombre": 1
+    },
+    {
+     "famille": "Décision(s) de l'associé unique",
+     "nombre": 1
+    },
+    {
+     "famille": "Extrait de décision(s) de l'associé unique",
+     "nombre": 1
+    },
+    {
+     "famille": "Statuts constitutifs",
+     "nombre": 1
+    }
    ],
    "commune": "LEVALLOIS-PERRET",
    "personnes_morales": [],
@@ -1667,6 +3860,43 @@
      "objet": "Comptes annuels et rapports, exercice clos le 31/12/2016",
      "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C201700466393"
     }
+   ],
+   "actes": [
+    {
+     "date": "2022-03-07",
+     "types": [
+      "Extrait de décision(s) de l'associé unique"
+     ]
+    },
+    {
+     "date": "2019-03-04",
+     "types": [
+      "Décision(s) de l'associé unique",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2017-01-19",
+     "types": [
+      "Procès-verbal d'assemblée générale extraordinaire",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2016-10-07",
+     "types": [
+      "Procès-verbal d'assemblée générale extraordinaire",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2016-05-02",
+     "types": [
+      "Acte",
+      "Certificat",
+      "Statuts constitutifs"
+     ]
+    }
    ]
   },
   {
@@ -1689,6 +3919,25 @@
     "2011",
     "2026"
    ],
+   "actes_nombre": 6,
+   "actes_types": [
+    {
+     "famille": "Acte",
+     "nombre": 4
+    },
+    {
+     "famille": "Procès-verbal d'assemblée générale extraordinaire",
+     "nombre": 2
+    },
+    {
+     "famille": "Statuts mis à jour",
+     "nombre": 2
+    },
+    {
+     "famille": "Liste des sièges sociaux antérieurs",
+     "nombre": 1
+    }
+   ],
    "personnes": 3
   },
   {
@@ -1707,6 +3956,25 @@
     "2016",
     "2016"
    ],
+   "actes_nombre": 3,
+   "actes_types": [
+    {
+     "famille": "Acte",
+     "nombre": 2
+    },
+    {
+     "famille": "Liste des sièges sociaux antérieurs",
+     "nombre": 1
+    },
+    {
+     "famille": "Procès-verbal d'assemblée générale extraordinaire",
+     "nombre": 1
+    },
+    {
+     "famille": "Statuts mis à jour",
+     "nombre": 1
+    }
+   ],
    "personnes": 3
   },
   {
@@ -1715,6 +3983,13 @@
    "annees": [
     "",
     ""
+   ],
+   "actes_nombre": 1,
+   "actes_types": [
+    {
+     "famille": "Statuts constitutifs",
+     "nombre": 1
+    }
    ],
    "personnes": 2
   },
@@ -1730,6 +4005,29 @@
     "2023",
     "2023"
    ],
+   "actes_nombre": 4,
+   "actes_types": [
+    {
+     "famille": "Acte",
+     "nombre": 2
+    },
+    {
+     "famille": "Décision(s) des associés",
+     "nombre": 1
+    },
+    {
+     "famille": "Procès-verbal d'assemblée générale extraordinaire",
+     "nombre": 1
+    },
+    {
+     "famille": "Statuts constitutifs",
+     "nombre": 1
+    },
+    {
+     "famille": "Statuts mis à jour",
+     "nombre": 1
+    }
+   ],
    "personnes": 2
   },
   {
@@ -1743,6 +4041,13 @@
    "annees": [
     "2024",
     "2024"
+   ],
+   "actes_nombre": 1,
+   "actes_types": [
+    {
+     "famille": "Acte",
+     "nombre": 1
+    }
    ],
    "personnes": 5
   },
@@ -1761,6 +4066,61 @@
    "annees": [
     "2008",
     "2026"
+   ],
+   "actes_nombre": 34,
+   "actes_types": [
+    {
+     "famille": "Procès-verbal du conseil d'administration",
+     "nombre": 14
+    },
+    {
+     "famille": "Procès-verbal d'assemblée générale ordinaire",
+     "nombre": 11
+    },
+    {
+     "famille": "Statuts mis à jour",
+     "nombre": 8
+    },
+    {
+     "famille": "Acte",
+     "nombre": 5
+    },
+    {
+     "famille": "Procès-verbal d'assemblée générale extraordinaire",
+     "nombre": 5
+    },
+    {
+     "famille": "Rapport du commissaire aux comptes",
+     "nombre": 4
+    },
+    {
+     "famille": "Attestation bancaire",
+     "nombre": 2
+    },
+    {
+     "famille": "Extrait de procès-verbal",
+     "nombre": 2
+    },
+    {
+     "famille": "Procès-verbal d'assemblée générale",
+     "nombre": 2
+    },
+    {
+     "famille": "Procès-verbal d'assemblée générale mixte",
+     "nombre": 2
+    },
+    {
+     "famille": "Liste des souscripteurs",
+     "nombre": 1
+    },
+    {
+     "famille": "Procès-verbal d'assemblée constitutive",
+     "nombre": 1
+    },
+    {
+     "famille": "Statuts constitutifs",
+     "nombre": 1
+    }
    ],
    "commune": "SAINT-QUENTIN",
    "personnes_morales": [],
@@ -2070,6 +4430,236 @@
      "objet": "",
      "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B2008003276"
     }
+   ],
+   "actes": [
+    {
+     "date": "2026-07-10",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-07-10",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2025-12-16",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2025-09-01",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2025-09-01",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2023-11-29",
+     "types": [
+      "Procès-verbal d'assemblée générale ordinaire"
+     ]
+    },
+    {
+     "date": "2022-02-11",
+     "types": [
+      "Procès-verbal d'assemblée générale mixte"
+     ]
+    },
+    {
+     "date": "2022-01-10",
+     "types": [
+      "Procès-verbal d'assemblée générale",
+      "Procès-verbal d'assemblée générale ordinaire",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2022-01-10",
+     "types": [
+      "Procès-verbal d'assemblée générale",
+      "Procès-verbal d'assemblée générale ordinaire",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2019-12-17",
+     "types": [
+      "Procès-verbal d'assemblée générale mixte",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2018-07-18",
+     "types": [
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2017-12-28",
+     "types": [
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2017-12-28",
+     "types": [
+      "Procès-verbal d'assemblée générale ordinaire"
+     ]
+    },
+    {
+     "date": "2015-05-12",
+     "types": [
+      "Extrait de procès-verbal"
+     ]
+    },
+    {
+     "date": "2015-02-19",
+     "types": [
+      "Procès-verbal d'assemblée générale ordinaire",
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2014-09-25",
+     "types": [
+      "Procès-verbal d'assemblée générale extraordinaire",
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2013-12-18",
+     "types": [
+      "Procès-verbal d'assemblée générale ordinaire"
+     ]
+    },
+    {
+     "date": "2012-11-08",
+     "types": [
+      "Procès-verbal d'assemblée générale ordinaire"
+     ]
+    },
+    {
+     "date": "2012-10-25",
+     "types": [
+      "Extrait de procès-verbal"
+     ]
+    },
+    {
+     "date": "2012-07-09",
+     "types": [
+      "Procès-verbal du conseil d'administration",
+      "Rapport du commissaire aux comptes",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2012-07-09",
+     "types": [
+      "Procès-verbal du conseil d'administration",
+      "Rapport du commissaire aux comptes",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2012-07-09",
+     "types": [
+      "Procès-verbal du conseil d'administration",
+      "Rapport du commissaire aux comptes",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2009-09-18",
+     "types": [
+      "Procès-verbal d'assemblée générale extraordinaire",
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2009-09-18",
+     "types": [
+      "Procès-verbal d'assemblée générale extraordinaire",
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2008-12-19",
+     "types": [
+      "Procès-verbal d'assemblée générale extraordinaire",
+      "Procès-verbal d'assemblée générale ordinaire"
+     ]
+    },
+    {
+     "date": "2008-06-27",
+     "types": [
+      "Procès-verbal du conseil d'administration",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2008-06-27",
+     "types": [
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2008-06-27",
+     "types": [
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2008-06-27",
+     "types": [
+      "Procès-verbal d'assemblée générale ordinaire"
+     ]
+    },
+    {
+     "date": "2008-02-05",
+     "types": [
+      "Procès-verbal d'assemblée générale ordinaire"
+     ]
+    },
+    {
+     "date": "2007-12-13",
+     "types": [
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2006-12-05",
+     "types": [
+      "Procès-verbal d'assemblée générale ordinaire"
+     ]
+    },
+    {
+     "date": "2005-07-12",
+     "types": [
+      "Attestation bancaire",
+      "Procès-verbal d'assemblée générale extraordinaire",
+      "Procès-verbal du conseil d'administration",
+      "Rapport du commissaire aux comptes",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2005-03-25",
+     "types": [
+      "Attestation bancaire",
+      "Liste des souscripteurs",
+      "Procès-verbal d'assemblée constitutive",
+      "Statuts constitutifs"
+     ]
+    }
    ]
   },
   {
@@ -2083,6 +4673,37 @@
    "annees": [
     "2016",
     "2020"
+   ],
+   "actes_nombre": 22,
+   "actes_types": [
+    {
+     "famille": "Expédition",
+     "nombre": 18
+    },
+    {
+     "famille": "Statuts mis à jour",
+     "nombre": 3
+    },
+    {
+     "famille": "Document relatif au bénéficiaire effectif",
+     "nombre": 2
+    },
+    {
+     "famille": "Lettre de démission",
+     "nombre": 2
+    },
+    {
+     "famille": "Procès-verbal d'assemblée générale",
+     "nombre": 1
+    },
+    {
+     "famille": "Procès-verbal d'assemblée générale ordinaire",
+     "nombre": 1
+    },
+    {
+     "famille": "Procès-verbal de la gérance",
+     "nombre": 1
+    }
    ],
    "personnes": 33
   },
@@ -2101,6 +4722,37 @@
    "annees": [
     "2008",
     "2026"
+   ],
+   "actes_nombre": 66,
+   "actes_types": [
+    {
+     "famille": "Extrait de procès-verbal",
+     "nombre": 24
+    },
+    {
+     "famille": "Lettre de nomination",
+     "nombre": 24
+    },
+    {
+     "famille": "Acte",
+     "nombre": 22
+    },
+    {
+     "famille": "Procès-verbal du conseil d'administration",
+     "nombre": 15
+    },
+    {
+     "famille": "Lettre de démission",
+     "nombre": 4
+    },
+    {
+     "famille": "Statuts mis à jour",
+     "nombre": 4
+    },
+    {
+     "famille": "Procès-verbal d'assemblée générale ordinaire",
+     "nombre": 2
+    }
    ],
    "commune": "MARCQ-EN-BARŒUL",
    "personnes_morales": [
@@ -2481,6 +5133,433 @@
      "objet": "",
      "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B200801071710"
     }
+   ],
+   "actes": [
+    {
+     "date": "2026-07-30",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-01-06",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-01-06",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-01-06",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2026-01-06",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2025-10-23",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2025-10-23",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2024-01-30",
+     "types": [
+      "Extrait de procès-verbal",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2022-08-30",
+     "types": [
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2022-05-18",
+     "types": [
+      "Lettre de démission",
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2022-05-18",
+     "types": [
+      "Lettre de démission",
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2022-03-30",
+     "types": [
+      "Lettre de nomination"
+     ]
+    },
+    {
+     "date": "2022-01-25",
+     "types": [
+      "Extrait de procès-verbal"
+     ]
+    },
+    {
+     "date": "2021-12-21",
+     "types": [
+      "Extrait de procès-verbal",
+      "Lettre de nomination"
+     ]
+    },
+    {
+     "date": "2021-07-07",
+     "types": [
+      "Extrait de procès-verbal"
+     ]
+    },
+    {
+     "date": "2021-04-02",
+     "types": [
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2020-10-06",
+     "types": [
+      "Extrait de procès-verbal"
+     ]
+    },
+    {
+     "date": "2019-08-21",
+     "types": [
+      "Lettre de nomination"
+     ]
+    },
+    {
+     "date": "2019-07-15",
+     "types": [
+      "Extrait de procès-verbal",
+      "Lettre de démission"
+     ]
+    },
+    {
+     "date": "2019-07-15",
+     "types": [
+      "Extrait de procès-verbal",
+      "Lettre de démission"
+     ]
+    },
+    {
+     "date": "2019-07-12",
+     "types": [
+      "Extrait de procès-verbal",
+      "Lettre de nomination"
+     ]
+    },
+    {
+     "date": "2019-07-12",
+     "types": [
+      "Extrait de procès-verbal",
+      "Lettre de nomination"
+     ]
+    },
+    {
+     "date": "2019-07-12",
+     "types": [
+      "Extrait de procès-verbal",
+      "Lettre de nomination"
+     ]
+    },
+    {
+     "date": "2019-07-12",
+     "types": [
+      "Extrait de procès-verbal",
+      "Lettre de nomination"
+     ]
+    },
+    {
+     "date": "2018-06-07",
+     "types": [
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2018-01-15",
+     "types": [
+      "Lettre de nomination"
+     ]
+    },
+    {
+     "date": "2018-01-11",
+     "types": [
+      "Extrait de procès-verbal",
+      "Lettre de nomination"
+     ]
+    },
+    {
+     "date": "2018-01-08",
+     "types": [
+      "Extrait de procès-verbal"
+     ]
+    },
+    {
+     "date": "2017-11-20",
+     "types": [
+      "Extrait de procès-verbal",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2014-08-28",
+     "types": [
+      "Lettre de nomination"
+     ]
+    },
+    {
+     "date": "2014-03-04",
+     "types": [
+      "Extrait de procès-verbal"
+     ]
+    },
+    {
+     "date": "2013-07-15",
+     "types": [
+      "Extrait de procès-verbal"
+     ]
+    },
+    {
+     "date": "2012-11-30",
+     "types": [
+      "Lettre de nomination"
+     ]
+    },
+    {
+     "date": "2012-08-09",
+     "types": [
+      "Procès-verbal du conseil d'administration",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2012-08-09",
+     "types": [
+      "Procès-verbal du conseil d'administration",
+      "Statuts mis à jour"
+     ]
+    },
+    {
+     "date": "2012-01-30",
+     "types": [
+      "Extrait de procès-verbal",
+      "Lettre de nomination",
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2012-01-30",
+     "types": [
+      "Extrait de procès-verbal",
+      "Lettre de nomination",
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2012-01-30",
+     "types": [
+      "Extrait de procès-verbal",
+      "Lettre de nomination",
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2011-08-18",
+     "types": [
+      "Extrait de procès-verbal",
+      "Procès-verbal d'assemblée générale ordinaire"
+     ]
+    },
+    {
+     "date": "2011-08-18",
+     "types": [
+      "Extrait de procès-verbal",
+      "Procès-verbal d'assemblée générale ordinaire"
+     ]
+    },
+    {
+     "date": "2010-11-30",
+     "types": [
+      "Lettre de nomination"
+     ]
+    },
+    {
+     "date": "2010-10-06",
+     "types": [
+      "Lettre de nomination",
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2010-10-06",
+     "types": [
+      "Lettre de nomination",
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2010-01-27",
+     "types": [
+      "Lettre de nomination"
+     ]
+    },
+    {
+     "date": "2009-12-15",
+     "types": [
+      "Lettre de nomination"
+     ]
+    },
+    {
+     "date": "2009-09-09",
+     "types": [
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2009-08-13",
+     "types": [
+      "Extrait de procès-verbal",
+      "Lettre de nomination"
+     ]
+    },
+    {
+     "date": "2009-08-13",
+     "types": [
+      "Extrait de procès-verbal",
+      "Lettre de nomination"
+     ]
+    },
+    {
+     "date": "2009-08-13",
+     "types": [
+      "Extrait de procès-verbal",
+      "Lettre de nomination"
+     ]
+    },
+    {
+     "date": "2009-08-10",
+     "types": [
+      "Lettre de nomination",
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2009-08-10",
+     "types": [
+      "Lettre de nomination",
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2008-06-03",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2007-07-26",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2007-03-13",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2007-02-28",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2007-01-19",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2006-04-11",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2006-01-24",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2005-07-29",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2005-04-14",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2004-01-19",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2003-09-15",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2003-09-15",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2003-06-18",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2003-04-04",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2002-11-19",
+     "types": [
+      "Acte"
+     ]
+    }
    ]
   },
   {
@@ -2498,6 +5577,25 @@
    "annees": [
     "2009",
     "2020"
+   ],
+   "actes_nombre": 17,
+   "actes_types": [
+    {
+     "famille": "Procès-verbal du conseil d'administration",
+     "nombre": 12
+    },
+    {
+     "famille": "Extrait de procès-verbal",
+     "nombre": 3
+    },
+    {
+     "famille": "Acte",
+     "nombre": 2
+    },
+    {
+     "famille": "Attestation",
+     "nombre": 1
+    }
    ],
    "commune": "SAINT-QUENTIN",
    "personnes_morales": [],
@@ -2622,6 +5720,111 @@
      "objet": "",
      "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B2009000317"
     }
+   ],
+   "actes": [
+    {
+     "date": "2020-01-20",
+     "types": [
+      "Attestation"
+     ]
+    },
+    {
+     "date": "2019-02-12",
+     "types": [
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2017-07-18",
+     "types": [
+      "Extrait de procès-verbal",
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2017-07-18",
+     "types": [
+      "Extrait de procès-verbal"
+     ]
+    },
+    {
+     "date": "2017-07-18",
+     "types": [
+      "Extrait de procès-verbal"
+     ]
+    },
+    {
+     "date": "2016-06-17",
+     "types": [
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2016-06-17",
+     "types": [
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2015-02-09",
+     "types": [
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2014-11-12",
+     "types": [
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2014-11-12",
+     "types": [
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2013-07-12",
+     "types": [
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2013-07-12",
+     "types": [
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2012-03-27",
+     "types": [
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2012-03-27",
+     "types": [
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2012-01-16",
+     "types": [
+      "Procès-verbal du conseil d'administration"
+     ]
+    },
+    {
+     "date": "2008-12-19",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2005-02-01",
+     "types": [
+      "Acte"
+     ]
+    }
    ]
   },
   {
@@ -2643,6 +5846,13 @@
    "annees": [
     "2023",
     "2026"
+   ],
+   "actes_nombre": 10,
+   "actes_types": [
+    {
+     "famille": "Acte",
+     "nombre": 10
+    }
    ],
    "commune": "MARCQ-EN-BARŒUL",
    "personnes_morales": [
@@ -2699,6 +5909,68 @@
      "objet": "",
      "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:A20230236809"
     }
+   ],
+   "actes": [
+    {
+     "date": "2026-02-12",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2025-10-28",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2025-09-23",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2025-09-23",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2025-09-22",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2023-11-20",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2023-11-19",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2023-11-19",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2023-11-19",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2023-11-19",
+     "types": [
+      "Acte"
+     ]
+    }
    ]
   },
   {
@@ -2720,6 +5992,13 @@
    "annees": [
     "2023",
     "2026"
+   ],
+   "actes_nombre": 12,
+   "actes_types": [
+    {
+     "famille": "Acte",
+     "nombre": 12
+    }
    ],
    "commune": "MARCQ-EN-BARŒUL",
    "personnes_morales": [
@@ -2775,6 +6054,80 @@
      "famille": "Créations",
      "objet": "",
      "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:A202302381030"
+    }
+   ],
+   "actes": [
+    {
+     "date": "2025-12-15",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2025-12-15",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2025-12-15",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2025-09-23",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2025-09-23",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2025-09-22",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2023-11-28",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2023-11-27",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2023-11-27",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2023-11-27",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2023-11-27",
+     "types": [
+      "Acte"
+     ]
+    },
+    {
+     "date": "2023-11-27",
+     "types": [
+      "Acte"
+     ]
     }
    ]
   }
