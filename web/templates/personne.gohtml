@@ -31,6 +31,13 @@ consultée le {{.Cand.SourceConsulted}}.</span></p>
 {{if .Cand.Justice}}<p class="small"><strong>Décisions de justice&nbsp;:</strong> ce dossier en recense au moins une, avec son stade et sa source —
 <a href="{{.Root}}/sujets/candidats-justice/">Les candidats et la justice</a>. L'absence de ce lien sur une autre fiche ne veut pas dire qu'il n'y en a pas&nbsp;: la liste est partielle.</p>{{end}}{{end}}
 
+{{with .Parcours}}
+<h2 id="parcours" style="margin-top:2.2rem">Formation et parcours</h2>
+<p><strong>Formation.</strong> {{.Formation}}</p>
+<p><strong>Parcours.</strong> {{.Parcours}}</p>
+<p class="small muted">En bref, d'après <a href="{{.SourceURL}}" target="_blank" rel="noopener">{{.SourceLibelle}}</a>.</p>
+{{end}}
+
 {{if .Cand}}
 {{/* Ce que le site sait d'un candidat qui n'a jamais siégé au Parlement. Sans
      ce bloc, une fiche comme celle de Nathalie Arthaud était vide — et une page

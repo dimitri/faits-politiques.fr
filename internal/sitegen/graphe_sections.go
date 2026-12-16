@@ -975,6 +975,10 @@ func buildProfilePages(ctx context.Context, e *environment, d pipeline.Results) 
 	if err != nil {
 		return err
 	}
+	parcours, err := loadParcoursCandidats(e.dataDir + "/candidats-parcours.csv")
+	if err != nil {
+		return err
+	}
 	id := dep[identityBundle](d, "identite")
 	if err := buildEntreprisesCandidats(e, id.Candidates, societes); err != nil {
 		return err
@@ -1018,11 +1022,13 @@ func buildProfilePages(ctx context.Context, e *environment, d pipeline.Results) 
 			Ministere      *ClassementMinistere
 			Interets       *DeclarationCandidat
 			Societes       *SocietesCandidat
-		}{l, p, byCand[p.Slug], nil, nil, "", e.layout.Cov.Elections, nil, nil, nil, nil}
+			Parcours       *ParcoursCandidat
+		}{l, p, byCand[p.Slug], nil, nil, "", e.layout.Cov.Elections, nil, nil, nil, nil, nil}
 		if c := byCand[p.Slug]; c != nil {
 			data.Local, data.K = premises[c.Slug], per2027[c.Slug]
 			data.Ministere = nuances[c.Slug]
 			data.Interets, data.Societes = interets[c.Slug], societes[c.Slug]
+			data.Parcours = parcours[c.Slug]
 			if data.K != nil && !data.K.Overview.Empty {
 				data.Defs = e27.Defs
 			}
@@ -1062,7 +1068,8 @@ func buildProfilePages(ctx context.Context, e *environment, d pipeline.Results) 
 			Ministere      *ClassementMinistere
 			Interets       *DeclarationCandidat
 			Societes       *SocietesCandidat
-		}{l, p, c, premises[c.Slug], k, defs, e.layout.Cov.Elections, sponsors.Candidate[c.Slug], nuances[c.Slug], interets[c.Slug], societes[c.Slug]}
+			Parcours       *ParcoursCandidat
+		}{l, p, c, premises[c.Slug], k, defs, e.layout.Cov.Elections, sponsors.Candidate[c.Slug], nuances[c.Slug], interets[c.Slug], societes[c.Slug], parcours[c.Slug]}
 		if err := e.writeSection("fiches", tp, filepath.Join(e.out, "candidat", c.Slug, "index.html"), data); err != nil {
 			return err
 		}
