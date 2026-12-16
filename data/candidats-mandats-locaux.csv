@@ -16,9 +16,12 @@
 #
 # statut : RETENU (le rapprochement est fait) ou REFUSE (il ne l'est pas).
 #
-# candidat_slug,rne_person_id,statut,verification,source
-candidat_slug,rne_person_id,statut,verification,source
-karim-bouamrane,653750,RETENU,maire de Saint-Ouen-sur-Seine — fonction publique et notoire du candidat,https://www.saint-ouen-sur-seine.fr/
-david-lisnard,909825,RETENU,maire de Cannes et président de la communauté d'agglomération Cannes Pays de Lérins,https://www.cannes.com/
-marine-tondelier,1073757,RETENU,conseillère régionale des Hauts-de-France élue en 2021,https://www.hautsdefrance.fr/
-nathalie-arthaud,606711,REFUSE,homonyme — conseillère municipale de Limey-Remenauville (54) ; la candidate n'a pas de mandat local en cours au RNE,
+# rne_person_slug : core.person.slug de l'élu au RNE (nom et empreinte,
+# déterministe). Jamais l'id de la table : il change d'une ingestion à l'autre.
+#
+# candidat_slug,rne_person_slug,statut,verification,source
+candidat_slug,rne_person_slug,statut,verification,source
+karim-bouamrane,karim-bouamrane-4ee5db09,RETENU,maire de Saint-Ouen-sur-Seine — fonction publique et notoire du candidat,https://www.saint-ouen-sur-seine.fr/
+david-lisnard,david-lisnard-a578406e,RETENU,maire de Cannes et président de la communauté d'agglomération Cannes Pays de Lérins,https://www.cannes.com/
+marine-tondelier,marine-tondelier-0e5529c5,RETENU,conseillère régionale des Hauts-de-France élue en 2021,https://www.hautsdefrance.fr/
+nathalie-arthaud,,REFUSE,homonyme — conseillère municipale de Limey-Remenauville (54) ; la candidate n'a pas de mandat local en cours au RNE,

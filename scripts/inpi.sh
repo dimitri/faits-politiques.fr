@@ -7,4 +7,4 @@ env_file="${ENV_FILE:-$(dirname "$(git rev-parse --path-format=absolute --git-co
 set -a
 . "$env_file"
 set +a
-exec python3 -I scripts/inpi_collecte.py
+exec python3 -I scripts/inpi_collecte.py "$@"

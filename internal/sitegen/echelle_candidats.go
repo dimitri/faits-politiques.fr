@@ -128,9 +128,24 @@ func initialsOf(first, last string) string {
 	return strings.ToUpper(s)
 }
 
+// candidatsEnCours écarte les candidatures retirées : l'échelle montre qui se
+// présente, pas qui s'est présenté. Un retrait reste affiché, avec sa date, sur
+// la page 2027 et sur la fiche du candidat ; il sort des schémas, du total et de
+// la liste des non-placés.
+func candidatsEnCours(cands []*Candidate) []*Candidate {
+	out := make([]*Candidate, 0, len(cands))
+	for _, c := range cands {
+		if !c.Withdrawn() {
+			out = append(out, c)
+		}
+	}
+	return out
+}
+
 // loadEchelleCandidats lit les scores CHES de chaque organisation et place les
 // candidats dont l'organisation est mesurée sur chacun des cinq axes.
 func loadEchelleCandidats(ctx context.Context, pool *pgxpool.Pool, root string, cands []*Candidate) (*EchelleCandidats, error) {
+	cands = candidatsEnCours(cands)
 	dims := []string{"lrgen"}
 	for _, a := range axesEchelle {
 		dims = append(dims, a.Dim)

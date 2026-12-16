@@ -105,6 +105,23 @@
 # sans décision), Legendre, Billetdoux, Collovati, Chevé (LCP les liste, sans
 # date).
 #
+# Révision du 16 décembre 2026 : deux retraits. Karim Bouamrane, le
+# 3 décembre, au profit de Raphaël Glucksmann. Marine Tondelier annonce le
+# 30 novembre un accord avec La France insoumise (les Écologistes ne
+# présentent pas de candidat et font campagne pour Jean-Luc Mélenchon), soumis
+# au vote des adhérents ; ceux-ci l'approuvent le 13 décembre (67 %, 75 % de
+# participation). La date retenue est celle du vote, l'annonce du 30 novembre
+# étant conditionnelle. Delphine Batho (Génération écologie), qui a jugé
+# l'accord « un processus de disparition », reste candidate. Toujours sans
+# déclaration datée trouvée au 16 décembre pour Lassalle (cagnotte lancée en
+# été pour « tester » une candidature, décision annoncée pour l'automne, non
+# trouvée), Legendre, Billetdoux, Collovati et Chevé : ni la presse nationale
+# ni les sources consultées ne les mentionnent hors liste récapitulative. Ils
+# restent absents de ce fichier. Non modifié mais à revoir : la ligne de
+# Xavier Bertrand porte une déclaration au 3 février 2024 alors que LCP et
+# Ouest-France rapportent qu'il confirmera sa candidature « à la fin de
+# l'année ».
+#
 # PORTRAIT : la colonne wikipedia_fr nomme la page Wikipédia dont l'image
 # principale sert de portrait — ou, pour un candidat sans page propre, un
 # fichier Commons précis (« File:GPlatret.jpg »). Dans les deux cas la licence
@@ -118,9 +135,9 @@
 slug,nom,prenom,organisation,organisation_slug,statut,date_declaration,source_url,source_consultee,site_campagne,wikipedia_fr,note,date_retrait,source_retrait
 fabien-roussel,Roussel,Fabien,Parti communiste français,parti-communiste-francais,DECLARE,2026-09-06,https://lcp.fr/actualites/presidentielle-2027-la-liste-des-candidats-deja-en-lice-et-des-pretendants-436373,2026-09-11,,Fabien Roussel,,
 jean-luc-melenchon,Mélenchon,Jean-Luc,La France insoumise,la-france-insoumise,DECLARE,,https://lcp.fr/actualites/presidentielle-2027-la-liste-des-candidats-deja-en-lice-et-des-pretendants-436373,2026-09-11,,Jean-Luc Mélenchon,,
-marine-tondelier,Tondelier,Marine,Les Écologistes,les-ecologistes,DECLARE,,https://lcp.fr/actualites/presidentielle-2027-la-liste-des-candidats-deja-en-lice-et-des-pretendants-436373,2026-09-11,,Marine Tondelier,,
+marine-tondelier,Tondelier,Marine,Les Écologistes,les-ecologistes,RETIRE,,https://lcp.fr/actualites/presidentielle-2027-la-liste-des-candidats-deja-en-lice-et-des-pretendants-436373,2026-09-11,,Marine Tondelier,"Le 30 novembre 2026, au 20 Heures de France 2, elle annonce un accord de coalition avec La France insoumise : Les Écologistes feront campagne pour Jean-Luc Mélenchon, accord soumis au vote des adhérents du 10 au 13 décembre (LCP, 30 novembre). Le 13 décembre, les adhérents l'approuvent à 67 % des suffrages exprimés, pour 75 % de participation (Public Sénat) ; son retrait est daté de ce jour, celui où l'accord devient définitif. Elle reste secrétaire nationale du parti. La date de sa déclaration initiale n'est pas établie par la source consultée.",2026-12-13,https://publicsenat.fr/actualites/politique/presidentielle-67-des-adherents-ecologistes-approuvent-la-coalition-avec-lfi-et-jean-luc-melenchon
 delphine-batho,Batho,Delphine,Génération écologie,generation-ecologie,DECLARE,,https://lcp.fr/actualites/presidentielle-2027-la-liste-des-candidats-deja-en-lice-et-des-pretendants-436373,2026-09-11,,Delphine Batho,,
-karim-bouamrane,Bouamrane,Karim,Parti socialiste,parti-socialiste,DECLARE,,https://lcp.fr/actualites/presidentielle-2027-la-liste-des-candidats-deja-en-lice-et-des-pretendants-436373,2026-09-11,,Karim Bouamrane,,
+karim-bouamrane,Bouamrane,Karim,Parti socialiste,parti-socialiste,RETIRE,,https://lcp.fr/actualites/presidentielle-2027-la-liste-des-candidats-deja-en-lice-et-des-pretendants-436373,2026-09-11,,Karim Bouamrane,"Le 3 décembre 2026, sur BFMTV, il annonce le retrait de sa candidature et soutient Raphaël Glucksmann, candidat désigné par la primaire PS–Place publique du 11 octobre (LCP, 3 décembre). Il reste maire de Saint-Ouen.",2026-12-03,https://lcp.fr/actualites/presidentielle-2027-karim-bouamrane-le-maire-ps-de-saint-ouen-retire-sa-candidature-et
 nathalie-arthaud,Arthaud,Nathalie,Lutte ouvrière,lutte-ouvriere,DECLARE,,https://lcp.fr/actualites/presidentielle-2027-la-liste-des-candidats-deja-en-lice-et-des-pretendants-436373,2026-09-11,,Nathalie Arthaud,,
 edouard-philippe,Philippe,Édouard,Horizons,horizons,DECLARE,2024-09,https://www.france24.com/fr/france/20260524-france-presidentielle-2027-qui-sont-les-candidats-officiellement-declares,2026-09-11,,Édouard Philippe,,
 gabriel-attal,Attal,Gabriel,Renaissance,renaissance,DECLARE,2026-05-22,https://www.france24.com/fr/france/20260524-france-presidentielle-2027-qui-sont-les-candidats-officiellement-declares,2026-09-11,,Gabriel Attal,,

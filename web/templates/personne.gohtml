@@ -31,6 +31,13 @@ consultée le {{.Cand.SourceConsulted}}.</span></p>
 {{if .Cand.Justice}}<p class="small"><strong>Décisions de justice&nbsp;:</strong> ce dossier en recense au moins une, avec son stade et sa source —
 <a href="{{.Root}}/sujets/candidats-justice/">Les candidats et la justice</a>. L'absence de ce lien sur une autre fiche ne veut pas dire qu'il n'y en a pas&nbsp;: la liste est partielle.</p>{{end}}{{end}}
 
+{{with .Parcours}}
+<h2 id="parcours" style="margin-top:2.2rem">Formation et parcours</h2>
+<p><strong>Formation.</strong> {{.Formation}}</p>
+<p><strong>Parcours.</strong> {{.Parcours}}</p>
+<p class="small muted">En bref, d'après <a href="{{.SourceURL}}" target="_blank" rel="noopener">{{.SourceLibelle}}</a>.</p>
+{{end}}
+
 {{if .Cand}}
 {{/* Ce que le site sait d'un candidat qui n'a jamais siégé au Parlement. Sans
      ce bloc, une fiche comme celle de Nathalie Arthaud était vide — et une page
@@ -61,7 +68,7 @@ consultée le {{.Cand.SourceConsulted}}.</span></p>
   <div class="angle{{if not (and .K .K.Interest.Present)}} vide{{end}}">
     <div class="t">Intérêts déclarés</div>
     {{if and .K .K.Interest.Present}}<div class="v">{{nb .K.CountInterest}}</div>
-      <div class="d">lignes de déclaration HATVP</div>
+      <div class="d">éléments dans sa dernière <a href="#interets">déclaration à la HATVP</a></div>
     {{else if .K}}<div class="v">{{.K.Interest.Reason}}</div>
     {{else}}<div class="v">non renseigné</div>{{end}}</div>
 </div>
@@ -89,6 +96,95 @@ consultée le {{.Cand.SourceConsulted}}.</span></p>
   <td class="small" data-l="Où">{{if .Places}}{{template "lieux" .Places}}{{else if .Place}}{{.Place}}{{else}}<span class="z">non publié</span>{{end}}</td>
   <td class="small z" data-l="Depuis">{{.Depuis}}</td>
 </tr>{{end}}</tbody></table></div>
+{{end}}
+
+{{with .Interets}}
+<h2 id="interets">Ce qui est déclaré à la HATVP</h2>
+<p>Dernière déclaration d'intérêts publiée, déposée le {{.Depot}}{{if .Autres}}, après {{.Autres}} autre{{if gt .Autres 1}}s{{end}}{{end}}.</p>
+{{if .Parts}}
+<h3>Parts et actions détenues</h3>
+<div class="scroll"><table class="pile">
+<thead><tr><th>Société</th><th>Parts</th><th>Part du capital</th><th>Valeur déclarée</th></tr></thead>
+<tbody>{{range .Parts}}<tr>
+  <td data-l="Société"><b>{{if .Societe}}{{.Societe}}{{else}}non publiée{{end}}</b>{{if .Commentaire}}<br><span class="small muted">{{.Commentaire}}</span>{{end}}</td>
+  <td data-l="Parts">{{if .Parts}}{{.Parts}}{{else}}<span class="z">—</span>{{end}}</td>
+  <td data-l="Part du capital">{{if .Capital}}{{.Capital}}{{else}}<span class="z">—</span>{{end}}</td>
+  <td data-l="Valeur déclarée">{{if .Valeur}}{{.Valeur}}{{else}}<span class="z">—</span>{{end}}</td>
+</tr>{{end}}</tbody></table></div>
+{{end}}
+{{range .Blocs}}
+<details class="plus"{{if le (len .Elements) 6}} open{{end}}>
+  <summary>{{.Titre}} ({{len .Elements}})</summary>
+  <div class="dedans"><div class="scroll"><table class="pile">
+  <thead><tr><th>Quoi</th><th>Période</th><th>Rémunération déclarée</th></tr></thead>
+  <tbody>{{range .Elements}}<tr>
+    <td data-l="Quoi">{{if .Ou}}<b>{{.Ou}}</b>{{if .Quoi}}<br>{{.Quoi}}{{end}}{{else}}<b>{{.Quoi}}</b>{{end}}{{if .Commentaire}}<br><span class="small muted">{{.Commentaire}}</span>{{end}}</td>
+    <td class="small" data-l="Période">{{if .Periode}}{{.Periode}}{{else}}<span class="z">—</span>{{end}}</td>
+    <td class="small" data-l="Rémunération">{{if .SansRevenu}}aucune{{else if .Revenus}}{{range $i, $r := .Revenus}}{{if $i}}<br>{{end}}{{$r}}{{end}}{{else}}<span class="z">—</span>{{end}}</td>
+  </tr>{{end}}</tbody></table></div></div>
+</details>
+{{end}}
+<p class="small muted">Ce sont les déclarations de l'intéressé, reproduites telles quelles, fautes de frappe comprises&nbsp;; les montants sont nets ou bruts
+selon la déclaration. L'activité du conjoint et les noms des collaborateurs parlementaires, publiés aussi, ne sont pas repris ici.
+Source&nbsp;: <a href="https://www.hatvp.fr/consulter-les-declarations/" target="_blank" rel="noopener">Haute Autorité pour la transparence de la vie publique</a>.</p>
+{{end}}
+
+{{with .Societes}}
+<h2 id="societes">Au registre des entreprises</h2>
+{{if .Societes}}
+<h3>Sociétés</h3>
+<div class="scroll"><table class="pile">
+<thead><tr><th>Société</th><th>Rôle</th><th>Créée en</th></tr></thead>
+<tbody>{{range .Societes}}<tr>
+  <td data-l="Société"><a href="{{$.Root}}/entreprise/{{.Page}}/"><b>{{.Nom}}</b></a><br><span class="small muted">{{.Activite}}{{if .Cessee}}, société fermée{{end}}</span></td>
+  <td class="small" data-l="Rôle">{{.Role}}</td>
+  <td class="small" data-l="Créée en">{{if .Creation}}{{.Creation}}{{else}}<span class="z">—</span>{{end}}</td>
+</tr>{{end}}</tbody></table></div>
+{{end}}
+{{if .Civiles}}
+<h3>Sociétés civiles</h3>
+<p class="small muted">Souvent familiales, pour détenir un bien immobilier. Leur nom n'est pas reproduit, comme dans les déclarations publiées par la HATVP.</p>
+<div class="scroll"><table class="pile">
+<thead><tr><th>Type</th><th>Rôle</th><th>Créée en</th></tr></thead>
+<tbody>{{range .Civiles}}<tr>
+  <td data-l="Type"><a href="{{$.Root}}/entreprise/{{.Page}}/">{{.Activite}}</a>{{if .Cessee}} <span class="small muted">(fermée)</span>{{end}}</td>
+  <td class="small" data-l="Rôle">{{.Role}}</td>
+  <td class="small" data-l="Créée en">{{if .Creation}}{{.Creation}}{{else}}<span class="z">date non renseignée</span>{{end}}</td>
+</tr>{{end}}</tbody></table></div>
+{{end}}
+{{if .Publiques}}
+<h3>Organismes publics et sociétés à participation publique</h3>
+<p class="small muted">Les sièges y vont en général avec un mandat d'élu. Ils ne disent rien d'un intérêt financier personnel.</p>
+<div class="scroll"><table class="pile">
+<thead><tr><th>Organisme</th><th>Rôle</th><th>Créé en</th></tr></thead>
+<tbody>{{range .Publiques}}<tr>
+  <td data-l="Organisme"><a href="{{$.Root}}/entreprise/{{.Page}}/"><b>{{.Nom}}</b></a><br><span class="small muted">{{.Activite}}{{if .Cessee}}, fermé{{end}}</span></td>
+  <td class="small" data-l="Rôle">{{.Role}}</td>
+  <td class="small" data-l="Créé en">{{if .Creation}}{{.Creation}}{{else}}<span class="z">—</span>{{end}}</td>
+</tr>{{end}}</tbody></table></div>
+{{end}}
+<p class="small muted"><strong>Ce que cette liste dit, et ne dit pas.</strong> Le registre publie les dirigeants des sociétés et les associés des sociétés civiles.
+Il ne publie pas les actionnaires d'une SA, d'une SAS ou les associés ordinaires d'une SARL&nbsp;: quelqu'un peut détenir des parts sans apparaître ici.
+Les rapprochements sont faits par ce site (nom, prénom, mois de naissance) et relus dans
+l'<a href="https://annuaire-entreprises.data.gouv.fr/" target="_blank" rel="noopener">Annuaire des entreprises</a> le 16 décembre 2026.
+Figurer dans une société ne signale aucune irrégularité.
+<a href="{{$.Root}}/entreprise/">Les sociétés de tous les candidats</a>.</p>
+{{end}}
+
+{{with .Ministere}}
+<h2>Comment le ministère de l'Intérieur classe</h2>
+<div class="scroll"><table class="pile">
+<thead><tr><th>Quoi</th><th>Nuance</th><th>Bloc</th></tr></thead>
+<tbody>
+<tr><td data-l="Quoi">Son organisation{{if $.Cand.Organization}}, {{$.Cand.Organization}}{{end}}</td>
+  {{if .Parti.Bloc}}<td data-l="Nuance">{{.Parti.Nuance}} ({{.Parti.Code}}){{if .Parti.Detail}}<br><span class="small muted">{{.Parti.Detail}}</span>{{end}}</td><td data-l="Bloc"><b>{{.Parti.Bloc}}</b></td>
+  {{else}}<td data-l="Nuance" colspan="2"><span class="small muted">{{.Parti.Detail}}</span></td>{{end}}</tr>
+{{range .Listes}}<tr><td data-l="Quoi">Sa liste «&nbsp;{{.Liste}}&nbsp;», {{.Commune}}, municipales {{.Annee}}</td>
+  <td data-l="Nuance">{{.Nuance}} ({{.Code}})</td><td data-l="Bloc"><b>{{.Bloc}}</b></td></tr>{{end}}
+</tbody></table></div>
+<p class="small muted">La grille des partis est celle de la circulaire du 23 août 2026&nbsp;; la nuance d'une liste est attribuée par la préfecture.
+Ce classement est une décision administrative et politique, qui n'engage pas ce site&nbsp;:
+<a href="{{$.Root}}/2027/#ministere">comment il est fait, et ce qu'on peut en dire</a>.</p>
 {{end}}
 
 {{with .Sponsor}}

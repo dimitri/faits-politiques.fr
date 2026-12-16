@@ -61,3 +61,20 @@ func TestAxesHaveBothEnds(t *testing.T) {
 		seen[a.ID] = true
 	}
 }
+
+// Une candidature retirée sort des schémas : l'échelle montre qui se présente.
+// Le retrait reste affiché, avec sa date, sur la page 2027 et la fiche.
+func TestCandidatsEnCoursEcarteLesRetires(t *testing.T) {
+	in := []*Candidate{
+		{Slug: "a", Status: "DECLARE"},
+		{Slug: "b", Status: "RETIRE"},
+		{Slug: "c", Status: "PRIMAIRE"},
+	}
+	got := candidatsEnCours(in)
+	if len(got) != 2 || got[0].Slug != "a" || got[1].Slug != "c" {
+		t.Fatalf("candidatsEnCours = %v, attendu a et c", got)
+	}
+	if len(in) != 3 {
+		t.Errorf("l'entrée ne doit pas être modifiée")
+	}
+}

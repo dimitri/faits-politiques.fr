@@ -962,8 +962,27 @@ func buildGuidesAndTopics(e *environment, docs []*Doc, year int) error {
 // candidats, organisations, référentiels, groupes) — toutes sous la même
 // section -only "fiches", exactement comme cmd/fpctl/build.go les groupe
 // déjà.
-func buildProfilePages(e *environment, d pipeline.Results) error {
+func buildProfilePages(ctx context.Context, e *environment, d pipeline.Results) error {
+	nuances, err := loadNuancesMinistere(e.dataDir + "/candidats-nuances-ministere.csv")
+	if err != nil {
+		return err
+	}
+	interets, err := loadDeclarationsCandidats(ctx, e.pool, e.dataDir+"/candidats-hatvp.csv")
+	if err != nil {
+		return err
+	}
+	societes, err := loadSocietesCandidats(e.dataDir + "/candidats-societes.csv")
+	if err != nil {
+		return err
+	}
+	parcours, err := loadParcoursCandidats(e.dataDir + "/candidats-parcours.csv")
+	if err != nil {
+		return err
+	}
 	id := dep[identityBundle](d, "identite")
+	if err := buildEntreprisesCandidats(e, id.Candidates, societes); err != nil {
+		return err
+	}
 	e27 := dep[*Stats2027](d, "election2027")
 	premises := dep[map[string]*ReconciliationRNE](d, "mandats-locaux")
 	sponsors := dep[*SponsorshipsMayors](d, "parrainages-maires")
@@ -1000,9 +1019,16 @@ func buildProfilePages(e *environment, d pipeline.Results) error {
 			Defs           template.HTML
 			TotalElections int
 			Sponsor        *CandidateSponsorships
-		}{l, p, byCand[p.Slug], nil, nil, "", e.layout.Cov.Elections, nil}
+			Ministere      *ClassementMinistere
+			Interets       *DeclarationCandidat
+			Societes       *SocietesCandidat
+			Parcours       *ParcoursCandidat
+		}{l, p, byCand[p.Slug], nil, nil, "", e.layout.Cov.Elections, nil, nil, nil, nil, nil}
 		if c := byCand[p.Slug]; c != nil {
 			data.Local, data.K = premises[c.Slug], per2027[c.Slug]
+			data.Ministere = nuances[c.Slug]
+			data.Interets, data.Societes = interets[c.Slug], societes[c.Slug]
+			data.Parcours = parcours[c.Slug]
 			if data.K != nil && !data.K.Overview.Empty {
 				data.Defs = e27.Defs
 			}
@@ -1039,7 +1065,11 @@ func buildProfilePages(e *environment, d pipeline.Results) error {
 			Defs           template.HTML
 			TotalElections int
 			Sponsor        *CandidateSponsorships
-		}{l, p, c, premises[c.Slug], k, defs, e.layout.Cov.Elections, sponsors.Candidate[c.Slug]}
+			Ministere      *ClassementMinistere
+			Interets       *DeclarationCandidat
+			Societes       *SocietesCandidat
+			Parcours       *ParcoursCandidat
+		}{l, p, c, premises[c.Slug], k, defs, e.layout.Cov.Elections, sponsors.Candidate[c.Slug], nuances[c.Slug], interets[c.Slug], societes[c.Slug], parcours[c.Slug]}
 		if err := e.writeSection("fiches", tp, filepath.Join(e.out, "candidat", c.Slug, "index.html"), data); err != nil {
 			return err
 		}

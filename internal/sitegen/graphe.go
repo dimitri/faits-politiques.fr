@@ -589,12 +589,18 @@ func buildRegistry(env *environment) *pipeline.Registry {
 			l := e.layout
 			l.Title = "Présidentielle 2027"
 			l.Description = "La présidentielle 2027, sujet par sujet : candidats, positions et cartes départementales, sourcés document par document."
+			ech := dep[*EchelleCandidats](d, "echelle-candidats")
+			nuances, err := loadNuancesMinistere(e.dataDir + "/candidats-nuances-ministere.csv")
+			if err != nil {
+				return nil, err
+			}
 			if err := e.writeSection("election2027", e.page("election2027.gohtml"), filepath.Join(e.out, "2027", "index.html"), struct {
 				Layout
-				E       *Stats2027
-				Echelle *EchelleCandidats
-				Study   *Topic
-			}{l, e27, dep[*EchelleCandidats](d, "echelle-candidats"), studyTopic()}); err != nil {
+				E         *Stats2027
+				Echelle   *EchelleCandidats
+				Ministere []LigneMinistere
+				Study     *Topic
+			}{l, e27, ech, lignesMinistere(e27.Candidates, nuances, ech), studyTopic()}); err != nil {
 				return nil, err
 			}
 			views := map[string]bool{}
@@ -1200,8 +1206,8 @@ func buildRegistry(env *environment) *pipeline.Registry {
 	})
 	region.Add(pipeline.Step{Name: "fiches", Description: "fiches personnes/candidats/organisations",
 		Dependencies: []string{"identite", "election2027", "mandats-locaux", "votes-bulk", "parrainages-maires"},
-		Run: func(_ context.Context, d pipeline.Results) (any, error) {
-			return nil, buildProfilePages(e, d)
+		Run: func(ctx context.Context, d pipeline.Results) (any, error) {
+			return nil, buildProfilePages(ctx, e, d)
 		}})
 
 	// --- recherche : écrit en dernier dans le code d'origine (référence
