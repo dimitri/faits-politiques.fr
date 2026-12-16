@@ -28,7 +28,7 @@ var SourcePrimeActivite = archive.Source{
 }
 
 const primeActiviteURL = "https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1/catalog/datasets/" +
-	"336_minima-sociaux-rsa-et-prime-d-activite/attachments/rsa_et_prime_d_activite_donnees_nationales_xlsx"
+	"336_minima-sociaux-rsa-et-prime-d-activite/attachments/rsa_et_prime_dactivite_donnees_nationalesxlsx"
 
 func IngestPrimeActivite(ctx context.Context, pool *pgxpool.Pool, arch *archive.Archive) error {
 	srcID, err := arch.EnsureSource(ctx, SourcePrimeActivite)
