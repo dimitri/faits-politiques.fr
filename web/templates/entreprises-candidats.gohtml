@@ -1,0 +1,14 @@
+{{define "content"}}
+{{$root := .Root}}
+<p class="fil"><a href="{{.Root}}/">Accueil</a> › <a href="{{.Root}}/candidats/">Candidats 2027</a> › <span>Leurs sociétés</span></p>
+<h1>Les sociétés des candidats</h1>
+<p class="lede">{{.Total}} sociétés et organismes où un candidat à la présidentielle de 2027, en lice ou retiré, figure au Registre national des entreprises.
+Une page par société&nbsp;: activité, détention, marchés publics, annonces légales.</p>
+{{range .Groupes}}
+<h2 id="{{.Slug}}"><a href="{{$root}}/candidat/{{.Slug}}/">{{.Nom}}</a></h2>
+<ul>{{$slug := .Slug}}{{range .Entreprises}}
+  <li><a href="{{$root}}/entreprise/{{.Page}}/">{{.Titre}}</a>{{if .Civile}}{{if .Creation}}, {{.Creation}}{{end}}{{end}}{{range .Liens}}{{if eq .Slug $slug}} <span class="small muted">— {{.Role}}</span>{{end}}{{end}}{{if .Cessee}} <span class="small muted">(fermée)</span>{{end}}</li>{{end}}
+</ul>
+{{end}}
+<p class="small muted"><strong>Ce que cette liste ne dit pas.</strong> Le registre publie les dirigeants et les associés des sociétés civiles. Il ne publie pas les actionnaires d'une SA ou d'une SAS&nbsp;: un candidat peut détenir des parts sans apparaître ici. Les personnes qui se sont opposées à la diffusion de leurs données n'y figurent pas.</p>
+{{end}}

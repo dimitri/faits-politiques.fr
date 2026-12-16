@@ -197,7 +197,7 @@ func remainderUnchanged(ctx context.Context, pool *pgxpool.Pool, former manifest
 	if err != nil {
 		return false, current, err
 	}
-	current.CodeHash, err = hashGlobs("internal/sitegen/*.go", "web/templates/*.gohtml", "web/assets/*", "docs/*.md", "data/*.csv")
+	current.CodeHash, err = hashGlobs("internal/sitegen/*.go", "web/templates/*.gohtml", "web/assets/*", "docs/*.md", "data/*.csv", "data/*.json")
 	if err != nil {
 		return false, current, err
 	}

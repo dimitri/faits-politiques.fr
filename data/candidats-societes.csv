@@ -16,38 +16,38 @@
 #
 # categorie : SOCIETE, CIVILE ou PUBLIC (organisme public ou société à
 # participation publique).
-slug,categorie,siren,nom,activite,role,creation,etat
-bernard-cazeneuve,SOCIETE,400104303,SCP August et Debouzy,cabinet d'avocats,associé indéfiniment responsable,1994,active
-david-lisnard,CIVILE,,,société civile immobilière,gérant et associé indéfiniment responsable,2013,active
-david-lisnard,PUBLIC,999093024,Régie Palm Bus,transports publics urbains,président de l'établissement,2026,active
-dominique-de-villepin,SOCIETE,503867640,Villepin International,conseil pour les affaires et la gestion,président,2008,active
-dominique-de-villepin,CIVILE,,,société civile,gérant,2009,active
-dominique-de-villepin,CIVILE,,,société civile immobilière,liquidateur,2009,cessée
-dominique-de-villepin,CIVILE,,,société civile immobilière,liquidateur,2012,cessée
-dominique-de-villepin,CIVILE,,,société civile immobilière,associé indéfiniment responsable,2025,active
-edouard-philippe,PUBLIC,511814451,Le Volcan,spectacle vivant,fonction non précisée au registre,2009,active
-edouard-philippe,PUBLIC,837541648,French Lines & Compagnies,patrimoine maritime,fonction non précisée au registre,2017,active
-edouard-philippe,PUBLIC,130030091,Le Havre Croisières,accueil des croisières au port,fonction non précisée au registre,2022,active
-eric-zemmour,SOCIETE,508074259,Rubempré,édition et activités de presse,gérant,2008,active
-francis-lalanne,CIVILE,,,société civile (location immobilière),gérant et associé indéfiniment responsable,2008,cessée
-gabriel-attal,CIVILE,,,société civile immobilière,fonction non précisée au registre,2021,active
-gilles-platret,PUBLIC,513566471,Office du tourisme et des congrès du Grand Chalon,tourisme,fonction non précisée au registre,2009,active
-karim-bouamrane,SOCIETE,853537116,LISAF,conseil en systèmes informatiques,liquidateur,2019,cessée
-karim-bouamrane,PUBLIC,662044155,SEMISO,"construction et rénovation, société d'économie mixte de Saint-Ouen",administrateur,1986,active
-karim-bouamrane,PUBLIC,990143927,Asterya,"chaleur, société d'économie mixte",administrateur,2025,active
-natacha-polony,SOCIETE,533518627,Carmagnole et compagnie,enregistrement sonore et édition musicale,présidente,2011,active
-natacha-polony,CIVILE,,,société civile immobilière,gérante et associée indéfiniment responsable,2012,active
-sylvain-durif,SOCIETE,451705248,Elvita,édition de logiciels,président,2004,active
-teddy-riner,SOCIETE,803575901,Riner Estate,agence immobilière,gérant,2014,active
-teddy-riner,SOCIETE,820009462,We Make It !,organisation de salons et de congrès,président,2016,active
-teddy-riner,CIVILE,,,société civile immobilière,associé indéfiniment responsable,2011,active
-teddy-riner,CIVILE,,,société civile immobilière,gérant,2016,active
-teddy-riner,CIVILE,,,société civile immobilière,fonction non précisée au registre,2022,active
-teddy-riner,CIVILE,,,société civile immobilière,gérant et associé indéfiniment responsable,2022,active
-teddy-riner,CIVILE,,,société civile immobilière,gérant et associé indéfiniment responsable,2024,active
-xavier-bertrand,SOCIETE,481338432,SASP Saint-Quentin Basket-Ball,club sportif professionnel,administrateur,2005,active
-xavier-bertrand,CIVILE,,,société civile immobilière,associé indéfiniment responsable,,active
-xavier-bertrand,PUBLIC,444039671,Batixia,"société de participations, groupe Hauts-de-France Investissements",administrateur,2002,active
-xavier-bertrand,PUBLIC,478170103,"Habitat Saint-Quentinois, office public de l'habitat",logement social,administrateur,2004,cessée
-xavier-bertrand,PUBLIC,981780828,Hauts-de-France Aménagement,ingénierie et aménagement,président du conseil d'administration,2023,active
-xavier-bertrand,PUBLIC,982010183,Hauts-de-France Développement,"ingénierie et aménagement, société d'économie mixte",président du conseil d'administration,2023,active
+slug,categorie,siren,nom,activite,role,creation,etat,page
+bernard-cazeneuve,SOCIETE,400104303,SCP August et Debouzy,cabinet d'avocats,associé indéfiniment responsable,1994,active,august-debouzy
+david-lisnard,CIVILE,,,société civile immobilière,gérant et associé indéfiniment responsable,2013,active,societe-civile-david-lisnard-2013
+david-lisnard,PUBLIC,999093024,Régie Palm Bus,transports publics urbains,président de l'établissement,2026,active,regie-palm-bus
+dominique-de-villepin,SOCIETE,503867640,Villepin International,conseil pour les affaires et la gestion,président,2008,active,villepin-international
+dominique-de-villepin,CIVILE,,,société civile,gérant,2009,active,societe-civile-dominique-de-villepin-2009-1
+dominique-de-villepin,CIVILE,,,société civile immobilière,liquidateur,2009,cessée,societe-civile-dominique-de-villepin-2009-2
+dominique-de-villepin,CIVILE,,,société civile immobilière,liquidateur,2012,cessée,societe-civile-dominique-de-villepin-2012
+dominique-de-villepin,CIVILE,,,société civile immobilière,associé indéfiniment responsable,2025,active,societe-civile-dominique-de-villepin-2025
+edouard-philippe,PUBLIC,511814451,Le Volcan,spectacle vivant,fonction non précisée au registre,2009,active,le-volcan
+edouard-philippe,PUBLIC,837541648,French Lines & Compagnies,patrimoine maritime,fonction non précisée au registre,2017,active,french-lines-et-compagnies
+edouard-philippe,PUBLIC,130030091,Le Havre Croisières,accueil des croisières au port,fonction non précisée au registre,2022,active,le-havre-croisieres
+eric-zemmour,SOCIETE,508074259,Rubempré,édition et activités de presse,gérant,2008,active,rubempre
+francis-lalanne,CIVILE,,,société civile (location immobilière),gérant et associé indéfiniment responsable,2008,cessée,societe-civile-francis-lalanne-2008
+gabriel-attal,CIVILE,,,société civile immobilière,fonction non précisée au registre,2021,active,societe-civile-gabriel-attal-2021
+gilles-platret,PUBLIC,513566471,Office du tourisme et des congrès du Grand Chalon,tourisme,fonction non précisée au registre,2009,active,office-du-tourisme-grand-chalon
+karim-bouamrane,SOCIETE,853537116,LISAF,conseil en systèmes informatiques,liquidateur,2019,cessée,lisaf
+karim-bouamrane,PUBLIC,662044155,SEMISO,"construction et rénovation, société d'économie mixte de Saint-Ouen",administrateur,1986,active,semiso
+karim-bouamrane,PUBLIC,990143927,Asterya,"chaleur, société d'économie mixte",administrateur,2025,active,asterya
+natacha-polony,SOCIETE,533518627,Carmagnole et compagnie,enregistrement sonore et édition musicale,présidente,2011,active,carmagnole-et-compagnie
+natacha-polony,CIVILE,,,société civile immobilière,gérante et associée indéfiniment responsable,2012,active,societe-civile-natacha-polony-2012
+sylvain-durif,SOCIETE,451705248,Elvita,édition de logiciels,président,2004,active,elvita
+teddy-riner,SOCIETE,803575901,Riner Estate,agence immobilière,gérant,2014,active,riner-estate
+teddy-riner,SOCIETE,820009462,We Make It !,organisation de salons et de congrès,président,2016,active,we-make-it
+teddy-riner,CIVILE,,,société civile immobilière,associé indéfiniment responsable,2011,active,societe-civile-teddy-riner-2011
+teddy-riner,CIVILE,,,société civile immobilière,gérant,2016,active,societe-civile-teddy-riner-2016
+teddy-riner,CIVILE,,,société civile immobilière,fonction non précisée au registre,2022,active,societe-civile-teddy-riner-2022-1
+teddy-riner,CIVILE,,,société civile immobilière,gérant et associé indéfiniment responsable,2022,active,societe-civile-teddy-riner-2022-2
+teddy-riner,CIVILE,,,société civile immobilière,gérant et associé indéfiniment responsable,2024,active,societe-civile-teddy-riner-2024
+xavier-bertrand,SOCIETE,481338432,SASP Saint-Quentin Basket-Ball,club sportif professionnel,administrateur,2005,active,sasp-saint-quentin-basket-ball
+xavier-bertrand,CIVILE,,,société civile immobilière,associé indéfiniment responsable,,active,societe-civile-xavier-bertrand
+xavier-bertrand,PUBLIC,444039671,Batixia,"société de participations, groupe Hauts-de-France Investissements",administrateur,2002,active,batixia
+xavier-bertrand,PUBLIC,478170103,"Habitat Saint-Quentinois, office public de l'habitat",logement social,administrateur,2004,cessée,habitat-saint-quentinois
+xavier-bertrand,PUBLIC,981780828,Hauts-de-France Aménagement,ingénierie et aménagement,président du conseil d'administration,2023,active,hauts-de-france-amenagement
+xavier-bertrand,PUBLIC,982010183,Hauts-de-France Développement,"ingénierie et aménagement, société d'économie mixte",président du conseil d'administration,2023,active,hauts-de-france-developpement

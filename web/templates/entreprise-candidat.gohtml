@@ -1,0 +1,112 @@
+{{define "content"}}
+{{$root := .Root}}{{with .E}}
+<p class="fil"><a href="{{$root}}/">Accueil</a> › <a href="{{$root}}/candidats/">Candidats 2027</a> ›
+  <a href="{{$root}}/entreprise/">Leurs sociétés</a> › <span>{{.Titre}}</span></p>
+
+<span class="sur">{{if .Civile}}Société civile{{else if .Publique}}Organisme public ou société à participation publique{{else}}Société{{end}} où figure un candidat à 2027</span>
+<h1 style="margin-top:.2rem">{{.Titre}}</h1>
+{{if .Civile}}<p class="lede">{{.Titre}}{{if .Creation}} immatriculée en {{.Creation}}{{end}}{{if .Cessee}}, fermée depuis{{end}}.
+Son nom, son numéro et son adresse ne sont pas reproduits, comme dans les déclarations publiées par la HATVP&nbsp;: ces sociétés servent souvent à détenir un logement, et leur siège est parfois un domicile.</p>
+{{else}}<p class="lede">{{.Resume}}</p>{{end}}
+
+<h2>En bref</h2>
+<div class="scroll"><table class="pile"><tbody>
+{{range .Liens}}<tr><th scope="row">Candidat</th><td><a href="{{$root}}/candidat/{{.Slug}}/#societes"><b>{{.Nom}}</b></a>, {{.Role}}</td></tr>{{end}}
+<tr><th scope="row">Activité</th><td>{{.Activite}}</td></tr>
+{{if .Creation}}<tr><th scope="row">{{if .Publique}}Création{{else}}Immatriculation{{end}}</th><td>{{.Creation}}</td></tr>{{end}}
+<tr><th scope="row">État au registre</th><td>{{if .Cessee}}fermée{{else}}active{{end}}</td></tr>
+{{if .Commune}}<tr><th scope="row">Siège</th><td>{{.Commune}}</td></tr>{{end}}
+{{if not .Civile}}<tr><th scope="row">SIREN</th><td>{{.SIREN}}</td></tr>
+<tr><th scope="row">Sur les sites publics</th><td>
+  <a href="https://annuaire-entreprises.data.gouv.fr/entreprise/{{.SIREN}}" target="_blank" rel="noopener">Annuaire des entreprises</a> ·
+  <a href="https://data.inpi.fr/entreprises/{{.SIREN}}" target="_blank" rel="noopener">INPI</a> ·
+  <a href="https://www.bodacc.fr/pages/annonces-commerciales/?q={{.SIREN}}" target="_blank" rel="noopener">BODACC</a></td></tr>{{end}}
+</tbody></table></div>
+
+<h2>Qui la détient</h2>
+{{if .Civile}}
+<p>Une société civile appartient à ses associés. Le registre inscrit {{if eq .Personnes 1}}une personne{{else if .Personnes}}{{.Personnes}} personnes{{else}}des personnes{{end}} comme gérants ou associés de celle-ci, le candidat compris.
+Les autres noms ne sont pas repris ici, et la répartition des parts figure dans les statuts, pas dans les données ouvertes du registre.</p>
+{{else}}
+<p>{{.Detention}}{{if .SourceURL}} <span class="small">Source&nbsp;: <a href="{{.SourceURL}}" target="_blank" rel="noopener">{{.SourceLibelle}}</a>.</span>{{end}}</p>
+{{if .PersonnesMorales}}<p>Personnes morales inscrites au registre parmi ses administrateurs ou ses membres&nbsp;:</p>
+<ul>{{range .PersonnesMorales}}<li>{{.}}</li>{{end}}</ul>
+<p class="small muted">Être administrateur ne prouve pas, à soi seul, que l'on détient des actions.</p>{{end}}
+{{end}}
+
+{{if .Finances}}
+<h2>Ses comptes</h2>
+<div class="scroll"><table class="pile">
+<thead><tr><th>Exercice</th><th>Chiffre d'affaires</th><th>Résultat net</th></tr></thead>
+<tbody>{{range .Finances}}<tr><td data-l="Exercice">{{.Annee}}</td>
+  <td data-l="Chiffre d'affaires">{{if .CA}}{{.CA}}{{else}}<span class="z">non publié</span>{{end}}</td>
+  <td data-l="Résultat net">{{if .Resultat}}{{.Resultat}}{{else}}<span class="z">non publié</span>{{end}}</td></tr>{{end}}
+</tbody></table></div>
+<p class="small muted">Dernier exercice diffusé par l'Annuaire des entreprises. Une société de portefeuille peut avoir un chiffre d'affaires nul et un résultat élevé.</p>
+{{end}}
+
+{{if or .Gagnes .Passes}}
+<h2>Marchés publics</h2>
+{{if .Remarque}}<p>{{.Remarque}}{{if .RemarqueURL}} <span class="small">Source&nbsp;: <a href="{{.RemarqueURL}}" target="_blank" rel="noopener">ministère des Sports</a>.</span>{{end}}</p>{{end}}
+{{with .Gagnes}}
+<h3>Obtenus&nbsp;: {{.Nombre}}{{if .Total}}, {{.Total}}{{end}}</h3>
+<div class="scroll"><table class="pile">
+<thead><tr><th>Date</th><th>Objet</th><th>Acheteur</th><th>Montant</th></tr></thead>
+<tbody>{{range .Exemples}}<tr><td class="small" data-l="Date">{{.Date}}</td><td class="small" data-l="Objet">{{.Objet}}</td>
+  <td class="small" data-l="Acheteur">{{if .Partie}}{{.Partie}}{{else}}<span class="z">—</span>{{end}}</td>
+  <td class="small" data-l="Montant">{{if .Montant}}{{.Montant}}{{else}}<span class="z">non retenu</span>{{end}}</td></tr>{{end}}
+</tbody></table></div>
+{{if gt .Nombre (len .Exemples)}}<p class="small muted">Les {{len .Exemples}} plus récents.</p>{{end}}
+{{end}}
+{{with .Passes}}
+<h3>Passés comme acheteur&nbsp;: {{.Nombre}}{{if .Total}}, {{.Total}}{{end}}</h3>
+<div class="scroll"><table class="pile">
+<thead><tr><th>Date</th><th>Objet</th><th>Titulaire</th><th>Montant</th></tr></thead>
+<tbody>{{range .Exemples}}<tr><td class="small" data-l="Date">{{.Date}}</td><td class="small" data-l="Objet">{{.Objet}}</td>
+  <td class="small" data-l="Titulaire">{{if .Partie}}{{.Partie}}{{else}}<span class="z">—</span>{{end}}</td>
+  <td class="small" data-l="Montant">{{if .Montant}}{{.Montant}}{{else}}<span class="z">non retenu</span>{{end}}</td></tr>{{end}}
+</tbody></table></div>
+{{if gt .Nombre (len .Exemples)}}<p class="small muted">Les {{len .Exemples}} plus récents.</p>{{end}}
+{{end}}
+<p class="small muted">Source&nbsp;: données essentielles de la commande publique. Elles sont incomplètes, surtout avant 2019, et les totaux excluent les montants que ce site tient pour erronés.</p>
+{{end}}
+
+{{with .Aides}}
+<h2>Aides publiques</h2>
+<p>{{if eq .Nombre 1}}Une aide publiée{{else}}{{.Nombre}} aides publiées{{end}}{{if .Periode}} ({{.Periode}}){{end}}{{if .Total}}, pour {{.Total}}{{else}}, sans montant publié{{end}}.
+{{if .Autorites}}Attribuées par&nbsp;: {{range $i, $a := .Autorites}}{{if $i}}, {{end}}{{$a}}{{end}}.{{end}}</p>
+{{end}}
+
+<h2>Actes et annonces légales</h2>
+{{if .NombreAnnonces}}
+<p>{{if eq .NombreAnnonces 1}}Une annonce{{else}}{{.NombreAnnonces}} annonces{{end}} au BODACC, le bulletin officiel des annonces civiles et commerciales{{if .Annees}} ({{.Annees}}){{end}}.</p>
+<div class="scroll"><table class="pile">
+<thead><tr><th>Type d'annonce</th><th>Nombre</th></tr></thead>
+<tbody>{{range .Familles}}<tr><td data-l="Type d'annonce">{{.Famille}}</td><td data-l="Nombre">{{.Nombre}}</td></tr>{{end}}</tbody></table></div>
+{{if .Annonces}}
+<details><summary>La liste des annonces</summary>
+<div class="scroll"><table class="pile">
+<thead><tr><th>Parue le</th><th>Type</th><th>Objet</th></tr></thead>
+<tbody>{{range .Annonces}}<tr><td class="small" data-l="Parue le">{{if .URL}}<a href="{{.URL}}" target="_blank" rel="noopener">{{.Date}}</a>{{else}}{{.Date}}{{end}}</td>
+  <td class="small" data-l="Type">{{.Famille}}</td>
+  <td class="small" data-l="Objet">{{if .Objet}}{{.Objet}}{{else}}<span class="z">voir l'annonce</span>{{end}}</td></tr>{{end}}
+</tbody></table></div></details>
+{{else if .Civile}}<p class="small muted">Seul le décompte est donné&nbsp;: chaque annonce nomme la société.</p>{{end}}
+{{else}}<p>Aucune annonce trouvée au BODACC pour cette {{if .Publique}}structure{{else}}société{{end}}.</p>{{end}}
+
+<h3>Actes déposés au greffe</h3>
+{{if .ActesConnus}}
+<p>{{if eq .ActesNombre 0}}Aucun acte public dans la liste de l'INPI.{{else if eq .ActesNombre 1}}Un acte public dans la liste de l'INPI.{{else}}{{.ActesNombre}} actes publics dans la liste de l'INPI.{{end}}</p>
+{{if .ActesTypes}}<div class="scroll"><table class="pile">
+<thead><tr><th>Type d'acte</th><th>Nombre</th></tr></thead>
+<tbody>{{range .ActesTypes}}<tr><td data-l="Type d'acte">{{.Famille}}</td><td data-l="Nombre">{{.Nombre}}</td></tr>{{end}}</tbody></table></div>{{end}}
+{{if .Actes}}<div class="scroll"><table class="pile">
+<thead><tr><th>Déposé le</th><th>Type</th></tr></thead>
+<tbody>{{range .Actes}}<tr><td class="small" data-l="Déposé le">{{.Date}}</td><td class="small" data-l="Type">{{.Types}}</td></tr>{{end}}</tbody></table></div>{{end}}
+{{else}}
+<p>Ce site n'a pas encore chargé la liste des statuts et procès-verbaux déposés par cette {{if .Publique}}structure{{else}}société{{end}}.{{if not .Civile}} Ceux qui existent se consultent sur <a href="https://data.inpi.fr/entreprises/{{.SIREN}}" target="_blank" rel="noopener">data.inpi.fr</a>.{{end}}</p>
+{{end}}
+
+<p class="small muted" style="margin-top:2rem"><strong>Sources.</strong> Registre national des entreprises (INPI, licence de réutilisation RNE), Annuaire des entreprises, BODACC (DILA). Relevé du {{.Releve}}. Les rapprochements entre un candidat et une société sont faits par ce site. Figurer dans une société ne signale aucune irrégularité.</p>
+{{end}}
+{{end}}

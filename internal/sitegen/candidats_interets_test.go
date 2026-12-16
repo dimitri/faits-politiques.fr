@@ -57,4 +57,25 @@ func TestFichiersInteretsEtSocietes(t *testing.T) {
 			t.Errorf("candidats-societes.csv : %s absent de candidats.csv", slug)
 		}
 	}
+	ents, err := loadEntreprisesCandidats("../../data", map[string]string{}, s)
+	if err != nil {
+		t.Fatal(err)
+	}
+	pages := map[string]bool{}
+	for _, e := range ents {
+		pages[e.Page] = true
+		if e.Civile && (e.SIREN != "" || e.Commune != "" || len(e.Annonces) > 0 || len(e.Actes) > 0 ||
+			len(e.PersonnesMorales) > 0 || len(e.Finances) > 0 || e.Gagnes != nil || e.Passes != nil || e.Aides != nil) {
+			t.Errorf("%s : une société civile porte une donnée identifiante", e.Page)
+		}
+	}
+	for _, societes := range s {
+		for _, groupe := range [][]SocieteCandidat{societes.Societes, societes.Publiques, societes.Civiles} {
+			for _, l := range groupe {
+				if !pages[l.Page] {
+					t.Errorf("%s : pas de page", l.Page)
+				}
+			}
+		}
+	}
 }

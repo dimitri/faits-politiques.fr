@@ -129,7 +129,7 @@ Source&nbsp;: <a href="https://www.hatvp.fr/consulter-les-declarations/" target=
 <div class="scroll"><table class="pile">
 <thead><tr><th>Société</th><th>Rôle</th><th>Créée en</th></tr></thead>
 <tbody>{{range .Societes}}<tr>
-  <td data-l="Société"><a href="https://annuaire-entreprises.data.gouv.fr/entreprise/{{.SIREN}}" target="_blank" rel="noopener"><b>{{.Nom}}</b></a><br><span class="small muted">{{.Activite}}{{if .Cessee}}, société fermée{{end}}</span></td>
+  <td data-l="Société"><a href="{{$.Root}}/entreprise/{{.Page}}/"><b>{{.Nom}}</b></a><br><span class="small muted">{{.Activite}}{{if .Cessee}}, société fermée{{end}}</span></td>
   <td class="small" data-l="Rôle">{{.Role}}</td>
   <td class="small" data-l="Créée en">{{if .Creation}}{{.Creation}}{{else}}<span class="z">—</span>{{end}}</td>
 </tr>{{end}}</tbody></table></div>
@@ -140,7 +140,7 @@ Source&nbsp;: <a href="https://www.hatvp.fr/consulter-les-declarations/" target=
 <div class="scroll"><table class="pile">
 <thead><tr><th>Type</th><th>Rôle</th><th>Créée en</th></tr></thead>
 <tbody>{{range .Civiles}}<tr>
-  <td data-l="Type">{{.Activite}}{{if .Cessee}} <span class="small muted">(fermée)</span>{{end}}</td>
+  <td data-l="Type"><a href="{{$.Root}}/entreprise/{{.Page}}/">{{.Activite}}</a>{{if .Cessee}} <span class="small muted">(fermée)</span>{{end}}</td>
   <td class="small" data-l="Rôle">{{.Role}}</td>
   <td class="small" data-l="Créée en">{{if .Creation}}{{.Creation}}{{else}}<span class="z">date non renseignée</span>{{end}}</td>
 </tr>{{end}}</tbody></table></div>
@@ -151,7 +151,7 @@ Source&nbsp;: <a href="https://www.hatvp.fr/consulter-les-declarations/" target=
 <div class="scroll"><table class="pile">
 <thead><tr><th>Organisme</th><th>Rôle</th><th>Créé en</th></tr></thead>
 <tbody>{{range .Publiques}}<tr>
-  <td data-l="Organisme"><a href="https://annuaire-entreprises.data.gouv.fr/entreprise/{{.SIREN}}" target="_blank" rel="noopener"><b>{{.Nom}}</b></a><br><span class="small muted">{{.Activite}}{{if .Cessee}}, fermé{{end}}</span></td>
+  <td data-l="Organisme"><a href="{{$.Root}}/entreprise/{{.Page}}/"><b>{{.Nom}}</b></a><br><span class="small muted">{{.Activite}}{{if .Cessee}}, fermé{{end}}</span></td>
   <td class="small" data-l="Rôle">{{.Role}}</td>
   <td class="small" data-l="Créé en">{{if .Creation}}{{.Creation}}{{else}}<span class="z">—</span>{{end}}</td>
 </tr>{{end}}</tbody></table></div>
@@ -160,7 +160,8 @@ Source&nbsp;: <a href="https://www.hatvp.fr/consulter-les-declarations/" target=
 Il ne publie pas les actionnaires d'une SA, d'une SAS ou les associés ordinaires d'une SARL&nbsp;: quelqu'un peut détenir des parts sans apparaître ici.
 Les rapprochements sont faits par ce site (nom, prénom, mois de naissance) et relus dans
 l'<a href="https://annuaire-entreprises.data.gouv.fr/" target="_blank" rel="noopener">Annuaire des entreprises</a> le 16 décembre 2026.
-Figurer dans une société ne signale aucune irrégularité.</p>
+Figurer dans une société ne signale aucune irrégularité.
+<a href="{{$.Root}}/entreprise/">Les sociétés de tous les candidats</a>.</p>
 {{end}}
 
 {{with .Ministere}}

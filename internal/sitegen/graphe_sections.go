@@ -976,6 +976,9 @@ func buildProfilePages(ctx context.Context, e *environment, d pipeline.Results) 
 		return err
 	}
 	id := dep[identityBundle](d, "identite")
+	if err := buildEntreprisesCandidats(e, id.Candidates, societes); err != nil {
+		return err
+	}
 	e27 := dep[*Stats2027](d, "election2027")
 	premises := dep[map[string]*ReconciliationRNE](d, "mandats-locaux")
 	sponsors := dep[*SponsorshipsMayors](d, "parrainages-maires")

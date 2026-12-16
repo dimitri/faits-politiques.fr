@@ -66,6 +66,20 @@ def save(path, data):
         f.write(data)
 
 
+def listes_candidats(token):
+    """La liste des actes déposés par les sociétés des candidats, sans les PDF."""
+    sirens = []
+    with open("data/candidats-societes.csv", encoding="utf-8") as f:
+        sirens += [r["siren"] for r in csv.DictReader(l for l in f if not l.startswith("#")) if r["siren"]]
+    with open("enquete/candidats-societes-civiles.csv", encoding="utf-8") as f:
+        sirens += [r["siren"] for r in csv.DictReader(f)]
+    for siren in dict.fromkeys(sirens):
+        target = os.path.join(OUT, siren + ".pieces.json")
+        if not os.path.exists(target):
+            save(target, json.dumps(request(f"/companies/{siren}/attachments", token), ensure_ascii=False))
+    print(f"terminé : listes des actes de {len(set(sirens))} sociétés, dans {OUT}/")
+
+
 def main():
     user, password = os.environ.get("INPI_USERNAME"), os.environ.get("INPI_PASSWORD")
     if not user or not password:
@@ -75,6 +89,11 @@ def main():
     if not token:
         sys.exit("INPI : connexion sans jeton. Vérifiez que l'accès à l'API est activé sur le compte.")
     print("connexion INPI : d'accord")
+
+    os.makedirs(OUT, exist_ok=True)
+    if sys.argv[1:] == ["candidats"]:
+        listes_candidats(token)
+        return
 
     sirens = list(WORLDLINE) + ACTES_SIRENS
     try:

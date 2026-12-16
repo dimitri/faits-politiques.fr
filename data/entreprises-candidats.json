@@ -1,0 +1,2782 @@
+{
+ "releve": "2026-12-16",
+ "societes": [
+  {
+   "page": "august-debouzy",
+   "familles": [
+    {
+     "famille": "Modifications diverses",
+     "nombre": 13
+    }
+   ],
+   "annees": [
+    "2008",
+    "2024"
+   ],
+   "commune": "PARIS",
+   "personnes_morales": [],
+   "finances": [],
+   "marches": {
+    "gagnes": {
+     "nombre": 4,
+     "total": 990000,
+     "exemples": [
+      {
+       "date": "2023-10-16",
+       "objet": "23.103-Marché de prestations intellectuelles d’assistance juridique de Radio France en matière de droit social",
+       "montant": 600000,
+       "partie": "SOCIETE NATIONALE DE RADIODIFFUSION RADIO FRANCE"
+      },
+      {
+       "date": "2023-01-17",
+       "objet": "Mission de conseils juridiques pour assistance à maîtrise d’ouvrage pour le projet de réaménagement du village de Roquefort sur Soulzon intitulé \"ROQUEFORT DEMAIN\"",
+       "montant": 130000,
+       "partie": "CC SAINT AFFRICAIN ROQUEFORT, SEPT VALLONS"
+      },
+      {
+       "date": "2023-01-17",
+       "objet": "MISSION CONSEILS JURIDIQUES POUR ASSITANCE A MAITRISE D OUVRAGE ROQUEFORT DEMAIN",
+       "montant": 130000,
+       "partie": "SYNDICAT MIXTE DU COMBALOU"
+      },
+      {
+       "date": "2023-01-17",
+       "objet": "MISSION CONSEILS JURIDIQUES POUR ASSITANCE A MAITRISE D OUVRAGE ROQUEFORT DEMAIN",
+       "montant": 130000,
+       "partie": "SYNDICAT MIXTE DU COMBALOU"
+      }
+     ]
+    },
+    "passes": null
+   },
+   "aides": null,
+   "annonces": [
+    {
+     "date": "2024-07-17",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B20240137211"
+    },
+    {
+     "date": "2020-12-30",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202002531142"
+    },
+    {
+     "date": "2018-05-24",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201800972709"
+    },
+    {
+     "date": "2012-12-05",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201202353140"
+    },
+    {
+     "date": "2012-03-18",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201200551428"
+    },
+    {
+     "date": "2011-08-12",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201101561571"
+    },
+    {
+     "date": "2011-08-12",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201101561573"
+    },
+    {
+     "date": "2011-08-12",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201101561572"
+    },
+    {
+     "date": "2010-02-16",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201000321694"
+    },
+    {
+     "date": "2009-01-29",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B200900201336"
+    },
+    {
+     "date": "2008-10-08",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B20080182849"
+    },
+    {
+     "date": "2008-10-08",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B20080182848"
+    },
+    {
+     "date": "2008-07-30",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B200801331275"
+    }
+   ]
+  },
+  {
+   "page": "societe-civile-david-lisnard-2013",
+   "familles": [
+    {
+     "famille": "Créations",
+     "nombre": 1
+    },
+    {
+     "famille": "Modifications diverses",
+     "nombre": 1
+    }
+   ],
+   "annees": [
+    "2013",
+    "2025"
+   ],
+   "personnes": 1
+  },
+  {
+   "page": "regie-palm-bus",
+   "familles": [
+    {
+     "famille": "Créations",
+     "nombre": 1
+    }
+   ],
+   "annees": [
+    "2026",
+    "2026"
+   ],
+   "commune": "CANNES",
+   "personnes_morales": [],
+   "finances": [],
+   "marches": {
+    "gagnes": null,
+    "passes": {
+     "nombre": 50,
+     "total": 106816120,
+     "exemples": [
+      {
+       "date": "2026-11-19",
+       "objet": "FOURNITURE CARTES BILLETS SANS CONTACT",
+       "montant": 133250,
+       "partie": "Paragon ID"
+      },
+      {
+       "date": "2026-11-19",
+       "objet": "MCO DES SYSTEMES DE VIDEOSURVEILLANCE",
+       "montant": 238140,
+       "partie": "Urtech"
+      },
+      {
+       "date": "2026-10-29",
+       "objet": "APPROVISIONNEMENT EN CARBURANTS - LOT 1",
+       "montant": 774430,
+       "partie": "Euro DIS"
+      },
+      {
+       "date": "2026-10-29",
+       "objet": "APPROVISIONNEMENT EN CARBURANTS - LOT 2",
+       "montant": 19748664,
+       "partie": "Euro DIS"
+      },
+      {
+       "date": "2026-10-07",
+       "objet": "TRANSPORT DE FONDS ET PRESTATIONS ANNEXES DE LA REGIE PALM BUS",
+       "montant": 400000,
+       "partie": "Loomis Logistique de Valeurs Azur"
+      },
+      {
+       "date": "2026-10-07",
+       "objet": "TRANSPORT DE FONDS ET PRESTATIONS ANNEXES DE LA REGIE PALM BUS",
+       "montant": 400000,
+       "partie": "Loomis Traitement de Valeurs Azur"
+      },
+      {
+       "date": "2026-09-21",
+       "objet": "ACQUISITION DE CARBURANT DE FIOUL DOMESTIQUE ET DE SOLUTION AQUEUSE D UREE POUR LES BESOINS DU GROUPEMENT DE COMMANDES LOT A  APPROVISIONNEMENT EN CARBURANTS DE CUVES ETABLIES SUR LE CONTINENT",
+       "montant": 454583,
+       "partie": "Euro DIS"
+      },
+      {
+       "date": "2026-09-01",
+       "objet": "ACQUISITION DE CARBURANT DE FIOUL DOMESTIQUE ET DE SOLUTION AQUEUSE D UREE POUR LES BESOINS DU GROUPEMENT DE COMMANDE LOT F  FOURNITURE DE SOLUTION AQUEUSE D’UREE EN VRAC OU EN CUBITAINERS DE 1 000 LITRES",
+       "montant": 120000,
+       "partie": "Girardin"
+      }
+     ]
+    }
+   },
+   "aides": {
+    "nombre": 1,
+    "total": 2263886,
+    "premiere": "2021-10-29",
+    "derniere": "2021-10-29",
+    "autorites": [
+     "ADEME"
+    ]
+   },
+   "annonces": [
+    {
+     "date": "2026-02-24",
+     "famille": "Créations",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:A20260037216"
+    }
+   ]
+  },
+  {
+   "page": "villepin-international",
+   "familles": [
+    {
+     "famille": "Dépôts des comptes",
+     "nombre": 15
+    },
+    {
+     "famille": "Modifications diverses",
+     "nombre": 7
+    },
+    {
+     "famille": "Créations",
+     "nombre": 1
+    }
+   ],
+   "annees": [
+    "2008",
+    "2025"
+   ],
+   "commune": "PARIS",
+   "personnes_morales": [],
+   "finances": [
+    {
+     "annee": "2024",
+     "ca": 0,
+     "resultat_net": 604351
+    }
+   ],
+   "marches": {
+    "gagnes": null,
+    "passes": null
+   },
+   "aides": null,
+   "annonces": [
+    {
+     "date": "2025-11-19",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 30/04/2025",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C202502221471"
+    },
+    {
+     "date": "2025-09-10",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 30/04/2021",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C202501733138"
+    },
+    {
+     "date": "2025-09-09",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 30/04/2022",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C202501724824"
+    },
+    {
+     "date": "2025-09-09",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 30/04/2019",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C202501724823"
+    },
+    {
+     "date": "2025-09-09",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 30/04/2018",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C202501724822"
+    },
+    {
+     "date": "2025-09-09",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 30/04/2023",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C202501724825"
+    },
+    {
+     "date": "2025-08-14",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 30/04/2024",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C2025015511568"
+    },
+    {
+     "date": "2025-08-13",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 30/04/2020",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C202501544782"
+    },
+    {
+     "date": "2022-05-18",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202200972207"
+    },
+    {
+     "date": "2022-04-03",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202200663049"
+    },
+    {
+     "date": "2021-11-02",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202102143580"
+    },
+    {
+     "date": "2019-03-05",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201900451943"
+    },
+    {
+     "date": "2019-02-20",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201900363045"
+    },
+    {
+     "date": "2018-12-23",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201802452383"
+    },
+    {
+     "date": "2015-12-07",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 30/04/2015",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C201501262808"
+    },
+    {
+     "date": "2014-11-28",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 30/04/2014",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C2014009015101"
+    },
+    {
+     "date": "2013-12-20",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 30/04/2013",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C201300946122"
+    },
+    {
+     "date": "2012-09-05",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 30/04/2012",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C2012006011379"
+    },
+    {
+     "date": "2011-12-19",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 30/04/2011",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C2011009011256"
+    },
+    {
+     "date": "2011-01-10",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 30/04/2010",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C201100029156"
+    },
+    {
+     "date": "2010-03-22",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 30/04/2009",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C201000179178"
+    },
+    {
+     "date": "2010-02-25",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201000392593"
+    },
+    {
+     "date": "2008-06-30",
+     "famille": "Créations",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:A200801142026"
+    }
+   ]
+  },
+  {
+   "page": "societe-civile-dominique-de-villepin-2009-1",
+   "familles": [
+    {
+     "famille": "Modifications diverses",
+     "nombre": 3
+    },
+    {
+     "famille": "Créations",
+     "nombre": 1
+    }
+   ],
+   "annees": [
+    "2009",
+    "2021"
+   ],
+   "personnes": 4
+  },
+  {
+   "page": "societe-civile-dominique-de-villepin-2009-2",
+   "familles": [
+    {
+     "famille": "Modifications diverses",
+     "nombre": 5
+    },
+    {
+     "famille": "Créations",
+     "nombre": 1
+    },
+    {
+     "famille": "Radiations",
+     "nombre": 1
+    }
+   ],
+   "annees": [
+    "2009",
+    "2023"
+   ],
+   "personnes": 4
+  },
+  {
+   "page": "societe-civile-dominique-de-villepin-2012",
+   "familles": [
+    {
+     "famille": "Modifications diverses",
+     "nombre": 3
+    },
+    {
+     "famille": "Créations",
+     "nombre": 1
+    },
+    {
+     "famille": "Radiations",
+     "nombre": 1
+    }
+   ],
+   "annees": [
+    "2012",
+    "2024"
+   ],
+   "personnes": 4
+  },
+  {
+   "page": "societe-civile-dominique-de-villepin-2025",
+   "familles": [
+    {
+     "famille": "Créations",
+     "nombre": 1
+    }
+   ],
+   "annees": [
+    "2025",
+    "2025"
+   ],
+   "personnes": 4
+  },
+  {
+   "page": "le-volcan",
+   "familles": [
+    {
+     "famille": "Modifications diverses",
+     "nombre": 8
+    },
+    {
+     "famille": "Créations",
+     "nombre": 1
+    }
+   ],
+   "annees": [
+    "2009",
+    "2022"
+   ],
+   "commune": "LE HAVRE",
+   "personnes_morales": [],
+   "finances": [],
+   "marches": {
+    "gagnes": null,
+    "passes": null
+   },
+   "aides": {
+    "nombre": 29,
+    "total": 0,
+    "premiere": "2016-11-09",
+    "derniere": "2026-08-27",
+    "autorites": [
+     "Ministère de la Culture"
+    ]
+   },
+   "annonces": [
+    {
+     "date": "2022-09-18",
+     "famille": "Modifications diverses",
+     "objet": "Modification de l'administration.",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202201812403"
+    },
+    {
+     "date": "2021-01-21",
+     "famille": "Modifications diverses",
+     "objet": "Modification de l'administration.",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202100143901"
+    },
+    {
+     "date": "2019-10-13",
+     "famille": "Modifications diverses",
+     "objet": "Modification de l'administration.",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201901981979"
+    },
+    {
+     "date": "2018-10-25",
+     "famille": "Modifications diverses",
+     "objet": "Modification de l'administration.",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201802042340"
+    },
+    {
+     "date": "2016-06-08",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201601121442"
+    },
+    {
+     "date": "2014-01-26",
+     "famille": "Modifications diverses",
+     "objet": "Modification survenue sur l'activité",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201400181824"
+    },
+    {
+     "date": "2011-11-23",
+     "famille": "Modifications diverses",
+     "objet": "Modification survenue sur l'administration",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201102262165"
+    },
+    {
+     "date": "2011-10-21",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201102051196"
+    },
+    {
+     "date": "2009-04-26",
+     "famille": "Créations",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:A200900811159"
+    }
+   ]
+  },
+  {
+   "page": "french-lines-et-compagnies",
+   "familles": [
+    {
+     "famille": "Modifications diverses",
+     "nombre": 3
+    },
+    {
+     "famille": "Créations",
+     "nombre": 1
+    }
+   ],
+   "annees": [
+    "2018",
+    "2026"
+   ],
+   "commune": "LE HAVRE",
+   "personnes_morales": [],
+   "finances": [],
+   "marches": {
+    "gagnes": null,
+    "passes": null
+   },
+   "aides": null,
+   "annonces": [
+    {
+     "date": "2026-01-08",
+     "famille": "Modifications diverses",
+     "objet": "Modification de l'administration.",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202600042421"
+    },
+    {
+     "date": "2021-03-28",
+     "famille": "Modifications diverses",
+     "objet": "Modification de l'administration.",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202100611323"
+    },
+    {
+     "date": "2021-03-28",
+     "famille": "Modifications diverses",
+     "objet": "Modification de l'administration.",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202100611322"
+    },
+    {
+     "date": "2018-02-23",
+     "famille": "Créations",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:A201800381416"
+    }
+   ]
+  },
+  {
+   "page": "le-havre-croisieres",
+   "familles": [
+    {
+     "famille": "Modifications diverses",
+     "nombre": 3
+    },
+    {
+     "famille": "Créations",
+     "nombre": 1
+    }
+   ],
+   "annees": [
+    "2022",
+    "2024"
+   ],
+   "commune": "LE HAVRE",
+   "personnes_morales": [
+    "COMMUNAUTE URBAINE LE HAVRE SEINE METROPOLE",
+    "GRAND PORT FLUVIO-MARITIME DE L'AXE SEINE"
+   ],
+   "finances": [],
+   "marches": {
+    "gagnes": null,
+    "passes": null
+   },
+   "aides": null,
+   "annonces": [
+    {
+     "date": "2024-06-27",
+     "famille": "Modifications diverses",
+     "objet": "Modification de l'administration.",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202401233259"
+    },
+    {
+     "date": "2022-09-25",
+     "famille": "Modifications diverses",
+     "objet": "Modification de l'administration.",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202201862818"
+    },
+    {
+     "date": "2022-06-23",
+     "famille": "Modifications diverses",
+     "objet": "Modification de l'administration.",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202201212931"
+    },
+    {
+     "date": "2022-05-12",
+     "famille": "Créations",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:A202200931932"
+    }
+   ]
+  },
+  {
+   "page": "rubempre",
+   "familles": [
+    {
+     "famille": "Dépôts des comptes",
+     "nombre": 4
+    },
+    {
+     "famille": "Modifications diverses",
+     "nombre": 3
+    },
+    {
+     "famille": "Créations",
+     "nombre": 1
+    }
+   ],
+   "annees": [
+    "2008",
+    "2026"
+   ],
+   "commune": "PARIS",
+   "personnes_morales": [],
+   "finances": [
+    {
+     "annee": "2021",
+     "ca": 0,
+     "resultat_net": 328626
+    }
+   ],
+   "marches": {
+    "gagnes": null,
+    "passes": null
+   },
+   "aides": null,
+   "annonces": [
+    {
+     "date": "2026-07-12",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2025",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C202601318128"
+    },
+    {
+     "date": "2025-09-03",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202501682767"
+    },
+    {
+     "date": "2024-08-25",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2023",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C202401642881"
+    },
+    {
+     "date": "2023-10-27",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2022",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C202302084156"
+    },
+    {
+     "date": "2022-11-23",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2021",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C202202271014"
+    },
+    {
+     "date": "2021-07-28",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202101451840"
+    },
+    {
+     "date": "2012-03-23",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201200591557"
+    },
+    {
+     "date": "2008-10-05",
+     "famille": "Créations",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:A200801801077"
+    }
+   ]
+  },
+  {
+   "page": "societe-civile-francis-lalanne-2008",
+   "familles": [
+    {
+     "famille": "Créations",
+     "nombre": 1
+    },
+    {
+     "famille": "Immatriculations",
+     "nombre": 1
+    },
+    {
+     "famille": "Radiations",
+     "nombre": 1
+    }
+   ],
+   "annees": [
+    "2008",
+    "2026"
+   ],
+   "personnes": 2
+  },
+  {
+   "page": "societe-civile-gabriel-attal-2021",
+   "familles": [
+    {
+     "famille": "Créations",
+     "nombre": 1
+    },
+    {
+     "famille": "Modifications diverses",
+     "nombre": 1
+    }
+   ],
+   "annees": [
+    "2021",
+    "2023"
+   ],
+   "personnes": 5
+  },
+  {
+   "page": "office-du-tourisme-grand-chalon",
+   "familles": [
+    {
+     "famille": "Modifications diverses",
+     "nombre": 6
+    },
+    {
+     "famille": "Créations",
+     "nombre": 1
+    }
+   ],
+   "annees": [
+    "2009",
+    "2026"
+   ],
+   "commune": "CHALON-SUR-SAONE",
+   "personnes_morales": [],
+   "finances": [],
+   "marches": {
+    "gagnes": null,
+    "passes": {
+     "nombre": 7,
+     "total": 179515,
+     "exemples": [
+      {
+       "date": "2026-07-29",
+       "objet": "Renouvellement du contrat d’exploitation du système d’information incluant :\n                    Les liens d’interconnexions des sites et des accès internet\n                    Les services de téléphonie\n                ",
+       "montant": 90515,
+       "partie": "ORG-Infor"
+      },
+      {
+       "date": "2025-12-19",
+       "objet": "Fourniture de carburant et livraison au port de plaisance de Chalon sur Saône (sans plomb et gazoil)",
+       "montant": 89000,
+       "partie": "Dyneff S.A.S. (Dyneff)"
+      },
+      {
+       "date": "2022-12-23",
+       "objet": "Fourniture de carburant et livraison au port de plaisance de Chalon sur Saône (sans plomb et gazoil)",
+       "montant": null,
+       "partie": "Groupe Piretti Énergies"
+      },
+      {
+       "date": "2022-07-08",
+       "objet": "RENOUVELLEMENT DES LIENS D’INTERCONNEXION DES SITES ET D’ACCÈS À INTERNET /  - RENOUVELLEMENT DU SERVICE DE TELEPHONIE / RENOUVELLEMENT DE L’INFRASTRUCTURE SERVEURS ET DE LA MESSAGERIE",
+       "montant": null,
+       "partie": "ORG-Infor"
+      },
+      {
+       "date": "2021-12-06",
+       "objet": "Fourniture de carburant et livraison au port de plaisance de Chalon sur Saône (sans plomb et gazoil)",
+       "montant": null,
+       "partie": "Groupe Piretti Énergies"
+      },
+      {
+       "date": "2021-05-07",
+       "objet": "Nettoyage et entretien des six sites : bureaux et espaces événementiels",
+       "montant": null,
+       "partie": "C'NET"
+      },
+      {
+       "date": "2021-05-03",
+       "objet": "Nettoyage et entretien des six sites : bureaux et espaces événementiels  de l’Office de Tourisme et des Congrès ud Grand Chalon",
+       "montant": null,
+       "partie": ""
+      }
+     ]
+    }
+   },
+   "aides": null,
+   "annonces": [
+    {
+     "date": "2026-07-14",
+     "famille": "Modifications diverses",
+     "objet": "Modification survenue sur la dénomination.",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202601324810"
+    },
+    {
+     "date": "2019-11-26",
+     "famille": "Modifications diverses",
+     "objet": "Modification survenue sur le nom commercial.",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201902272613"
+    },
+    {
+     "date": "2019-07-16",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201901351529"
+    },
+    {
+     "date": "2015-03-17",
+     "famille": "Modifications diverses",
+     "objet": "Modification survenue sur l'administration",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201500531313"
+    },
+    {
+     "date": "2014-07-16",
+     "famille": "Modifications diverses",
+     "objet": "Modification survenue sur l'administration",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B20140134819"
+    },
+    {
+     "date": "2012-06-19",
+     "famille": "Modifications diverses",
+     "objet": "Modification survenue sur l'administration",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201201161401"
+    },
+    {
+     "date": "2009-07-21",
+     "famille": "Créations",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:A20090137549"
+    }
+   ]
+  },
+  {
+   "page": "lisaf",
+   "familles": [
+    {
+     "famille": "Radiations",
+     "nombre": 1
+    }
+   ],
+   "annees": [
+    "2026",
+    "2026"
+   ],
+   "commune": "PARIS",
+   "personnes_morales": [],
+   "finances": [],
+   "marches": {
+    "gagnes": null,
+    "passes": null
+   },
+   "aides": null,
+   "annonces": [
+    {
+     "date": "2026-05-28",
+     "famille": "Radiations",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202600991353"
+    }
+   ]
+  },
+  {
+   "page": "semiso",
+   "familles": [
+    {
+     "famille": "Modifications diverses",
+     "nombre": 34
+    },
+    {
+     "famille": "Dépôts des comptes",
+     "nombre": 18
+    }
+   ],
+   "annees": [
+    "2008",
+    "2026"
+   ],
+   "commune": "SAINT-OUEN-SUR-SEINE",
+   "personnes_morales": [
+    "Action Logement Immobilier",
+    "FRANCIS DUBRAC GESTION"
+   ],
+   "finances": [
+    {
+     "annee": "2023",
+     "ca": 72942798,
+     "resultat_net": -42326770
+    }
+   ],
+   "marches": {
+    "gagnes": null,
+    "passes": {
+     "nombre": 121,
+     "total": 121861105,
+     "exemples": [
+      {
+       "date": "2026-07-10",
+       "objet": "MARCHE  RELATIF A LA PRESTATION D’EXTERNALISATION DE LA PAIE",
+       "montant": 107200,
+       "partie": "RSM Paris"
+      },
+      {
+       "date": "2026-07-10",
+       "objet": "MARCHE  RELATIF A LA PRESTATION D’EXTERNALISATION DE LA PAIE",
+       "montant": 107200,
+       "partie": "RSM Paris"
+      },
+      {
+       "date": "2026-02-17",
+       "objet": "Accord cadre à bons de commandes pour l’entretien de la robinetterie avec garantie totale et P3R, ainsi que toutes prestations associées",
+       "montant": 3583938,
+       "partie": "Comptage Immobilier Services Ista (Ista)"
+      },
+      {
+       "date": "2026-02-17",
+       "objet": "Accord cadre à bons de commandes pour l’entretien de la robinetterie avec garantie totale et P3R, ainsi que toutes prestations associées",
+       "montant": 3583938,
+       "partie": "Comptage Immobilier Services Ista (Ista)"
+      },
+      {
+       "date": "2025-11-06",
+       "objet": "Installation, location, entretien des portes, fenêtres, et panneaux métalliques et équipements pour la protection de locaux, terrains et logements vacants des immeubles du patrimoine SEMISO et en gestion ",
+       "montant": 1200000,
+       "partie": "Challancin Prevention et Sécurité"
+      },
+      {
+       "date": "2025-11-06",
+       "objet": "Installation, location, entretien des portes, fenêtres, et panneaux métalliques et équipements pour la protection de locaux, terrains et logements vacants des immeubles du patrimoine SEMISO et en gestion ",
+       "montant": 1200000,
+       "partie": "Challancin Prevention et Sécurité"
+      },
+      {
+       "date": "2025-10-28",
+       "objet": "Accord - cadre à bons de commande pour les travaux  DE GROS ENTRETIEN PLOMBERIE DANS LES PARTIES COMMUNES, COMMERCES, LOCAUX D’ACTIVITES DU PATRIMOINE DE LA SEMISO ET CELUI EN GESTION ",
+       "montant": 1800000,
+       "partie": "Entreprise Laurent"
+      },
+      {
+       "date": "2025-10-28",
+       "objet": "Accord - cadre à bons de commande pour les travaux  DE GROS ENTRETIEN PLOMBERIE DANS LES PARTIES COMMUNES, COMMERCES, LOCAUX D’ACTIVITES DU PATRIMOINE DE LA SEMISO ET CELUI EN GESTION ",
+       "montant": 1800000,
+       "partie": "Entreprise Laurent"
+      }
+     ]
+    }
+   },
+   "aides": null,
+   "annonces": [
+    {
+     "date": "2026-08-04",
+     "famille": "Modifications diverses",
+     "objet": "Modification survenue sur l'administration.",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202601466629"
+    },
+    {
+     "date": "2026-03-08",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2024",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C202600464942"
+    },
+    {
+     "date": "2026-01-20",
+     "famille": "Modifications diverses",
+     "objet": "Modification survenue sur l'administration.",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202600129926"
+    },
+    {
+     "date": "2026-01-11",
+     "famille": "Modifications diverses",
+     "objet": "Modification survenue sur l'administration.",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202600062767"
+    },
+    {
+     "date": "2026-01-11",
+     "famille": "Modifications diverses",
+     "objet": "Modification survenue sur l'administration.",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202600062768"
+    },
+    {
+     "date": "2025-12-28",
+     "famille": "Modifications diverses",
+     "objet": "Modification survenue sur l'administration.",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202502496061"
+    },
+    {
+     "date": "2025-08-31",
+     "famille": "Modifications diverses",
+     "objet": "Modification survenue sur l'administration.",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202501663083"
+    },
+    {
+     "date": "2025-08-31",
+     "famille": "Modifications diverses",
+     "objet": "Modification survenue sur l'administration.",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202501663085"
+    },
+    {
+     "date": "2025-08-31",
+     "famille": "Modifications diverses",
+     "objet": "Modification survenue sur l'administration.",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202501663084"
+    },
+    {
+     "date": "2025-06-30",
+     "famille": "Modifications diverses",
+     "objet": "Modification survenue sur l'administration.",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202501245115"
+    },
+    {
+     "date": "2025-05-23",
+     "famille": "Modifications diverses",
+     "objet": "Modification survenue sur l'administration.",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202500994284"
+    },
+    {
+     "date": "2024-11-08",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2023",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C202402174569"
+    },
+    {
+     "date": "2024-05-02",
+     "famille": "Modifications diverses",
+     "objet": "Modification survenue sur l'administration.",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202400867007"
+    },
+    {
+     "date": "2023-08-03",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2022",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C2023014816424"
+    },
+    {
+     "date": "2023-07-12",
+     "famille": "Modifications diverses",
+     "objet": "Modification survenue sur l'administration.",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202301332379"
+    },
+    {
+     "date": "2023-06-18",
+     "famille": "Modifications diverses",
+     "objet": "Modification survenue sur l'administration.",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202301162827"
+    },
+    {
+     "date": "2023-06-18",
+     "famille": "Modifications diverses",
+     "objet": "Modification survenue sur l'administration.",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202301162828"
+    },
+    {
+     "date": "2023-06-08",
+     "famille": "Modifications diverses",
+     "objet": "Modification survenue sur l'administration.",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202301095749"
+    },
+    {
+     "date": "2022-10-27",
+     "famille": "Modifications diverses",
+     "objet": "Modification survenue sur l'administration.",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202202095160"
+    },
+    {
+     "date": "2022-08-05",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2021",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C202201516868"
+    },
+    {
+     "date": "2022-04-13",
+     "famille": "Modifications diverses",
+     "objet": "Modification survenue sur l'administration.",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202200733090"
+    },
+    {
+     "date": "2021-08-05",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2020",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C2021015116997"
+    },
+    {
+     "date": "2021-03-16",
+     "famille": "Modifications diverses",
+     "objet": "Modification survenue sur l'administration.",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202100523060"
+    },
+    {
+     "date": "2020-12-29",
+     "famille": "Modifications diverses",
+     "objet": "Modification survenue sur l'administration.",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202002524034"
+    },
+    {
+     "date": "2020-12-22",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2019",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C202002487359"
+    },
+    {
+     "date": "2019-08-29",
+     "famille": "Modifications diverses",
+     "objet": "Modification de l'adresse du siège.Modification de représentant.",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201901662873"
+    },
+    {
+     "date": "2019-08-27",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2018",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C201901649577"
+    },
+    {
+     "date": "2019-03-21",
+     "famille": "Modifications diverses",
+     "objet": "Modification de représentant.",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201900575873"
+    },
+    {
+     "date": "2018-10-14",
+     "famille": "Modifications diverses",
+     "objet": "Modification de l'activité.Modification de représentant.",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201801961330"
+    },
+    {
+     "date": "2018-08-08",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2017",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C2018014416454"
+    },
+    {
+     "date": "2018-02-13",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2016",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C201800264753"
+    },
+    {
+     "date": "2017-12-24",
+     "famille": "Modifications diverses",
+     "objet": "Modification de représentant..",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201702472292"
+    },
+    {
+     "date": "2017-04-06",
+     "famille": "Modifications diverses",
+     "objet": "Modification de représentant..",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201700681999"
+    },
+    {
+     "date": "2017-02-22",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2015",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C201700167007"
+    },
+    {
+     "date": "2015-10-29",
+     "famille": "Modifications diverses",
+     "objet": "Modification de représentant..",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201502081258"
+    },
+    {
+     "date": "2015-08-20",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2014",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C2015007913496"
+    },
+    {
+     "date": "2015-02-19",
+     "famille": "Modifications diverses",
+     "objet": "Modification de représentant.",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201500351454"
+    },
+    {
+     "date": "2015-01-29",
+     "famille": "Modifications diverses",
+     "objet": "Modification de représentant.",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201500202304"
+    },
+    {
+     "date": "2014-08-05",
+     "famille": "Modifications diverses",
+     "objet": "Modification de représentant.",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201401481854"
+    },
+    {
+     "date": "2014-08-05",
+     "famille": "Modifications diverses",
+     "objet": "Modification de représentant.",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201401481852"
+    },
+    {
+     "date": "2014-07-31",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2013",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C2014004613313"
+    },
+    {
+     "date": "2013-08-02",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2012",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C2013004714941"
+    },
+    {
+     "date": "2012-08-29",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2011",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C2012005512829"
+    },
+    {
+     "date": "2012-06-20",
+     "famille": "Modifications diverses",
+     "objet": "Modification de représentant.",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201201173086"
+    },
+    {
+     "date": "2011-08-03",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2010",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C2011004311924"
+    },
+    {
+     "date": "2011-02-02",
+     "famille": "Modifications diverses",
+     "objet": "Modification de représentant.",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201100232751"
+    },
+    {
+     "date": "2010-11-05",
+     "famille": "Modifications diverses",
+     "objet": "Modification de représentant.",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201002153054"
+    },
+    {
+     "date": "2010-09-04",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2009",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C2010005410184"
+    },
+    {
+     "date": "2009-12-24",
+     "famille": "Modifications diverses",
+     "objet": "Modification de représentant.",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B200902482360"
+    },
+    {
+     "date": "2009-11-04",
+     "famille": "Modifications diverses",
+     "objet": "Modification de représentant.",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B200902132220"
+    },
+    {
+     "date": "2009-07-31",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2008",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C2009004810002"
+    },
+    {
+     "date": "2008-08-05",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2007",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C2008005110359"
+    }
+   ]
+  },
+  {
+   "page": "asterya",
+   "familles": [
+    {
+     "famille": "Créations",
+     "nombre": 1
+    },
+    {
+     "famille": "Dépôts des comptes",
+     "nombre": 1
+    },
+    {
+     "famille": "Modifications diverses",
+     "nombre": 1
+    }
+   ],
+   "annees": [
+    "2025",
+    "2026"
+   ],
+   "commune": "MONTPELLIER",
+   "personnes_morales": [
+    "URBASER ENVIRONNEMENT"
+   ],
+   "finances": [],
+   "marches": {
+    "gagnes": {
+     "nombre": 2,
+     "total": 0,
+     "exemples": [
+      {
+       "date": "2025-08-29",
+       "objet": "EXPLOITATION - UVE ST OUEN",
+       "montant": null,
+       "partie": "AGENCE METROPOLITAINE DES DECHETS MENAGERS"
+      },
+      {
+       "date": "2025-08-29",
+       "objet": "GER - UVE ST OUEN",
+       "montant": null,
+       "partie": "AGENCE METROPOLITAINE DES DECHETS MENAGERS"
+      }
+     ]
+    },
+    "passes": null
+   },
+   "aides": null,
+   "annonces": [
+    {
+     "date": "2026-11-08",
+     "famille": "Modifications diverses",
+     "objet": "Modification survenue sur l'administration.",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202602151228"
+    },
+    {
+     "date": "2026-09-13",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2025",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C202601753077"
+    },
+    {
+     "date": "2025-08-26",
+     "famille": "Créations",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:A20250162910"
+    }
+   ]
+  },
+  {
+   "page": "carmagnole-et-compagnie",
+   "familles": [
+    {
+     "famille": "Dépôts des comptes",
+     "nombre": 1
+    }
+   ],
+   "annees": [
+    "2013",
+    "2013"
+   ],
+   "commune": "PARIS",
+   "personnes_morales": [],
+   "finances": [],
+   "marches": {
+    "gagnes": null,
+    "passes": null
+   },
+   "aides": null,
+   "annonces": [
+    {
+     "date": "2013-01-28",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2011",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C2013000610073"
+    }
+   ]
+  },
+  {
+   "page": "societe-civile-natacha-polony-2012",
+   "familles": [
+    {
+     "famille": "Créations",
+     "nombre": 1
+    },
+    {
+     "famille": "Modifications diverses",
+     "nombre": 1
+    }
+   ],
+   "annees": [
+    "2013",
+    "2023"
+   ],
+   "personnes": 2
+  },
+  {
+   "page": "elvita",
+   "familles": [],
+   "annees": [
+    "",
+    ""
+   ],
+   "commune": "PARIS",
+   "personnes_morales": [],
+   "finances": [],
+   "marches": {
+    "gagnes": null,
+    "passes": null
+   },
+   "aides": null,
+   "annonces": []
+  },
+  {
+   "page": "riner-estate",
+   "familles": [
+    {
+     "famille": "Dépôts des comptes",
+     "nombre": 8
+    },
+    {
+     "famille": "Créations",
+     "nombre": 1
+    },
+    {
+     "famille": "Immatriculations",
+     "nombre": 1
+    },
+    {
+     "famille": "Procédures collectives",
+     "nombre": 1
+    }
+   ],
+   "annees": [
+    "2014",
+    "2026"
+   ],
+   "commune": "LEVALLOIS-PERRET",
+   "personnes_morales": [],
+   "finances": [],
+   "marches": {
+    "gagnes": null,
+    "passes": null
+   },
+   "aides": null,
+   "annonces": [
+    {
+     "date": "2026-09-11",
+     "famille": "Procédures collectives",
+     "objet": "Jugement d'ouverture de liquidation judiciaire",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:A202601743360"
+    },
+    {
+     "date": "2025-12-02",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2024",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C202502315090"
+    },
+    {
+     "date": "2025-02-27",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2023",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C2025004111423"
+    },
+    {
+     "date": "2025-02-20",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2022",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C202500364606"
+    },
+    {
+     "date": "2022-12-23",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2021",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C202202494531"
+    },
+    {
+     "date": "2022-02-20",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2020",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C202200363805"
+    },
+    {
+     "date": "2021-07-02",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2019",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C2021012810172"
+    },
+    {
+     "date": "2018-11-06",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2017",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C201802069689"
+    },
+    {
+     "date": "2017-03-11",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2015",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C201700219221"
+    },
+    {
+     "date": "2017-03-09",
+     "famille": "Immatriculations",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:A201700481906"
+    },
+    {
+     "date": "2014-08-08",
+     "famille": "Créations",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:A20140151994"
+    }
+   ]
+  },
+  {
+   "page": "we-make-it",
+   "familles": [
+    {
+     "famille": "Dépôts des comptes",
+     "nombre": 7
+    },
+    {
+     "famille": "Immatriculations",
+     "nombre": 1
+    }
+   ],
+   "annees": [
+    "2017",
+    "2025"
+   ],
+   "commune": "LEVALLOIS-PERRET",
+   "personnes_morales": [],
+   "finances": [
+    {
+     "annee": "2016",
+     "ca": 0,
+     "resultat_net": 0
+    }
+   ],
+   "marches": {
+    "gagnes": null,
+    "passes": null
+   },
+   "aides": null,
+   "annonces": [
+    {
+     "date": "2025-02-25",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2023",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C2025003913361"
+    },
+    {
+     "date": "2025-02-25",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2022",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C2025003913360"
+    },
+    {
+     "date": "2022-12-04",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2021",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C202202358151"
+    },
+    {
+     "date": "2022-03-02",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2020",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C202200433733"
+    },
+    {
+     "date": "2021-07-09",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2019",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C202101336241"
+    },
+    {
+     "date": "2019-03-06",
+     "famille": "Immatriculations",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:A201900462126"
+    },
+    {
+     "date": "2018-06-03",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2017",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C201800993763"
+    },
+    {
+     "date": "2017-06-03",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2016",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C201700466393"
+    }
+   ]
+  },
+  {
+   "page": "societe-civile-teddy-riner-2011",
+   "familles": [
+    {
+     "famille": "Modifications diverses",
+     "nombre": 3
+    },
+    {
+     "famille": "Créations",
+     "nombre": 1
+    },
+    {
+     "famille": "Immatriculations",
+     "nombre": 1
+    }
+   ],
+   "annees": [
+    "2011",
+    "2026"
+   ],
+   "personnes": 3
+  },
+  {
+   "page": "societe-civile-teddy-riner-2016",
+   "familles": [
+    {
+     "famille": "Créations",
+     "nombre": 1
+    },
+    {
+     "famille": "Immatriculations",
+     "nombre": 1
+    }
+   ],
+   "annees": [
+    "2016",
+    "2016"
+   ],
+   "personnes": 3
+  },
+  {
+   "page": "societe-civile-teddy-riner-2022-1",
+   "familles": [],
+   "annees": [
+    "",
+    ""
+   ],
+   "personnes": 2
+  },
+  {
+   "page": "societe-civile-teddy-riner-2022-2",
+   "familles": [
+    {
+     "famille": "Modifications diverses",
+     "nombre": 1
+    }
+   ],
+   "annees": [
+    "2023",
+    "2023"
+   ],
+   "personnes": 2
+  },
+  {
+   "page": "societe-civile-teddy-riner-2024",
+   "familles": [
+    {
+     "famille": "Créations",
+     "nombre": 1
+    }
+   ],
+   "annees": [
+    "2024",
+    "2024"
+   ],
+   "personnes": 5
+  },
+  {
+   "page": "sasp-saint-quentin-basket-ball",
+   "familles": [
+    {
+     "famille": "Modifications diverses",
+     "nombre": 26
+    },
+    {
+     "famille": "Dépôts des comptes",
+     "nombre": 18
+    }
+   ],
+   "annees": [
+    "2008",
+    "2026"
+   ],
+   "commune": "SAINT-QUENTIN",
+   "personnes_morales": [],
+   "finances": [
+    {
+     "annee": "2024",
+     "ca": 3090036,
+     "resultat_net": -49699
+    }
+   ],
+   "marches": {
+    "gagnes": {
+     "nombre": 4,
+     "total": 445200,
+     "exemples": [
+      {
+       "date": "2025-12-01",
+       "objet": "CONTRAT D’IMAGES SQBB BASKET-BALL SAISON 2025-2026",
+       "montant": 148400,
+       "partie": "REGION HAUTS-DE-FRANCE"
+      },
+      {
+       "date": "2025-02-11",
+       "objet": "CONTRAT D’IMAGES SQBB BASKET-BALL SAISON 2024-2025",
+       "montant": 148400,
+       "partie": "REGION HAUTS-DE-FRANCE"
+      },
+      {
+       "date": "2024-06-07",
+       "objet": "CONTRAT D IMAGE SAINT-QUENTIN BASKET SAISON 2023-2024",
+       "montant": 74200,
+       "partie": "REGION HAUTS-DE-FRANCE"
+      },
+      {
+       "date": "2023-12-19",
+       "objet": "CONTRAT D IMAGE SAINT-QUENTIN BASKET SAISON 2023-2024",
+       "montant": 74200,
+       "partie": "REGION HAUTS-DE-FRANCE"
+      }
+     ]
+    },
+    "passes": null
+   },
+   "aides": null,
+   "annonces": [
+    {
+     "date": "2026-07-16",
+     "famille": "Modifications diverses",
+     "objet": "Modification survenue sur l'administration.",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202601338"
+    },
+    {
+     "date": "2025-12-21",
+     "famille": "Modifications diverses",
+     "objet": "Modification survenue sur l'administration.",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B2025024511"
+    },
+    {
+     "date": "2025-12-09",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 30/06/2025",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C202502364"
+    },
+    {
+     "date": "2025-09-07",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B2025017115"
+    },
+    {
+     "date": "2024-12-02",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 30/06/2024",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C2024023375"
+    },
+    {
+     "date": "2023-12-10",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B2023023868"
+    },
+    {
+     "date": "2023-11-28",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 30/06/2023",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C2023022951"
+    },
+    {
+     "date": "2022-12-06",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 30/06/2022",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C2022023661"
+    },
+    {
+     "date": "2022-02-22",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B2022003730"
+    },
+    {
+     "date": "2022-01-19",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B2022001333"
+    },
+    {
+     "date": "2021-12-16",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 30/06/2021",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C2021024477"
+    },
+    {
+     "date": "2020-12-08",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 30/06/2020",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C2020023861"
+    },
+    {
+     "date": "2019-12-27",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B2019024925"
+    },
+    {
+     "date": "2019-12-15",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 30/06/2019",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C2019024157"
+    },
+    {
+     "date": "2019-01-09",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 30/06/2018",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C2019000647"
+    },
+    {
+     "date": "2018-07-27",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B2018014110"
+    },
+    {
+     "date": "2018-01-23",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 30/06/2017",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C2018001115"
+    },
+    {
+     "date": "2018-01-07",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201800043"
+    },
+    {
+     "date": "2018-01-07",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201800044"
+    },
+    {
+     "date": "2016-12-28",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 30/06/2016",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C2016013724"
+    },
+    {
+     "date": "2016-01-29",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 30/06/2015",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C20160011261"
+    },
+    {
+     "date": "2015-09-04",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201501698"
+    },
+    {
+     "date": "2015-05-28",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201501004"
+    },
+    {
+     "date": "2015-03-06",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201500466"
+    },
+    {
+     "date": "2015-02-09",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 30/06/2014",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C20150012230"
+    },
+    {
+     "date": "2014-10-10",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201401956"
+    },
+    {
+     "date": "2014-01-14",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 30/06/2013",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C20140002220"
+    },
+    {
+     "date": "2014-01-03",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B2014000241"
+    },
+    {
+     "date": "2013-01-03",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 30/06/2012",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C20130002248"
+    },
+    {
+     "date": "2012-11-23",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201202273"
+    },
+    {
+     "date": "2012-11-09",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B2012021711"
+    },
+    {
+     "date": "2012-07-24",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201201417"
+    },
+    {
+     "date": "2012-02-06",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 30/06/2011",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C20120009201"
+    },
+    {
+     "date": "2011-01-10",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 30/06/2010",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C2011000255"
+    },
+    {
+     "date": "2010-02-22",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 30/06/2009",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C20100012149"
+    },
+    {
+     "date": "2009-10-01",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B2009018912"
+    },
+    {
+     "date": "2009-01-15",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 30/06/2008",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C20090005175"
+    },
+    {
+     "date": "2009-01-06",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B2009000318"
+    },
+    {
+     "date": "2008-07-13",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B2008012320"
+    },
+    {
+     "date": "2008-07-13",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B2008012319"
+    },
+    {
+     "date": "2008-07-13",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B2008012317"
+    },
+    {
+     "date": "2008-07-13",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B2008012318"
+    },
+    {
+     "date": "2008-02-29",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B2008003772"
+    },
+    {
+     "date": "2008-02-22",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B2008003276"
+    }
+   ]
+  },
+  {
+   "page": "societe-civile-xavier-bertrand",
+   "familles": [
+    {
+     "famille": "Modifications diverses",
+     "nombre": 2
+    }
+   ],
+   "annees": [
+    "2016",
+    "2020"
+   ],
+   "personnes": 33
+  },
+  {
+   "page": "batixia",
+   "familles": [
+    {
+     "famille": "Modifications diverses",
+     "nombre": 41
+    },
+    {
+     "famille": "Dépôts des comptes",
+     "nombre": 19
+    }
+   ],
+   "annees": [
+    "2008",
+    "2026"
+   ],
+   "commune": "MARCQ-EN-BARŒUL",
+   "personnes_morales": [
+    "CAISSE DES DEPOTS ET CONSIGNATIONS",
+    "CAISSE REGIONALE DE CREDIT AGRICOLE MUTUEL NORD DE FRANCE",
+    "HAUTS DE FRANCE DEVELOPPEMENT"
+   ],
+   "finances": [
+    {
+     "annee": "2024",
+     "ca": 528632,
+     "resultat_net": 247872
+    }
+   ],
+   "marches": {
+    "gagnes": null,
+    "passes": null
+   },
+   "aides": null,
+   "annonces": [
+    {
+     "date": "2026-09-03",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2025",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C202601687930"
+    },
+    {
+     "date": "2026-08-21",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B20260159718"
+    },
+    {
+     "date": "2026-03-11",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B20260048759"
+    },
+    {
+     "date": "2025-11-06",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B20250214309"
+    },
+    {
+     "date": "2025-10-03",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2024",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C202501902161"
+    },
+    {
+     "date": "2024-09-05",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2023",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C202401728000"
+    },
+    {
+     "date": "2024-02-09",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202400281994"
+    },
+    {
+     "date": "2023-09-28",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2022",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C202301877891"
+    },
+    {
+     "date": "2022-09-08",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202201742046"
+    },
+    {
+     "date": "2022-06-16",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2021",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C202201162340"
+    },
+    {
+     "date": "2022-05-29",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202201041199"
+    },
+    {
+     "date": "2022-05-29",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202201041198"
+    },
+    {
+     "date": "2022-04-08",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202200702777"
+    },
+    {
+     "date": "2022-02-03",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202200243871"
+    },
+    {
+     "date": "2021-12-30",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202102541910"
+    },
+    {
+     "date": "2021-08-03",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2020",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C202101494069"
+    },
+    {
+     "date": "2021-07-16",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202101372160"
+    },
+    {
+     "date": "2021-04-13",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202100721444"
+    },
+    {
+     "date": "2021-04-13",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202100721443"
+    },
+    {
+     "date": "2020-10-15",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202002011235"
+    },
+    {
+     "date": "2020-08-16",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2019",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C202001582450"
+    },
+    {
+     "date": "2019-08-30",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B20190167547"
+    },
+    {
+     "date": "2019-08-23",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2018",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C201901622800"
+    },
+    {
+     "date": "2019-07-24",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B20190141305"
+    },
+    {
+     "date": "2019-07-24",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B20190141304"
+    },
+    {
+     "date": "2019-07-23",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B20190140479"
+    },
+    {
+     "date": "2019-07-23",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B20190140478"
+    },
+    {
+     "date": "2018-08-23",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2017",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C201801544251"
+    },
+    {
+     "date": "2018-06-17",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B20180114987"
+    },
+    {
+     "date": "2018-02-02",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B20180023899"
+    },
+    {
+     "date": "2018-02-02",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B20180023900"
+    },
+    {
+     "date": "2018-02-02",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B20180023901"
+    },
+    {
+     "date": "2017-08-03",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2016",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C201700704099"
+    },
+    {
+     "date": "2016-09-06",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2015",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C201600944043"
+    },
+    {
+     "date": "2015-08-31",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2014",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C201500866333"
+    },
+    {
+     "date": "2014-09-23",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B20140182792"
+    },
+    {
+     "date": "2014-07-30",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2013",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C201400458442"
+    },
+    {
+     "date": "2014-03-19",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201400551873"
+    },
+    {
+     "date": "2013-09-03",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2012",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C201300634974"
+    },
+    {
+     "date": "2013-07-31",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201301461513"
+    },
+    {
+     "date": "2012-12-21",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B20120247760"
+    },
+    {
+     "date": "2012-09-28",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B20120188629"
+    },
+    {
+     "date": "2012-09-17",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2011",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C201200678814"
+    },
+    {
+     "date": "2012-02-14",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201200311706"
+    },
+    {
+     "date": "2012-02-14",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201200311705"
+    },
+    {
+     "date": "2011-09-04",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B20110171802"
+    },
+    {
+     "date": "2011-08-29",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2010",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C201100507881"
+    },
+    {
+     "date": "2011-01-18",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201100121152"
+    },
+    {
+     "date": "2011-01-18",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201100121151"
+    },
+    {
+     "date": "2010-10-22",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B20100206817"
+    },
+    {
+     "date": "2010-09-21",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2009",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C201000667403"
+    },
+    {
+     "date": "2010-02-25",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201000391648"
+    },
+    {
+     "date": "2010-01-12",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B20100007737"
+    },
+    {
+     "date": "2009-10-01",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B200901891618"
+    },
+    {
+     "date": "2009-10-01",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B200901891615"
+    },
+    {
+     "date": "2009-10-01",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B200901891616"
+    },
+    {
+     "date": "2009-10-01",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B200901891617"
+    },
+    {
+     "date": "2009-07-30",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2008",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C200900476621"
+    },
+    {
+     "date": "2008-12-18",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2007",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C200801075587"
+    },
+    {
+     "date": "2008-06-20",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B200801071710"
+    }
+   ]
+  },
+  {
+   "page": "habitat-saint-quentinois",
+   "familles": [
+    {
+     "famille": "Modifications diverses",
+     "nombre": 18
+    },
+    {
+     "famille": "Radiations",
+     "nombre": 1
+    }
+   ],
+   "annees": [
+    "2009",
+    "2020"
+   ],
+   "commune": "SAINT-QUENTIN",
+   "personnes_morales": [],
+   "finances": [],
+   "marches": {
+    "gagnes": null,
+    "passes": null
+   },
+   "aides": null,
+   "annonces": [
+    {
+     "date": "2020-01-29",
+     "famille": "Radiations",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202000206"
+    },
+    {
+     "date": "2019-02-21",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B2019003736"
+    },
+    {
+     "date": "2017-07-28",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201701437"
+    },
+    {
+     "date": "2017-07-28",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201701434"
+    },
+    {
+     "date": "2017-07-28",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201701433"
+    },
+    {
+     "date": "2016-06-29",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201601273"
+    },
+    {
+     "date": "2016-06-29",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201601274"
+    },
+    {
+     "date": "2015-02-24",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B2015003889"
+    },
+    {
+     "date": "2014-11-27",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B2014022817"
+    },
+    {
+     "date": "2014-11-27",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B2014022818"
+    },
+    {
+     "date": "2013-07-28",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201301446"
+    },
+    {
+     "date": "2013-07-28",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201301445"
+    },
+    {
+     "date": "2012-04-12",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201200724"
+    },
+    {
+     "date": "2012-04-12",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201200725"
+    },
+    {
+     "date": "2012-01-31",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B20120021104"
+    },
+    {
+     "date": "2011-07-26",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B201101436"
+    },
+    {
+     "date": "2011-04-21",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B2011007914"
+    },
+    {
+     "date": "2010-10-22",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B2010020613"
+    },
+    {
+     "date": "2009-01-06",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B2009000317"
+    }
+   ]
+  },
+  {
+   "page": "hauts-de-france-amenagement",
+   "familles": [
+    {
+     "famille": "Modifications diverses",
+     "nombre": 3
+    },
+    {
+     "famille": "Dépôts des comptes",
+     "nombre": 2
+    },
+    {
+     "famille": "Créations",
+     "nombre": 1
+    }
+   ],
+   "annees": [
+    "2023",
+    "2026"
+   ],
+   "commune": "MARCQ-EN-BARŒUL",
+   "personnes_morales": [
+    "COMMUNAUTE D AGGLOMERATION GRAND CALAIS TERRES & MERS",
+    "Communauté de Commune PEVELE-CAREMBAULT",
+    "REGION HAUTS DE FRANCE"
+   ],
+   "finances": [
+    {
+     "annee": "2024",
+     "ca": 322,
+     "resultat_net": -260471
+    }
+   ],
+   "marches": {
+    "gagnes": null,
+    "passes": null
+   },
+   "aides": null,
+   "annonces": [
+    {
+     "date": "2026-11-06",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2025",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C202602142239"
+    },
+    {
+     "date": "2026-02-24",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202600373588"
+    },
+    {
+     "date": "2026-01-15",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2024",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C202600093982"
+    },
+    {
+     "date": "2025-10-31",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202502102609"
+    },
+    {
+     "date": "2025-10-02",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202501891458"
+    },
+    {
+     "date": "2023-12-07",
+     "famille": "Créations",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:A20230236809"
+    }
+   ]
+  },
+  {
+   "page": "hauts-de-france-developpement",
+   "familles": [
+    {
+     "famille": "Modifications diverses",
+     "nombre": 3
+    },
+    {
+     "famille": "Dépôts des comptes",
+     "nombre": 2
+    },
+    {
+     "famille": "Créations",
+     "nombre": 1
+    }
+   ],
+   "annees": [
+    "2023",
+    "2026"
+   ],
+   "commune": "MARCQ-EN-BARŒUL",
+   "personnes_morales": [
+    "CAISSE DES DEPOTS ET CONSIGNATIONS BANQUE DES TERRITOIRES",
+    "COMMUNAUTE D AGGLOMERATION GRAND CALAIS TERRES & MERS",
+    "REGION HAUTS DE FRANCE"
+   ],
+   "finances": [
+    {
+     "annee": "2024",
+     "ca": 0,
+     "resultat_net": -63613
+    }
+   ],
+   "marches": {
+    "gagnes": null,
+    "passes": null
+   },
+   "aides": null,
+   "annonces": [
+    {
+     "date": "2026-08-13",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2025",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C2026015312975"
+    },
+    {
+     "date": "2026-02-22",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202600361979"
+    },
+    {
+     "date": "2026-01-15",
+     "famille": "Dépôts des comptes",
+     "objet": "Comptes annuels et rapports, exercice clos le 31/12/2024",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:C202600093983"
+    },
+    {
+     "date": "2025-11-02",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202502112353"
+    },
+    {
+     "date": "2025-10-02",
+     "famille": "Modifications diverses",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:B202501891459"
+    },
+    {
+     "date": "2023-12-10",
+     "famille": "Créations",
+     "objet": "",
+     "url": "https://www.bodacc.fr/pages/annonces-commerciales-detail/?q.id=id:A202302381030"
+    }
+   ]
+  }
+ ]
+}

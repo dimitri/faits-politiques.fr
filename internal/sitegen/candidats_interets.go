@@ -274,10 +274,11 @@ type SocietesCandidat struct {
 type SocieteCandidat struct {
 	SIREN, Nom, Activite, Role, Creation string
 	Cessee                               bool
+	Page                                 string // /entreprise/<page>/
 }
 
 func loadSocietesCandidats(path string) (map[string]*SocietesCandidat, error) {
-	recs, err := lireCSVCommente(path, 8)
+	recs, err := lireCSVCommente(path, 9)
 	if err != nil {
 		return nil, err
 	}
@@ -290,7 +291,10 @@ func loadSocietesCandidats(path string) (map[string]*SocietesCandidat, error) {
 			out[slug] = s
 		}
 		l := SocieteCandidat{SIREN: rec[2], Nom: rec[3], Activite: rec[4], Role: rec[5],
-			Creation: rec[6], Cessee: rec[7] == "cessée"}
+			Creation: rec[6], Cessee: rec[7] == "cessée", Page: rec[8]}
+		if l.Page == "" {
+			return nil, fmt.Errorf("%s : page manquante pour %s", path, slug)
+		}
 		if rec[7] != "active" && rec[7] != "cessée" {
 			return nil, fmt.Errorf("%s : état %q pour %s", path, rec[7], slug)
 		}
