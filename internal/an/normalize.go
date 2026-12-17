@@ -615,15 +615,28 @@ func normalizeMandates(ctx context.Context, pool *pgxpool.Pool,
 	personByUID, orgByUID map[string]int64, labels map[string]string) (int, error) {
 
 	rows, err := pool.Query(ctx,
-		`WITH acteurs AS (
-		   SELECT DISTINCT ON (natural_key) payload FROM raw.record
-		    WHERE record_type = 'an.acteur'
-		    ORDER BY natural_key, extracted_at DESC, id DESC
+		// L'Assemblée publie une archive « historique » par législature, et
+		// celle d'une législature close est figée : elle laisse ouverts les
+		// mandats en cours au jour de sa dissolution. La version d'un acteur
+		// est donc celle de l'archive de la législature la plus récente qui le
+		// contient, et seulement ensuite la dernière extraite.
+		`WITH legislatures AS (
+		   SELECT document_id,
+		          max(substring(url FROM '/repository/([0-9]+)/')::int) AS numero
+		     FROM raw.retrieval
+		    WHERE url LIKE '%assemblee-nationale.fr%/repository/%/amo/%'
+		    GROUP BY document_id
+		 ), acteurs AS (
+		   SELECT DISTINCT ON (r.natural_key) r.payload
+		     FROM raw.record r LEFT JOIN legislatures l USING (document_id)
+		    WHERE r.record_type = 'an.acteur'
+		    ORDER BY r.natural_key, l.numero DESC NULLS LAST, r.extracted_at DESC, r.id DESC
 		 )
 		 SELECT payload FROM (
-		   SELECT DISTINCT ON (natural_key) payload FROM raw.record
-		    WHERE record_type = 'an.mandat'
-		    ORDER BY natural_key, extracted_at DESC, id DESC
+		   SELECT DISTINCT ON (r.natural_key) r.payload
+		     FROM raw.record r LEFT JOIN legislatures l USING (document_id)
+		    WHERE r.record_type = 'an.mandat'
+		    ORDER BY r.natural_key, l.numero DESC NULLS LAST, r.extracted_at DESC, r.id DESC
 		 ) autonomes
 		 UNION ALL
 		 -- Cinq acteurs n'ont qu'un mandat, et le JSON le sérialise alors comme
