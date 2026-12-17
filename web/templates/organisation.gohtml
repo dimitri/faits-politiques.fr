@@ -17,7 +17,48 @@ reproduire ici serait une contrefaçon.</p>{{end}}
 {{range $i, $c := .O.Candidates}}{{if $i}}, {{end}}<a href="{{$.Root}}/candidat/{{$c.Slug}}/">{{$c.FirstName}} {{$c.Name}}</a>{{end}}.</p>
 {{end}}
 
-<h2>Comptes déposés à la CNCCFP</h2>
+{{with .M}}
+{{if .Chambres}}
+<div class="angles" style="margin-top:1.4rem">
+{{range .Chambres}}  <div class="angle"><div class="t">{{.Titre}}</div>
+    <div class="v">{{len .Elus}}</div><div class="d"><a href="#{{.Ancre}}">{{.Court}}{{if gt (len .Elus) 1}}s{{end}} en poste</a></div></div>
+{{end}}</div>
+{{end}}
+{{if .Direction}}
+<h2 id="direction">Qui le dirige</h2>
+<div class="scroll"><table class="pile">
+<thead><tr><th>Nom</th><th>Fonction</th><th>Source</th></tr></thead>
+<tbody>{{range .Direction}}<tr>
+  <td data-l="Nom">{{if .Lien}}<a href="{{$.Root}}/{{.Lien}}"><b>{{.Nom}}</b></a>{{else}}<b>{{.Nom}}</b>{{end}}</td>
+  <td data-l="Fonction">{{.Fonction}}</td>
+  <td class="small" data-l="Source"><a href="{{.SourceURL}}" target="_blank" rel="noopener">voir</a></td>
+</tr>{{end}}</tbody></table></div>
+<p class="small muted">Relevé le 17 décembre 2026.</p>
+{{end}}
+{{if .Chambres}}
+<h2 id="elus">Ses élus au Parlement</h2>
+<p class="small muted">Aucun registre ne dit qui est membre d'un parti. Chaque liste applique donc une règle, écrite au-dessus d'elle.
+Les autres mandats en cours viennent de l'Assemblée, du Sénat et du répertoire national des élus.</p>
+{{range .Chambres}}
+<details class="plus" id="{{.Ancre}}"{{if le (len .Elus) 40}} open{{end}}>
+  <summary>{{.Titre}} ({{len .Elus}})</summary>
+  <div class="dedans">
+  <p class="small muted" style="margin:0">{{.Regle}}</p>
+  <div class="scroll"><table class="pile">
+  <thead><tr><th>Nom</th>{{if ne .Ancre "eurodeputes"}}<th>Élu{{if eq .Ancre "deputes"}} dans{{else}} en{{end}}</th><th>Commission</th>{{end}}<th>Autres mandats en cours</th></tr></thead>
+  <tbody>{{$a := .Ancre}}{{range .Elus}}<tr>
+    <td data-l="Nom">{{if .Lien}}<a href="{{$.Root}}/{{.Lien}}"><b>{{.Nom}}</b></a>{{else}}<b>{{.Nom}}</b>{{end}}{{if .Role}}<br><span class="small muted">{{.Role}}</span>{{end}}</td>
+    {{if ne $a "eurodeputes"}}<td class="small" data-l="Élu">{{if .Lieu}}{{.Lieu}}{{else}}<span class="z">—</span>{{end}}</td>
+    <td class="small" data-l="Commission">{{if .Commission}}{{.Commission}}{{else}}<span class="z">—</span>{{end}}</td>{{end}}
+    <td class="small" data-l="Autres mandats">{{range $i, $m := .Autres}}{{if $i}}<br>{{end}}{{$m}}{{else}}<span class="z">—</span>{{end}}</td>
+  </tr>{{end}}</tbody></table></div>
+  </div>
+</details>
+{{end}}
+{{end}}
+{{end}}
+
+<h2 style="margin-top:2.2rem">Comptes déposés à la CNCCFP</h2>
 {{if .O.FiscalYears}}
 <p class="small muted">Comptes d'ensemble déposés au titre de la loi du 11 mars 1988 sur la
 transparence financière de la vie politique. Identifiant CNCCFP&nbsp;: <code>{{.O.CodeCNCCFP}}</code>.

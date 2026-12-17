@@ -983,6 +983,10 @@ func buildProfilePages(ctx context.Context, e *environment, d pipeline.Results) 
 	if err := buildEntreprisesCandidats(e, id.Candidates, societes); err != nil {
 		return err
 	}
+	membres, err := loadMembresPartis(ctx, e.pool, e.dataDir, id.Orgs, id.Persons, id.Candidates)
+	if err != nil {
+		return err
+	}
 	e27 := dep[*Stats2027](d, "election2027")
 	premises := dep[map[string]*ReconciliationRNE](d, "mandats-locaux")
 	sponsors := dep[*SponsorshipsMayors](d, "parrainages-maires")
@@ -1023,7 +1027,8 @@ func buildProfilePages(ctx context.Context, e *environment, d pipeline.Results) 
 			Interets       *DeclarationCandidat
 			Societes       *SocietesCandidat
 			Parcours       *ParcoursCandidat
-		}{l, p, byCand[p.Slug], nil, nil, "", e.layout.Cov.Elections, nil, nil, nil, nil, nil}
+			Elu            *FicheElu
+		}{l, p, byCand[p.Slug], nil, nil, "", e.layout.Cov.Elections, nil, nil, nil, nil, nil, membres.ParPersonne[p.Slug]}
 		if c := byCand[p.Slug]; c != nil {
 			data.Local, data.K = premises[c.Slug], per2027[c.Slug]
 			data.Ministere = nuances[c.Slug]
@@ -1069,7 +1074,8 @@ func buildProfilePages(ctx context.Context, e *environment, d pipeline.Results) 
 			Interets       *DeclarationCandidat
 			Societes       *SocietesCandidat
 			Parcours       *ParcoursCandidat
-		}{l, p, c, premises[c.Slug], k, defs, e.layout.Cov.Elections, sponsors.Candidate[c.Slug], nuances[c.Slug], interets[c.Slug], societes[c.Slug], parcours[c.Slug]}
+			Elu            *FicheElu
+		}{l, p, c, premises[c.Slug], k, defs, e.layout.Cov.Elections, sponsors.Candidate[c.Slug], nuances[c.Slug], interets[c.Slug], societes[c.Slug], parcours[c.Slug], membres.ParPersonne[p.Slug]}
 		if err := e.writeSection("fiches", tp, filepath.Join(e.out, "candidat", c.Slug, "index.html"), data); err != nil {
 			return err
 		}
@@ -1083,7 +1089,8 @@ func buildProfilePages(ctx context.Context, e *environment, d pipeline.Results) 
 		if err := e.writeSection("fiches", to, filepath.Join(e.out, "organisation", o.Slug, "index.html"), struct {
 			Layout
 			O *Organization
-		}{l, o}); err != nil {
+			M *MembresParti
+		}{l, o, membres.ParParti[o.Slug]}); err != nil {
 			return err
 		}
 	}

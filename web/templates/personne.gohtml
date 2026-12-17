@@ -31,6 +31,32 @@ consultée le {{.Cand.SourceConsulted}}.</span></p>
 {{if .Cand.Justice}}<p class="small"><strong>Décisions de justice&nbsp;:</strong> ce dossier en recense au moins une, avec son stade et sa source —
 <a href="{{.Root}}/sujets/candidats-justice/">Les candidats et la justice</a>. L'absence de ce lien sur une autre fiche ne veut pas dire qu'il n'y en a pas&nbsp;: la liste est partielle.</p>{{end}}{{end}}
 
+{{if not .Cand}}{{with .Elu}}
+<h2 style="margin-top:2.2rem">Aujourd'hui</h2>
+<div class="angles">
+  <div class="angle{{if not .Mandats}} vide{{end}}"><div class="t">Mandats en cours</div>
+    {{if .Mandats}}{{range .Mandats}}<div class="d" style="color:var(--encre)">{{.}}</div>{{end}}
+    {{else}}<div class="v">aucun dans les sources de ce site</div>{{end}}</div>
+  <div class="angle{{if not (or .Partis .Dirige)}} vide{{end}}"><div class="t">Parti</div>
+    {{range .Dirige}}<div class="d" style="color:var(--encre)"><a href="{{$.Root}}/organisation/{{.Slug}}/">{{.Label}}</a>&nbsp;: {{.Titre}} (<a href="{{.SourceURL}}" target="_blank" rel="noopener">source</a>)</div>{{end}}
+    {{range .Partis}}<div class="d" style="color:var(--encre)">Élus du parti&nbsp;: <a href="{{$.Root}}/organisation/{{.Slug}}/">{{.Label}}</a></div>
+    <div class="d">{{.Titre}}</div>{{end}}
+    {{if not (or .Partis .Dirige)}}<div class="v">aucun rattachement retenu</div>{{end}}</div>
+  <div class="angle{{if not $.P.HasVotes}} vide{{end}}"><div class="t">Votes au Parlement</div>
+    {{if $.P.HasVotes}}<div class="v">{{nb $.P.Expressed}}</div><div class="d">positions exprimées, détaillées plus bas</div>
+    {{else}}<div class="v">aucun vote nominatif sur ce site</div>{{end}}</div>
+  <div class="angle{{if not .Interets}} vide{{end}}"><div class="t">Intérêts déclarés</div>
+    {{if .Interets}}<div class="v">{{nb .NbInterets}}</div><div class="d">éléments dans sa dernière <a href="#interets">déclaration à la HATVP</a></div>
+    {{else}}<div class="v">aucune déclaration rattachée</div>{{end}}</div>
+</div>
+{{if .Profession}}
+<h2 id="parcours" style="margin-top:2.2rem">Parcours</h2>
+<p><strong>Profession déclarée.</strong> {{.Profession}}</p>
+<p class="small muted">Telle que la publie l'assemblée où la personne siège ou a siégé. Ses mandats, ses fonctions ministérielles et ses appartenances sont détaillés plus bas.</p>
+{{end}}
+{{with .Interets}}{{template "hatvp" .}}{{end}}
+{{end}}{{end}}
+
 {{with .Parcours}}
 <h2 id="parcours" style="margin-top:2.2rem">Formation et parcours</h2>
 <p><strong>Formation.</strong> {{.Formation}}</p>
@@ -98,36 +124,7 @@ consultée le {{.Cand.SourceConsulted}}.</span></p>
 </tr>{{end}}</tbody></table></div>
 {{end}}
 
-{{with .Interets}}
-<h2 id="interets">Ce qui est déclaré à la HATVP</h2>
-<p>Dernière déclaration d'intérêts publiée, déposée le {{.Depot}}{{if .Autres}}, après {{.Autres}} autre{{if gt .Autres 1}}s{{end}}{{end}}.</p>
-{{if .Parts}}
-<h3>Parts et actions détenues</h3>
-<div class="scroll"><table class="pile">
-<thead><tr><th>Société</th><th>Parts</th><th>Part du capital</th><th>Valeur déclarée</th></tr></thead>
-<tbody>{{range .Parts}}<tr>
-  <td data-l="Société"><b>{{if .Societe}}{{.Societe}}{{else}}non publiée{{end}}</b>{{if .Commentaire}}<br><span class="small muted">{{.Commentaire}}</span>{{end}}</td>
-  <td data-l="Parts">{{if .Parts}}{{.Parts}}{{else}}<span class="z">—</span>{{end}}</td>
-  <td data-l="Part du capital">{{if .Capital}}{{.Capital}}{{else}}<span class="z">—</span>{{end}}</td>
-  <td data-l="Valeur déclarée">{{if .Valeur}}{{.Valeur}}{{else}}<span class="z">—</span>{{end}}</td>
-</tr>{{end}}</tbody></table></div>
-{{end}}
-{{range .Blocs}}
-<details class="plus"{{if le (len .Elements) 6}} open{{end}}>
-  <summary>{{.Titre}} ({{len .Elements}})</summary>
-  <div class="dedans"><div class="scroll"><table class="pile">
-  <thead><tr><th>Quoi</th><th>Période</th><th>Rémunération déclarée</th></tr></thead>
-  <tbody>{{range .Elements}}<tr>
-    <td data-l="Quoi">{{if .Ou}}<b>{{.Ou}}</b>{{if .Quoi}}<br>{{.Quoi}}{{end}}{{else}}<b>{{.Quoi}}</b>{{end}}{{if .Commentaire}}<br><span class="small muted">{{.Commentaire}}</span>{{end}}</td>
-    <td class="small" data-l="Période">{{if .Periode}}{{.Periode}}{{else}}<span class="z">—</span>{{end}}</td>
-    <td class="small" data-l="Rémunération">{{if .SansRevenu}}aucune{{else if .Revenus}}{{range $i, $r := .Revenus}}{{if $i}}<br>{{end}}{{$r}}{{end}}{{else}}<span class="z">—</span>{{end}}</td>
-  </tr>{{end}}</tbody></table></div></div>
-</details>
-{{end}}
-<p class="small muted">Ce sont les déclarations de l'intéressé, reproduites telles quelles, fautes de frappe comprises&nbsp;; les montants sont nets ou bruts
-selon la déclaration. L'activité du conjoint et les noms des collaborateurs parlementaires, publiés aussi, ne sont pas repris ici.
-Source&nbsp;: <a href="https://www.hatvp.fr/consulter-les-declarations/" target="_blank" rel="noopener">Haute Autorité pour la transparence de la vie publique</a>.</p>
-{{end}}
+{{with .Interets}}{{template "hatvp" .}}{{end}}
 
 {{with .Societes}}
 <h2 id="societes">Au registre des entreprises</h2>
@@ -405,4 +402,34 @@ parlementaire.</p>
     lieu à main levée et ne laissent aucune trace nominative.</p>
   </div>
 </details>
+{{end}}
+
+{{define "hatvp"}}<h2 id="interets">Ce qui est déclaré à la HATVP</h2>
+<p>Dernière déclaration d'intérêts publiée, déposée le {{.Depot}}{{if .Autres}}, après {{.Autres}} autre{{if gt .Autres 1}}s{{end}}{{end}}.</p>
+{{if .Parts}}
+<h3>Parts et actions détenues</h3>
+<div class="scroll"><table class="pile">
+<thead><tr><th>Société</th><th>Parts</th><th>Part du capital</th><th>Valeur déclarée</th></tr></thead>
+<tbody>{{range .Parts}}<tr>
+  <td data-l="Société"><b>{{if .Societe}}{{.Societe}}{{else}}non publiée{{end}}</b>{{if .Commentaire}}<br><span class="small muted">{{.Commentaire}}</span>{{end}}</td>
+  <td data-l="Parts">{{if .Parts}}{{.Parts}}{{else}}<span class="z">—</span>{{end}}</td>
+  <td data-l="Part du capital">{{if .Capital}}{{.Capital}}{{else}}<span class="z">—</span>{{end}}</td>
+  <td data-l="Valeur déclarée">{{if .Valeur}}{{.Valeur}}{{else}}<span class="z">—</span>{{end}}</td>
+</tr>{{end}}</tbody></table></div>
+{{end}}
+{{range .Blocs}}
+<details class="plus"{{if le (len .Elements) 6}} open{{end}}>
+  <summary>{{.Titre}} ({{len .Elements}})</summary>
+  <div class="dedans"><div class="scroll"><table class="pile">
+  <thead><tr><th>Quoi</th><th>Période</th><th>Rémunération déclarée</th></tr></thead>
+  <tbody>{{range .Elements}}<tr>
+    <td data-l="Quoi">{{if .Ou}}<b>{{.Ou}}</b>{{if .Quoi}}<br>{{.Quoi}}{{end}}{{else}}<b>{{.Quoi}}</b>{{end}}{{if .Commentaire}}<br><span class="small muted">{{.Commentaire}}</span>{{end}}</td>
+    <td class="small" data-l="Période">{{if .Periode}}{{.Periode}}{{else}}<span class="z">—</span>{{end}}</td>
+    <td class="small" data-l="Rémunération">{{if .SansRevenu}}aucune{{else if .Revenus}}{{range $i, $r := .Revenus}}{{if $i}}<br>{{end}}{{$r}}{{end}}{{else}}<span class="z">—</span>{{end}}</td>
+  </tr>{{end}}</tbody></table></div></div>
+</details>
+{{end}}
+<p class="small muted">Ce sont les déclarations de l'intéressé, reproduites telles quelles, fautes de frappe comprises&nbsp;; les montants sont nets ou bruts
+selon la déclaration. L'activité du conjoint et les noms des collaborateurs parlementaires, publiés aussi, ne sont pas repris ici.
+Source&nbsp;: <a href="https://www.hatvp.fr/consulter-les-declarations/" target="_blank" rel="noopener">Haute Autorité pour la transparence de la vie publique</a>.</p>
 {{end}}
