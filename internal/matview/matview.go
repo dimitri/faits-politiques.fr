@@ -474,6 +474,7 @@ type TableDirecte struct {
 // au pire un export CI trop large.
 var TablesDirectes = []TableDirecte{
 	{"core.scrutin", "lu par institution/date/slug/dossier_id dans huit fichiers, jamais agrégé — 38 042 lignes"},
+	{"core.legislature", "lu par scrutins.go (electionSelect) pour le numéro de législature affiché sur chaque scrutin — 5 lignes"},
 	{"core.macro_value", "lu par serie_code dans onze fichiers, jamais agrégé — 1 988 lignes"},
 	{"ref.macro_serie", "table de libellés pour macro_value — 61 lignes"},
 	{"core.organization", "table de référence (nom, slug, type) largement réutilisée, sans agrégation dominante — 5 650 lignes"},
