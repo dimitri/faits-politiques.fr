@@ -51,12 +51,20 @@ var kindFr = map[string]string{
 // a été déposé, par qui, et — via Promulgation — ce qu'il est devenu au
 // Journal officiel : trois faits, jamais un résumé du contenu rédigé ici.
 func loadDossiers(ctx context.Context, pool *pgxpool.Pool) (map[int64]*Dossier, error) {
+	return loadDossiersOnly(ctx, pool, 0)
+}
+
+// loadDossiersOnly loads a single file (only > 0), for the page rendered on
+// the fly: reading the 6,000 files to show one would cost more than the
+// rendering itself (live.go).
+func loadDossiersOnly(ctx context.Context, pool *pgxpool.Pool, only int64) (map[int64]*Dossier, error) {
 	dossiers := map[int64]*Dossier{} // indexé par core.dossier.id
 	rows, err := pool.Query(ctx, `
 		SELECT DISTINCT d.id, d.slug, d.titre,
 		       coalesce(d.titre_chemin,''), coalesce(d.senat_chemin,'')
 		FROM core.dossier d
-		WHERE EXISTS (SELECT 1 FROM core.scrutin s WHERE s.dossier_id = d.id)`)
+		WHERE EXISTS (SELECT 1 FROM core.scrutin s WHERE s.dossier_id = d.id)
+		  AND ($1::bigint = 0 OR d.id = $1)`, only)
 	if err != nil {
 		return nil, err
 	}
@@ -87,11 +95,19 @@ func loadDossiers(ctx context.Context, pool *pgxpool.Pool) (map[int64]*Dossier, 
 		       coalesce(to_char(t.date_depot,'DD/MM/YYYY'),'')
 		FROM core.texte t
 		WHERE t.dossier_id = ANY($1)
-		ORDER BY t.dossier_id, t.date_depot NULLS LAST`, keys(dossiers))
+		ORDER BY t.dossier_id, t.date_depot NULLS LAST, t.id`, keys(dossiers))
 	if err != nil {
 		return nil, err
 	}
-	textIdx := map[int64]*TextLine{}
+	// Position of a text in its file. A pointer to d.Texts[i] does not hold: the
+	// next append moves the array, and the authors and the "government" flag set
+	// afterwards on that pointer were lost (pages showed "see the initiative of
+	// the file" for a government bill).
+	type placeTexte struct {
+		d *Dossier
+		i int
+	}
+	textIdx := map[int64]placeTexte{}
 	for rows.Next() {
 		var did, tid int64
 		var t TextLine
@@ -103,7 +119,7 @@ func loadDossiers(ctx context.Context, pool *pgxpool.Pool) (map[int64]*Dossier, 
 				t.Kind = fr
 			}
 			d.Texts = append(d.Texts, t)
-			textIdx[tid] = &d.Texts[len(d.Texts)-1]
+			textIdx[tid] = placeTexte{d, len(d.Texts) - 1}
 		}
 	}
 	rows.Close()
@@ -163,10 +179,11 @@ func loadDossiers(ctx context.Context, pool *pgxpool.Pool) (map[int64]*Dossier, 
 		if err := rows.Scan(&tid, &role, &name); err != nil {
 			return nil, err
 		}
-		t, ok := textIdx[tid]
+		pl, ok := textIdx[tid]
 		if !ok || name == "" {
 			continue
 		}
+		t := &pl.d.Texts[pl.i]
 		if role == "GOUVERNEMENT" {
 			t.Government = true
 			continue
@@ -218,7 +235,7 @@ func keys(m map[int64]*Dossier) []int64 {
 	return out
 }
 
-func keysOf(m map[int64]*TextLine) []int64 {
+func keysOf[V any](m map[int64]V) []int64 {
 	out := make([]int64, 0, len(m))
 	for k := range m {
 		out = append(out, k)

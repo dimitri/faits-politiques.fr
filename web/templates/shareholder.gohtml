@@ -1,0 +1,37 @@
+{{define "content"}}
+{{$s := .S}}
+<p class="fil"><a href="{{.Root}}/">Accueil</a> › <span>Actionnaires</span> › <span>{{$s.Name}}</span></p>
+<span class="sur">Actionnaire{{if $s.Kind}} · {{$s.Kind}}{{end}}</span>
+<h1>{{$s.Name}}</h1>
+<p class="lede">Participations que {{$s.Name}} détient au capital de sociétés, telles que ces sociétés ou les registres publics les déclarent, avec la date et la source de chacune.</p>
+
+<h2>En bref</h2>
+<div class="scroll"><table class="pile"><tbody>
+{{if $s.Kind}}<tr><th scope="row">Nature</th><td>{{$s.Kind}}</td></tr>{{end}}
+{{if $s.Country}}<tr><th scope="row">Pays</th><td>{{$s.Country}}</td></tr>{{end}}
+{{if $s.SIREN}}<tr><th scope="row">SIREN</th><td>{{if $s.CompanyURL}}<a href="{{$s.CompanyURL}}">{{$s.SIREN}}</a>{{else}}{{$s.SIREN}}{{end}}</td></tr>{{end}}
+{{if $s.LEI}}<tr><th scope="row">Identifiant d'entité juridique (LEI)</th><td>{{$s.LEI}}</td></tr>{{end}}
+</tbody></table></div>
+{{if $s.Note}}<p>{{$s.Note}}</p>{{end}}
+
+<h2>Participations déclarées</h2>
+{{if $s.Holdings}}
+{{range $s.Holdings}}
+<h3>Au {{.AsOf}}</h3>
+<div class="scroll"><table>
+<thead><tr><th>Société</th><th class="n">Capital</th><th class="n">Droits de vote</th><th>Source</th></tr></thead>
+<tbody>{{range .Lines}}<tr>
+  <td><a href="{{.URL}}">{{.Name}}</a></td>
+  <td class="n">{{if .Capital}}{{.Capital}}{{else}}<span class="z">non déclaré</span>{{end}}</td>
+  <td class="n">{{if .Votes}}{{.Votes}}{{else}}<span class="z">non déclaré</span>{{end}}</td>
+  <td class="small"><a href="{{.SourceURL}}" target="_blank" rel="noopener">{{.SourceLabel}}</a>{{if .Basis}} <span class="z">({{.Basis}})</span>{{end}}</td>
+</tr>{{end}}</tbody></table></div>
+{{end}}
+{{else}}<p class="nodata">Aucune participation n'est encore enregistrée pour cet actionnaire.</p>{{end}}
+
+<h2>Ce que cette page ne dit pas</h2>
+<ul>
+<li>Seules les participations déclarées dans les sources citées sont listées&nbsp;; ce n'est pas un inventaire complet.</li>
+<li>Les pourcentages sont ceux de leur date de déclaration. Détenir une part du capital n'établit ni un contrôle, ni une influence sur les décisions de la société.</li>
+</ul>
+{{end}}

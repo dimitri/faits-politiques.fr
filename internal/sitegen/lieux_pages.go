@@ -273,11 +273,11 @@ func loadPagesMunicipalities(ctx context.Context, pool *pgxpool.Pool, r *Resolve
 			if len(rounds[2]) > 0 {
 				final = 2
 				p.ListsT1 = rounds[1]
-				sort.Slice(p.ListsT1, func(i, j int) bool { return p.ListsT1[i].Votes > p.ListsT1[j].Votes })
+				sortLists(p.ListsT1)
 			}
 			p.RoundFinal = final
 			p.Lists = rounds[final]
-			sort.Slice(p.Lists, func(i, j int) bool { return p.Lists[i].Votes > p.Lists[j].Votes })
+			sortLists(p.Lists)
 		}
 		return nil
 	})
@@ -309,6 +309,21 @@ func loadPagesMunicipalities(ctx context.Context, pool *pgxpool.Pool, r *Resolve
 		return nil, err
 	}
 	return pages, nil
+}
+
+// sortLists sorts the lists of a round by decreasing votes; on a tie, by label
+// then by nuance. Without this tie-break, two tied lists came out in the
+// database's reading order, hence differently from one build to the next.
+func sortLists(l []ListMunicipal) {
+	sort.SliceStable(l, func(i, j int) bool {
+		if l[i].Votes != l[j].Votes {
+			return l[i].Votes > l[j].Votes
+		}
+		if l[i].Label != l[j].Label {
+			return l[i].Label < l[j].Label
+		}
+		return l[i].Nuance < l[j].Nuance
+	})
 }
 
 // loadPagesEPCI : les groupements à fiscalité propre.

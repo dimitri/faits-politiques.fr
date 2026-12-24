@@ -1,0 +1,72 @@
+{{define "content"}}
+{{$c := .C}}
+<p class="fil"><a href="{{.Root}}/">Accueil</a> › <span>Sociétés</span> › <span>{{$c.Name}}</span></p>
+<span class="sur">Société · SIREN {{$c.SIREN}}</span>
+<h1>{{$c.Name}}</h1>
+<p class="lede">Cette page rassemble ce que la société et les registres publics disent de son capital et de ses comptes, avec la date et la source de chaque donnée.</p>
+
+<h2>En bref</h2>
+<div class="scroll"><table class="pile"><tbody>
+<tr><th scope="row">SIREN</th><td>{{$c.SIREN}}</td></tr>
+{{if $c.CreatedOn}}<tr><th scope="row">Date de création au registre (INPI)</th><td>{{$c.CreatedOn}}</td></tr>{{end}}
+{{if $c.LEI}}<tr><th scope="row">Identifiant d'entité juridique (LEI)</th><td>{{$c.LEI}}</td></tr>{{end}}
+<tr><th scope="row">Sur les sites publics</th><td>
+  <a href="https://annuaire-entreprises.data.gouv.fr/entreprise/{{$c.SIREN}}" target="_blank" rel="noopener">Annuaire des entreprises</a> ·
+  <a href="https://data.inpi.fr/entreprises/{{$c.SIREN}}" target="_blank" rel="noopener">INPI</a> ·
+  <a href="https://www.bodacc.fr/pages/annonces-commerciales/?q={{$c.SIREN}}" target="_blank" rel="noopener">BODACC</a></td></tr>
+</tbody></table></div>
+
+<h2>Actionnaires déclarés</h2>
+{{if $c.Shareholders}}
+<p>Les participations de personnes morales que la société ou un registre public déclare, date par date. Un actionnaire absent d'une date n'est pas
+forcément sorti du capital&nbsp;: il peut être passé sous le seuil de déclaration, ou ne pas être cité par cette source.</p>
+{{range $c.Shareholders}}
+<h3>Au {{.AsOf}}</h3>
+<div class="scroll"><table>
+<thead><tr><th>Actionnaire</th><th>Nature</th><th class="n">Capital</th><th class="n">Droits de vote</th><th>Source</th></tr></thead>
+<tbody>{{range .Lines}}<tr>
+  <td><a href="{{.URL}}">{{.Name}}</a></td>
+  <td class="small z" data-l="Nature">{{.Kind}}</td>
+  <td class="n">{{if .Capital}}{{.Capital}}{{else}}<span class="z">non déclaré</span>{{end}}</td>
+  <td class="n">{{if .Votes}}{{.Votes}}{{else}}<span class="z">non déclaré</span>{{end}}</td>
+  <td class="small"><a href="{{.SourceURL}}" target="_blank" rel="noopener">{{.SourceLabel}}</a>{{if .Basis}} <span class="z">({{.Basis}})</span>{{end}}</td>
+</tr>{{end}}</tbody></table></div>
+{{end}}
+{{else}}<p class="nodata">Aucun actionnaire n'est encore enregistré pour cette société.</p>{{end}}
+
+{{if $c.Holdings}}
+<h2>Participations dans d'autres sociétés</h2>
+<p>Les sociétés au capital desquelles cette société figure comme actionnaire déclaré.</p>
+{{range $c.Holdings}}
+<h3>Au {{.AsOf}}</h3>
+<div class="scroll"><table>
+<thead><tr><th>Société</th><th class="n">Capital</th><th class="n">Droits de vote</th><th>Source</th></tr></thead>
+<tbody>{{range .Lines}}<tr>
+  <td><a href="{{.URL}}">{{.Name}}</a></td>
+  <td class="n">{{if .Capital}}{{.Capital}}{{else}}<span class="z">non déclaré</span>{{end}}</td>
+  <td class="n">{{if .Votes}}{{.Votes}}{{else}}<span class="z">non déclaré</span>{{end}}</td>
+  <td class="small"><a href="{{.SourceURL}}" target="_blank" rel="noopener">{{.SourceLabel}}</a></td>
+</tr>{{end}}</tbody></table></div>
+{{end}}
+{{end}}
+
+{{if $c.Accounts}}
+<h2>Comptes publiés</h2>
+<div class="scroll"><table>
+<thead><tr><th>Clôture</th><th>Comptes</th><th class="n">Chiffre d'affaires</th><th class="n">Excédent brut d'exploitation</th><th class="n">Résultat net</th></tr></thead>
+<tbody>{{range $c.Accounts}}<tr>
+  <td>{{.Closing}}</td><td class="small z" data-l="Comptes">{{.Kind}}</td>
+  <td class="n">{{if .Revenue}}{{.Revenue}}{{else}}—{{end}}</td>
+  <td class="n">{{if .EBITDA}}{{.EBITDA}}{{else}}—{{end}}</td>
+  <td class="n">{{if .NetIncome}}{{.NetIncome}}{{else}}—{{end}}</td>
+</tr>{{end}}</tbody></table></div>
+<p class="small z">Source&nbsp;: comptes déposés au registre national des entreprises (INPI). Les comptes consolidés couvrent le groupe, les comptes sociaux la seule société.</p>
+{{end}}
+
+<h2>Ce que cette page ne dit pas</h2>
+<ul>
+<li>Seules les personnes morales sont recensées parmi les actionnaires&nbsp;; les personnes physiques n'y figurent pas.</li>
+<li>Les pourcentages sont ceux que la source déclare à sa date&nbsp;: ils peuvent avoir changé depuis, et la liste n'est pas exhaustive.</li>
+<li>Détenir une part du capital n'établit ni un contrôle, ni une influence sur les décisions de la société.</li>
+</ul>
+{{end}}

@@ -12,6 +12,7 @@ package sitegen
 import (
 	"bytes"
 	"context"
+	"encoding/json"
 	"errors"
 	"flag"
 	"fmt"
@@ -162,15 +163,35 @@ func RunSections(ctx context.Context, args []string, sections []string) error {
 // in place.
 func run(ctx context.Context, args []string, sections []string) error {
 	fs := flag.NewFlagSet("build", flag.ContinueOnError)
-	out := fs.String("out", "site", "répertoire de sortie")
-	tpl := fs.String("templates", "web/templates", "gabarits")
-	dataDir := fs.String("data", "data", "décisions éditoriales")
-	root := fs.String("root", "", "préfixe d'URL")
-	maxElections := fs.Int("max-scrutins", 0, "limite de pages scrutin (0 = toutes)")
-	cpuProfile := fs.String("cpuprofile", "", "écrit un profil CPU pprof à ce chemin (diagnostic, pas d'usage courant)")
+	out := fs.String("out", "site", "output directory")
+	tpl := fs.String("templates", "web/templates", "templates")
+	dataDir := fs.String("data", "data", "editorial decisions")
+	root := fs.String("root", "", "URL prefix")
+	maxElections := fs.Int("max-scrutins", 0, "limit of ballot pages (0 = all)")
+	thinJSON := fs.Bool("thin-json", false, "prototype: export the heavy tables of ballots and municipalities as JSON by revision, and write thin pages")
+	sampleBallots := fs.String("sample-ballots", "", "prototype: comma-separated ballot slugs to write")
+	sampleMunicipalities := fs.String("sample-municipalities", "", "prototype: comma-separated INSEE codes of the municipalities to write as HTML")
+	exportDir := fs.String("export-dir", "", "directory receiving the JSON objects of the pages rendered on the fly (output steps export-*, municipality dressing, layout.json)")
+	exportBucket := fs.String("export-bucket", "", "S3 bucket receiving the same objects, instead of a directory (connection from the environment, see internal/objectstore)")
+	exportJobs := fs.Int("export-jobs", 8, "parallel readers and writers of an export")
+	skipSecondary := fs.Bool("skip-secondary-pages", false, "do not write the ballot and municipality pages (served by fpserve)")
+	cpuProfile := fs.String("cpuprofile", "", "write a CPU pprof profile to this path (diagnostics, not for routine use)")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
+
+	jsonExport.Active = *thinJSON
+	jsonExport.SampleBallots = parseSample(*sampleBallots)
+	jsonExport.SampleMunicipalities = parseSample(*sampleMunicipalities)
+	sink, err := exportSink(ctx, *exportDir, *exportBucket)
+	if err != nil {
+		return err
+	}
+	jsonExport.Sink, jsonExport.Jobs = sink, *exportJobs
+	if onlyExports(sections) {
+		return runExports(ctx, sections)
+	}
+	jsonExport.SkipSecondary = *skipSecondary
 
 	if *cpuProfile != "" {
 		f, err := os.Create(*cpuProfile)
@@ -321,34 +342,7 @@ func buildAt(ctx context.Context, out, tplDir, dataDir, root string, maxElection
 		}
 	}
 
-	fns := template.FuncMap{"jauge": Gauge, "poleG": HubLeft, "poleD": HubRight,
-		"lower": strings.ToLower, "nb": Count, "octets": Bytes, "ico": Icone,
-		"marque": Brand, "grille": Grid, "pct": Percent, "nb64": Count64,
-		"mdEur": mdEur, "pctFr": pctFr, "dec": Decimal, "eurHab": eurInhabitants, "montant": Amount,
-		"echelon": func(t string) string { return labelTier[t] },
-		"risqueCouleur": func(code string) string {
-			if c := colorRisk[code]; c != "" {
-				return c
-			}
-			return "#8A7F6B"
-		},
-		"libMandat": labelTerm,
-		// dict : passer plusieurs valeurs à un sous-gabarit, qui n'en reçoit
-		// qu'une. Sert à transmettre Root avec la liste des décrets.
-		"dict": func(kv ...any) map[string]any {
-			m := map[string]any{}
-			for i := 0; i+1 < len(kv); i += 2 {
-				m[fmt.Sprint(kv[i])] = kv[i+1]
-			}
-			return m
-		},
-		"sub64": func(a, b float64) float64 { return a - b },
-		"add64": func(a, b float64) float64 { return a + b },
-		"int":   func(f float64) int { return int(f) },
-		"add":   func(a, b int) int { return a + b },
-		"sub":   func(a, b int) int { return a - b },
-		"mul":   func(a, b int) int { return a * b },
-		"odd":   func(i int) bool { return i%2 == 1 }}
+	fns := templateFuncs()
 	base := template.Must(template.New("base.gohtml").Funcs(fns).
 		ParseFiles(filepath.Join(tplDir, "base.gohtml")))
 	page := func(name string) *template.Template {
@@ -385,6 +379,23 @@ func buildAt(ctx context.Context, out, tplDir, dataDir, root string, maxElection
 	_ = pool.QueryRow(ctx, `
 		SELECT coalesce(to_char(max(fetched_at),'DD/MM/YYYY'),'')
 		FROM raw.retrieval WHERE document_id IS NOT NULL`).Scan(&layout.LastIngestion)
+	// The server that renders pages on the fly (live.go) needs the same footer
+	// and the same resource names as the build: it reads them from here rather
+	// than recompute them, and rather than need the database for that.
+	if jsonExport.Active {
+		if b, err := json.Marshal(layout); err == nil {
+			_ = os.WriteFile(filepath.Join(out, "layout.json"), b, 0o644)
+		}
+	}
+	if jsonExport.Sink != nil {
+		b, err := json.Marshal(layout)
+		if err == nil {
+			_, err = jsonExport.Sink.Put(ctx, "layout.json", b)
+		}
+		if err != nil {
+			return err
+		}
+	}
 	fmt.Printf("  chargement initial : %s écoulées\n", time.Since(start).Round(time.Second))
 
 	env := &environment{
@@ -600,4 +611,38 @@ func coverage(ctx context.Context, pool *pgxpool.Pool) (Coverage, error) {
 		Scan(&c.Documents, &c.ElectionsPE, &c.Themes,
 			&c.ElectionsSenate, &c.VotesSenate, &c.Senators, &c.ThemesSenate, &c.Municipalities)
 	return c, err
+}
+
+// templateFuncs are the template functions, shared by the static build (run)
+// and the server rendering pages on the fly (live.go): a single list, so that
+// both produce the same HTML.
+func templateFuncs() template.FuncMap {
+	return template.FuncMap{"jauge": Gauge, "poleG": HubLeft, "poleD": HubRight,
+		"lower": strings.ToLower, "nb": Count, "octets": Bytes, "ico": Icone,
+		"marque": Brand, "grille": Grid, "pct": Percent, "nb64": Count64,
+		"mdEur": mdEur, "pctFr": pctFr, "dec": Decimal, "eurHab": eurInhabitants, "montant": Amount,
+		"echelon": func(t string) string { return labelTier[t] },
+		"risqueCouleur": func(code string) string {
+			if c := colorRisk[code]; c != "" {
+				return c
+			}
+			return "#8A7F6B"
+		},
+		"libMandat": labelTerm,
+		// dict: pass several values to a sub-template, which receives only one.
+		// Used to pass Root along with the list of decrees.
+		"dict": func(kv ...any) map[string]any {
+			m := map[string]any{}
+			for i := 0; i+1 < len(kv); i += 2 {
+				m[fmt.Sprint(kv[i])] = kv[i+1]
+			}
+			return m
+		},
+		"sub64": func(a, b float64) float64 { return a - b },
+		"add64": func(a, b float64) float64 { return a + b },
+		"int":   func(f float64) int { return int(f) },
+		"add":   func(a, b int) int { return a + b },
+		"sub":   func(a, b int) int { return a - b },
+		"mul":   func(a, b int) int { return a * b },
+		"odd":   func(i int) bool { return i%2 == 1 }}
 }

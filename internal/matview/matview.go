@@ -46,6 +46,13 @@ type Definition struct {
 	Nom    string   // "scrutin_groupe_vote" — sans le schéma
 	Tables []string // tables qualifiées dont dépend le SELECT (checksum.Section)
 	SQL    string   // le SELECT qui définit la matvue, pour le sql_hash
+
+	// OutsideCI : la matvue n'est lue que par les vues export.* (JSON des
+	// pages rendues à la volée), jamais par fpctl build site. Elle n'entre donc
+	// pas dans le périmètre du dump CI (Perimetre) : le dump publié par build-full
+	// ne la contient pas avant la première construction qui la porte, et sa
+	// restauration ferait échouer toute PR qui l'ajoute.
+	OutsideCI bool
 }
 
 // QualifieNom : mv.<nom>, la forme utilisée dans REFRESH/SELECT.
@@ -378,6 +385,33 @@ var Catalogue = []Definition{
 	ORDER BY commune_code, indicator_code, period_year DESC`,
 	},
 	{
+		// Medians of the per-inhabitant finance indicators by municipality size
+		// tier, read by export.municipality (db/migrations/0217_json_views.sql).
+		// Without it every single municipality read recomputes them over the
+		// 284,000 indicator rows.
+		Nom:       "commune_median_taille",
+		OutsideCI: true,
+		Tables:    []string{"ref.commune", "mv.commune_indicator_dernier"},
+		SQL: `WITH c AS (
+	  SELECT c.code_insee AS code,
+	         coalesce(c.population_municipale, p.value::int, 0) AS pop
+	    FROM ref.commune c
+	    LEFT JOIN mv.commune_indicator_dernier p
+	           ON p.commune_code = c.code_insee AND p.indicator_code = 'ofgl.population_totale'
+	   WHERE c.cog_millesime = (SELECT max(cog_millesime) FROM ref.commune)),
+	ct AS (
+	  SELECT code,
+	         CASE WHEN pop < 500 THEN 0 WHEN pop < 2000 THEN 1 WHEN pop < 10000 THEN 2
+	              WHEN pop < 50000 THEN 3 ELSE 4 END AS tier
+	    FROM c)
+	SELECT ct.tier, d.indicator_code,
+	       (array_agg(d.value::float8 ORDER BY d.value::float8))[count(*) / 2 + 1] AS median,
+	       count(*)::int AS n
+	  FROM mv.commune_indicator_dernier d JOIN ct ON ct.code = d.commune_code
+	 WHERE d.indicator_code LIKE 'ofgl.%\_par\_hab'
+	 GROUP BY ct.tier, d.indicator_code`,
+	},
+	{
 		Nom:    "commune_delinquance_dernier",
 		Tables: []string{"core.commune_delinquance"},
 		SQL: `SELECT DISTINCT ON (commune_code, indicateur_code)
@@ -440,6 +474,7 @@ type TableDirecte struct {
 // au pire un export CI trop large.
 var TablesDirectes = []TableDirecte{
 	{"core.scrutin", "lu par institution/date/slug/dossier_id dans huit fichiers, jamais agrégé — 38 042 lignes"},
+	{"core.legislature", "lu par scrutins.go (electionSelect) pour le numéro de législature affiché sur chaque scrutin — 5 lignes"},
 	{"core.macro_value", "lu par serie_code dans onze fichiers, jamais agrégé — 1 988 lignes"},
 	{"ref.macro_serie", "table de libellés pour macro_value — 61 lignes"},
 	{"core.organization", "table de référence (nom, slug, type) largement réutilisée, sans agrégation dominante — 5 650 lignes"},
@@ -608,7 +643,9 @@ var TablesDirectes = []TableDirecte{
 func Perimetre() []string {
 	out := make([]string, 0, len(Catalogue)+len(TablesDirectes))
 	for _, def := range Catalogue {
-		out = append(out, def.QualifieNom())
+		if !def.OutsideCI {
+			out = append(out, def.QualifieNom())
+		}
 	}
 	for _, t := range TablesDirectes {
 		out = append(out, t.Table)

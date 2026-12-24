@@ -31,6 +31,10 @@ type Election struct {
 	InstitutionName string
 	Chamber         string
 
+	// Legislature: number of the Assembly's legislature (15, 16, 17), 0 for the
+	// other institutions, which have none in the sense of this page.
+	Legislature int
+
 	Slug, Number, Object, Date, TypeVote string
 	Result, SourceUID                    string
 	For, Against, Abstentions            int
@@ -53,6 +57,108 @@ type Election struct {
 	Expressed       int
 	NonVoters       int
 	WithoutPosition int
+}
+
+// electionSelect: the columns of a ballot, in the order of scanElection. The
+// static build and the rendering on the fly (live.go) read the same query, the
+// WHERE clause aside.
+const electionSelect = `
+		SELECT id, dossier_id, texte_id, slug, coalesce(numero,''), objet, to_char(date_seance,'DD/MM/YYYY'),
+		       institution::text,
+		       coalesce(type_vote,''), coalesce(resultat,''), source_uid,
+		       coalesce(nb_pour,0), coalesce(nb_contre,0), coalesce(nb_abstentions,0),
+		       coalesce((SELECT l.numero FROM core.legislature l WHERE l.id = core.scrutin.legislature_id), 0)
+		FROM core.scrutin `
+
+func scanElection(rows interface{ Scan(...any) error }, s *Election) error {
+	return rows.Scan(&s.ID, &s.DossierID, &s.TextID, &s.Slug, &s.Number, &s.Object, &s.Date, &s.Institution, &s.TypeVote,
+		&s.Result, &s.SourceUID, &s.For, &s.Against, &s.Abstentions, &s.Legislature)
+}
+
+// complete derives from a database row everything the page shows without any
+// other read: labels, institution, short title, threshold.
+func (s *Election) complete(thresholds map[string]Threshold) {
+	s.Result = map[string]string{
+		"ADOPTE": "adopté", "REJETE": "rejeté", "": "non publié",
+	}[s.Result]
+	s.EstEuropean = s.Institution == "PARLEMENT_EUROPEEN"
+	s.EstSenate = s.Institution == "SENAT"
+	switch s.Institution {
+	case "PARLEMENT_EUROPEEN":
+		s.InstitutionName, s.Chamber = "Parlement européen", "europe"
+	case "SENAT":
+		s.InstitutionName, s.Chamber = "Sénat", "senat"
+	default:
+		s.InstitutionName, s.Chamber = "Assemblée nationale", "assemblee"
+	}
+	s.TitleShort, s.Truncated = TitleShort(s.Object)
+	s.ResultLong = ResultLong(s.Result, s.TypeVote)
+	s.Expressed = s.For + s.Against + s.Abstentions
+	if sl, ok := thresholds[s.TypeVote]; ok {
+		s.Threshold, s.Base = sl.Votes, sl.Base
+		s.ThresholdRule, s.ThresholdNote, s.ThresholdSource = sl.Rule, sl.Note, sl.Source
+	}
+}
+
+// ScrutinModel is everything the page of a ballot shows, the roll call aside.
+// It is what the server rendering on the fly builds from ballot/<slug>.json
+// (live.go) instead of querying the database.
+type ScrutinModel struct {
+	S              Election
+	Groups         []GroupLine
+	NVotes         int
+	MaxGroup       int
+	Previous, Next *ElectionLink
+	Src            SourceInfo
+}
+
+// scrutinData is the data of the scrutin.gohtml template.
+type scrutinData struct {
+	Layout
+	ScrutinModel
+	Votes     []VoteLine
+	Thin      bool
+	DataSrc   string
+	PeopleSrc string
+}
+
+// finishElection sets what depends on the roll call: the non-voters and the
+// seats without a position.
+func finishElection(s *Election, gs []GroupLine, nVotes int) (maxG int) {
+	for _, gr := range gs {
+		if gr.Total > maxG {
+			maxG = gr.Total
+		}
+		s.NonVoters += gr.Absent
+	}
+	// "Without a recorded position" is only computed when a certain base exists
+	// (data/seuils.csv). Elsewhere the reference headcount is not data: it is
+	// not guessed.
+	if s.Base > 0 {
+		if n := s.Base - nVotes; n > 0 {
+			s.WithoutPosition = n
+		}
+	}
+	return maxG
+}
+
+// layoutBallot sets the title and description of a ballot page.
+func layoutBallot(l Layout, s Election) Layout {
+	l.Title = "Scrutin n° " + s.Number
+	l.Description = fmt.Sprintf("Scrutin n° %s, %s (%s) : %s — %d pour, %d contre, %d abstentions, sourcés document par document.",
+		s.Number, s.Date, s.InstitutionName, Truncate(s.Object, 100), s.For, s.Against, s.Abstentions)
+	return l
+}
+
+// ballotSource picks the ballots' source among those of the footer: the one
+// whose label mentions ballots, else the Assembly's attribution alone.
+func ballotSource(sources []SourceInfo) SourceInfo {
+	for _, s := range sources {
+		if strings.Contains(strings.ToLower(s.Label), "scrutins") {
+			return s
+		}
+	}
+	return SourceInfo{Attribution: "Assemblée nationale, open data, Licence Ouverte"}
 }
 
 // ElectionLink : de quoi naviguer de proche en proche. Une fiche isolée oblige
@@ -93,42 +199,26 @@ func buildElections(ctx context.Context, pool *pgxpool.Pool, tpl *template.Templ
 	if max > 0 {
 		limit = fmt.Sprint(max)
 	}
-	rows, err := pool.Query(ctx, `
-		SELECT id, dossier_id, texte_id, slug, coalesce(numero,''), objet, to_char(date_seance,'DD/MM/YYYY'),
-		       institution::text,
-		       coalesce(type_vote,''), coalesce(resultat,''), source_uid,
-		       coalesce(nb_pour,0), coalesce(nb_contre,0), coalesce(nb_abstentions,0)
-		FROM core.scrutin ORDER BY date_seance DESC, numero DESC LIMIT `+limit)
+	// Thin-JSON prototype: a sample of ballots, by slug.
+	filtre, filtreArgs := "", []any{}
+	if len(jsonExport.SampleBallots) > 0 {
+		var slugs []string
+		for sl := range jsonExport.SampleBallots {
+			slugs = append(slugs, sl)
+		}
+		filtre, filtreArgs = "WHERE slug = ANY($1)", []any{slugs}
+	}
+	rows, err := pool.Query(ctx, electionSelect+filtre+` ORDER BY date_seance DESC, numero DESC LIMIT `+limit, filtreArgs...)
 	if err != nil {
 		return 0, err
 	}
 	var all []Election
 	for rows.Next() {
 		var s Election
-		if err := rows.Scan(&s.ID, &s.DossierID, &s.TextID, &s.Slug, &s.Number, &s.Object, &s.Date, &s.Institution, &s.TypeVote,
-			&s.Result, &s.SourceUID, &s.For, &s.Against, &s.Abstentions); err != nil {
+		if err := scanElection(rows, &s); err != nil {
 			return 0, err
 		}
-		s.Result = map[string]string{
-			"ADOPTE": "adopté", "REJETE": "rejeté", "": "non publié",
-		}[s.Result]
-		s.EstEuropean = s.Institution == "PARLEMENT_EUROPEEN"
-		s.EstSenate = s.Institution == "SENAT"
-		switch s.Institution {
-		case "PARLEMENT_EUROPEEN":
-			s.InstitutionName, s.Chamber = "Parlement européen", "europe"
-		case "SENAT":
-			s.InstitutionName, s.Chamber = "Sénat", "senat"
-		default:
-			s.InstitutionName, s.Chamber = "Assemblée nationale", "assemblee"
-		}
-		s.TitleShort, s.Truncated = TitleShort(s.Object)
-		s.ResultLong = ResultLong(s.Result, s.TypeVote)
-		s.Expressed = s.For + s.Against + s.Abstentions
-		if sl, ok := thresholds[s.TypeVote]; ok {
-			s.Threshold, s.Base = sl.Votes, sl.Base
-			s.ThresholdRule, s.ThresholdNote, s.ThresholdSource = sl.Rule, sl.Note, sl.Source
-		}
+		s.complete(thresholds)
 		all = append(all, s)
 	}
 	rows.Close()
@@ -179,48 +269,69 @@ func buildElections(ctx context.Context, pool *pgxpool.Pool, tpl *template.Templ
 	// plusieurs cœurs raccourcit directement le mur d'horloge, là où une
 	// requête SQL supplémentaire par page ne l'aurait fait qu'à condition
 	// d'attendre le réseau plutôt que le CPU.
+	// The "previous" and "next" ballots are those of the SAME institution. In the
+	// list sorted by date, all institutions mixed, the neighbour of a European
+	// Parliament ballot was often a Senate ballot: a navigation link from one
+	// chamber to another, which is not a "previous" at all.
+	olderSame, newerSame := make([]int, len(all)), make([]int, len(all))
+	last := map[string]int{}
+	for i := len(all) - 1; i >= 0; i-- {
+		if j, ok := last[all[i].Institution]; ok {
+			olderSame[i] = j
+		} else {
+			olderSame[i] = -1
+		}
+		last[all[i].Institution] = i
+	}
+	last = map[string]int{}
+	for i := range all {
+		if j, ok := last[all[i].Institution]; ok {
+			newerSame[i] = j
+		} else {
+			newerSame[i] = -1
+		}
+		last[all[i].Institution] = i
+	}
+	// The model of each page (everything but the roll call) is computed once,
+	// here: the static page and the server rendering on the fly (live.go) start
+	// from the same object.
+	models := make([]ScrutinModel, len(all))
+	for i := range all {
+		s := &all[i]
+		gs := groups[s.ID]
+		maxG := finishElection(s, gs, len(votes[s.ID]))
+		var previous, next *ElectionLink
+		if j := olderSame[i]; j >= 0 {
+			previous = &ElectionLink{all[j].Slug, all[j].TitleShort}
+		}
+		if j := newerSame[i]; j >= 0 {
+			next = &ElectionLink{all[j].Slug, all[j].TitleShort}
+		}
+		models[i] = ScrutinModel{S: *s, Groups: gs, NVotes: len(votes[s.ID]), MaxGroup: maxG,
+			Previous: previous, Next: next, Src: src}
+	}
+
+	// Thin-JSON prototype: the roll call and the page model as JSON by revision,
+	// before rendering the pages, so that each knows the address of its data.
+	var refs map[string]dataRef
+	if jsonExport.Active {
+		var err error
+		if refs, err = exportThinBallots(out, all, votes); err != nil {
+			return 0, err
+		}
+	}
+
 	g := new(errgroup.Group)
 	g.SetLimit(runtime.NumCPU())
 	for i, s := range all {
+		if jsonExport.SkipSecondary {
+			continue
+		}
 		g.Go(func() error {
-			gs := groups[s.ID]
-			maxG := 0
-			for _, gr := range gs {
-				if gr.Total > maxG {
-					maxG = gr.Total
-				}
-				s.NonVoters += gr.Absent
+			data := scrutinData{Layout: layoutBallot(layout, s), ScrutinModel: models[i], Votes: votes[s.ID]}
+			if r, ok := refs[s.Slug]; ok {
+				data.Thin, data.DataSrc, data.PeopleSrc = true, layout.Root+r.File, layout.Root+r.People
 			}
-			// « Sans position enregistrée » n'est calculé que lorsqu'une base
-			// certaine existe (data/seuils.csv). Ailleurs, l'effectif de
-			// référence n'est pas une donnée : on ne le devine pas.
-			if s.Base > 0 {
-				if n := s.Base - len(votes[s.ID]); n > 0 {
-					s.WithoutPosition = n
-				}
-			}
-
-			var previous, suiv *ElectionLink
-			if i+1 < len(all) {
-				previous = &ElectionLink{all[i+1].Slug, all[i+1].TitleShort}
-			}
-			if i > 0 {
-				suiv = &ElectionLink{all[i-1].Slug, all[i-1].TitleShort}
-			}
-
-			l := layout
-			l.Title = "Scrutin n° " + s.Number
-			l.Description = fmt.Sprintf("Scrutin n° %s, %s (%s) : %s — %d pour, %d contre, %d abstentions, sourcés document par document.",
-				s.Number, s.Date, s.InstitutionName, Truncate(s.Object, 100), s.For, s.Against, s.Abstentions)
-			data := struct {
-				Layout
-				S              Election
-				Groups         []GroupLine
-				Votes          []VoteLine
-				MaxGroup       int
-				Previous, Suiv *ElectionLink
-				Src            SourceInfo
-			}{l, s, gs, votes[s.ID], maxG, previous, suiv, src}
 			return writeAlways(tpl, filepath.Join(out, "scrutin", s.Slug, "index.html"), data)
 		})
 	}
@@ -228,6 +339,21 @@ func buildElections(ctx context.Context, pool *pgxpool.Pool, tpl *template.Templ
 		return 0, err
 	}
 	return len(all), nil
+}
+
+// shortList returns the wanted identifiers when the list is short, nil
+// otherwise. A complete build reads the whole matviews (a single sequential
+// pass, faster than 50,000 index lookups); a sample, or a page rendered on the
+// fly, reads only its rows.
+func shortList(wanted map[int64]bool) []int64 {
+	if len(wanted) > 2000 {
+		return nil
+	}
+	ids := make([]int64, 0, len(wanted))
+	for id := range wanted {
+		ids = append(ids, id)
+	}
+	return ids
 }
 
 // loadExposed charge un exposé des motifs par DOSSIER, pas par texte : un
@@ -239,12 +365,18 @@ func buildElections(ctx context.Context, pool *pgxpool.Pool, tpl *template.Templ
 // (rare — texte retiré puis redéposé), le plus ancien est gardé : c'est la
 // première intention déclarée, avant qu'un texte ne soit retravaillé.
 func loadExposed(ctx context.Context, pool *pgxpool.Pool) (map[int64]*ExposedReason, error) {
+	return loadExposedOnly(ctx, pool, 0)
+}
+
+// loadExposedOnly loads a single file (only > 0), for rendering on the fly.
+func loadExposedOnly(ctx context.Context, pool *pgxpool.Pool, only int64) (map[int64]*ExposedReason, error) {
 	rows, err := pool.Query(ctx, `
 		SELECT DISTINCT ON (t.dossier_id)
 		       t.dossier_id, e.chapeau, e.integral, e.url, e.n_caracteres
 		FROM core.texte_expose e
 		JOIN core.texte t ON t.id = e.texte_id
-		ORDER BY t.dossier_id, t.date_depot NULLS LAST, t.id`)
+		WHERE ($1::bigint = 0 OR t.dossier_id = $1)
+		ORDER BY t.dossier_id, t.date_depot NULLS LAST, t.id`, only)
 	if err != nil {
 		return nil, err
 	}
@@ -271,7 +403,8 @@ func loadExposed(ctx context.Context, pool *pgxpool.Pool) (map[int64]*ExposedRea
 func groupBreakdown(ctx context.Context, pool *pgxpool.Pool, wanted map[int64]bool) (map[int64][]GroupLine, error) {
 	rows, err := pool.Query(ctx, `
 		SELECT scrutin_id, organisation_nom, organisation_slug, position, nombre_votes
-		FROM mv.scrutin_groupe_vote`)
+		FROM mv.scrutin_groupe_vote
+		WHERE $1::bigint[] IS NULL OR scrutin_id = ANY($1)`, shortList(wanted))
 	if err != nil {
 		return nil, err
 	}
@@ -344,7 +477,8 @@ func nominalVotes(ctx context.Context, pool *pgxpool.Pool, wanted map[int64]bool
 		SELECT scrutin_id, person_slug, person_family_name, person_given_name,
 		       organisation_nom, organisation_slug, position, rectifiee
 		FROM mv.scrutin_vote_nominal
-		ORDER BY scrutin_id, person_family_name`)
+		WHERE $1::bigint[] IS NULL OR scrutin_id = ANY($1)
+		ORDER BY scrutin_id, person_family_name, person_given_name, person_slug`, shortList(wanted))
 	if err != nil {
 		return nil, err
 	}

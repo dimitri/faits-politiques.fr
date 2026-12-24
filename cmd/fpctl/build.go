@@ -154,6 +154,8 @@ var buildGroups = []struct {
 	{"gouvernance", "qui décide, les groupes votent ensemble, présidentielle 2027, gouvernement, collectivités, circonscriptions, argent public",
 		[]string{"qui-decide", "votes-groupes", "election2027", "gouvernement", "collectivites", "circonscriptions", "argent-public"}},
 	{"fiches", "fiches personnes, candidats, organisations, référentiels, groupes parlementaires", []string{"fiches"}},
+	{"export", "writes the JSON objects of the pages rendered on the fly (ballots, municipalities, companies, shareholders) to the target given by -export-bucket or -export-dir",
+		[]string{"export-ballots", "export-municipalities", "export-companies", "export-shareholders"}},
 	{"dossiers", "accueil, index des sujets de campagne, documents de méthode, index de recherche (pas chaque sujet — voir « fpctl build topic »)",
 		[]string{"accueil", "sujets", "comprendre", "recherche"}},
 }
@@ -176,6 +178,15 @@ var ingestPrerequisites = map[string][]string{
 	"gouvernance": {"themes", "carto"},
 	"fiches":      {"themes", "carto"},
 	"dossiers":    {"themes", "carto"},
+	// Output nodes: ballots and their roll calls, municipalities (finances,
+	// councils, elections, offences, associations), companies (accounts,
+	// shareholders). The materialized views they read are refreshed by every
+	// ingestion; the fingerprints they compare are internal/checksum.Sections.
+	"export":                {"normalize", "exposes", "communes", "associations", "entreprises", "shareholdings"},
+	"export-ballots":        {"normalize", "exposes"},
+	"export-municipalities": {"normalize", "communes", "associations"},
+	"export-companies":      {"entreprises", "shareholdings"},
+	"export-shareholders":   {"shareholdings"},
 }
 
 // buildSection ingère les préalables de name (déclarés dans

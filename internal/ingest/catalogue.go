@@ -531,6 +531,10 @@ var catalogue = []Source{
 		Executer: func(ctx context.Context, pool *pgxpool.Pool, arch *archive.Archive, rawDir string) error {
 			return entreprises.Ingest(ctx, pool, arch)
 		}},
+	{Nom: "shareholdings", Categorie: CategorieBudget, Description: "declared shareholders of companies (editorial file data/shareholdings.csv)",
+		Executer: func(ctx context.Context, pool *pgxpool.Pool, arch *archive.Archive, rawDir string) error {
+			return entreprises.IngestShareholdings(ctx, pool, "data/shareholdings.csv")
+		}},
 	{Nom: "investissement-entreprises", Categorie: CategorieBudget, Description: "investissement, dividendes et tissu productif par catégorie d'entreprise",
 		Executer: func(ctx context.Context, pool *pgxpool.Pool, arch *archive.Archive, rawDir string) error {
 			return entreprises.IngestInvestment(ctx, pool, arch)
