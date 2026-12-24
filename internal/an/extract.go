@@ -74,6 +74,24 @@ var Sources = map[string]archive.Source{
 		Notes: "Ne couvre que les scrutins PUBLICS : la majorité des votes ont lieu " +
 			"à main levée et ne laissent aucune trace nominative.",
 	},
+	"an-scrutins-16": {
+		Slug: "an-scrutins-16", Label: "AN — Scrutins publics (16e législature)",
+		Publisher: "Assemblée nationale", Tier: "PRIMARY_OFFICIAL",
+		License: "Licence Ouverte", ReuseClass: "ATTRIBUTION",
+		Attribution: "Source : Assemblée nationale, open data",
+		Cadence:     "par séance",
+		Notes: "Archive propre à la 16e législature, figée à son terme. Ne couvre que les scrutins PUBLICS : la majorité des votes ont lieu " +
+			"à main levée et ne laissent aucune trace nominative.",
+	},
+	"an-scrutins-15": {
+		Slug: "an-scrutins-15", Label: "AN — Scrutins publics (15e législature)",
+		Publisher: "Assemblée nationale", Tier: "PRIMARY_OFFICIAL",
+		License: "Licence Ouverte", ReuseClass: "ATTRIBUTION",
+		Attribution: "Source : Assemblée nationale, open data",
+		Cadence:     "par séance",
+		Notes: "Archive propre à la 15e législature, figée à son terme. Ne couvre que les scrutins PUBLICS : la majorité des votes ont lieu " +
+			"à main levée et ne laissent aucune trace nominative.",
+	},
 }
 
 // DownloadTargets liste les URL que Download récupère, sans les récupérer :
@@ -106,6 +124,13 @@ func DownloadTargets() []archive.DownloadTarget {
 			URL: BaseLegislature(15) + "/amo/tous_acteurs_mandats_organes_xi_legislature/AMO30_tous_acteurs_tous_mandats_tous_organes_historique.json.zip"},
 		{Name: "an-scrutins", Source: Sources["an-scrutins"], Ext: ".zip",
 			URL: Base + "/loi/scrutins/Scrutins.json.zip"},
+		// The ballots of the previous legislatures: one archive per legislature,
+		// frozen at its end. The file name differs from one legislature to the
+		// next ("Scrutins_XV.json.zip" for the 15th).
+		{Name: "an-scrutins-16", Source: Sources["an-scrutins-16"], Ext: ".zip",
+			URL: BaseLegislature(16) + "/loi/scrutins/Scrutins.json.zip"},
+		{Name: "an-scrutins-15", Source: Sources["an-scrutins-15"], Ext: ".zip",
+			URL: BaseLegislature(15) + "/loi/scrutins/Scrutins_XV.json.zip"},
 		{Name: "an-dossiers", Source: Sources["an-dossiers"], Ext: ".zip",
 			URL: Base + "/loi/dossiers_legislatifs/Dossiers_Legislatifs.json.zip"},
 		// Amendements.json.zip : 296 Mo observés en CI, de loin le plus gros

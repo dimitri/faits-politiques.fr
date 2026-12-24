@@ -32,4 +32,26 @@ var Sections = map[string][]string{
 		"core.texte_expose", "core.organization", "core.person",
 		"core.dossier_author", "core.texte_author",
 	},
+	// The output steps of the build that write the JSON of the pages rendered on
+	// the fly (internal/sitegen/export_nodes.go): the tables read by the
+	// export.* views (db/migrations/0217_json_views.sql and 0218_companies.sql),
+	// the materialized ones included, since it is their content that the view
+	// reads and not the tables they are made from.
+	"export-ballots": {
+		"core.scrutin", "core.dossier", "core.dossier_author", "core.dossier_promulgation",
+		"core.legislature", "core.organization", "core.person", "core.mandate",
+		"core.texte", "core.texte_author", "core.texte_expose",
+		"mv.scrutin_groupe_vote", "mv.scrutin_vote_nominal",
+	},
+	"export-municipalities": {
+		"core.mandate", "core.person", "core.municipal_list", "ref.commune",
+		"mv.commune_association_count", "mv.commune_delinquance_dernier",
+		"mv.commune_indicator_dernier", "mv.commune_median_taille",
+	},
+	"export-companies": {
+		"core.entreprise", "core.entreprise_comptes", "core.shareholder", "core.shareholding",
+	},
+	"export-shareholders": {
+		"core.entreprise", "core.shareholder", "core.shareholding",
+	},
 }

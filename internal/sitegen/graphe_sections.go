@@ -7,6 +7,7 @@ package sitegen
 // jamais réécrit en chemin.
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"html/template"
 	"path/filepath"
@@ -101,7 +102,22 @@ func buildMunicipalitiesAndEPCI(ctx context.Context, e *environment, d pipeline.
 		return err
 	}
 	e.newCache.Sections["communes"] = stateMunicipalities
-	if municipalitiesUnchanged {
+	// The dressing objects (export target) follow the same fingerprints as the
+	// pages: up to date when the target recorded them after its last export.
+	dressingState := exportState{DataHash: stateMunicipalities.DataHash, CodeHash: stateMunicipalities.CodeHash}
+	dressingUpToDate := true
+	if jsonExport.Sink != nil {
+		if dressingUpToDate, err = exportUnchanged(ctx, jsonExport.Sink, dressingState, dressingNode); err != nil {
+			return err
+		}
+	}
+	// Dressing only (no page to write): the state kept by the target is enough,
+	// whatever the site published before.
+	if jsonExport.Sink != nil && jsonExport.SkipSecondary && dressingUpToDate {
+		fmt.Println("    communes : dressing objects up to date in the export target, nothing to write")
+		return nil
+	}
+	if municipalitiesUnchanged && dressingUpToDate && !jsonExport.SkipSecondary {
 		fmt.Println("    communes : données et gabarits inchangés, recopiées depuis le site précédent")
 		if err := copyDirectory(filepath.Join(e.currentSite, "collectivites", "commune"),
 			filepath.Join(e.out, "collectivites", "commune")); err != nil {
@@ -129,18 +145,42 @@ func buildMunicipalitiesAndEPCI(ctx context.Context, e *environment, d pipeline.
 		}
 	}
 	tcom := e.page("commune.gohtml")
+	if jsonExport.Sink != nil {
+		if err := ExportMunicipalityDressing(ctx, jsonExport.Sink, pagesCom); err != nil {
+			return err
+		}
+		if dressingState.DataHash != "" {
+			body, _ := json.Marshal(dressingState)
+			if _, err := jsonExport.Sink.Put(ctx, exportStateKey(dressingNode), body); err != nil {
+				return err
+			}
+		}
+		fmt.Println("    municipality dressing exported")
+	}
+	var refsCom map[string]string
+	if jsonExport.Active {
+		if refsCom, err = exportThinMunicipalities(e.out, pagesCom); err != nil {
+			return err
+		}
+	}
 	g := new(errgroup.Group)
 	g.SetLimit(runtime.NumCPU())
 	for code, pc := range pagesCom {
 		code, pc := code, pc
+		if (len(jsonExport.SampleMunicipalities) > 0 && !jsonExport.SampleMunicipalities[code]) || jsonExport.SkipSecondary {
+			continue
+		}
 		g.Go(func() error {
 			lp := e.layout
 			lp.Title = pc.Name + " (" + pc.Dept.Code + ")"
 			lp.Description = pc.Name + " (" + pc.Dept.Name + ") : " + Count(pc.Population) + " habitants, conseil municipal, finances et sécurité — sourcés document par document."
+			ref, mince := refsCom[code]
 			return e.writeAlways(tcom, filepath.Join(e.out, "collectivites", "commune", code, "index.html"), struct {
 				Layout
-				C *PageMunicipality
-			}{lp, pc})
+				C       *PageMunicipality
+				Thin    bool
+				DataSrc string
+			}{lp, pc, mince, lp.Root + ref})
 		})
 	}
 	if err := g.Wait(); err != nil {
@@ -1136,13 +1176,7 @@ func buildProfilePages(ctx context.Context, e *environment, d pipeline.Results) 
 // buildBallotSection reprend verbatim le court-circuit par empreinte que
 // "scrutin" avait déjà avant ce graphe.
 func buildBallotSection(ctx context.Context, e *environment, thresholds map[string]Threshold) (int, error) {
-	srcElections := SourceInfo{Attribution: "Assemblée nationale, open data, Licence Ouverte"}
-	for _, s := range e.layout.Sources {
-		if strings.Contains(strings.ToLower(s.Label), "scrutins") {
-			srcElections = s
-			break
-		}
-	}
+	srcElections := ballotSource(e.layout.Sources)
 	fmt.Printf("  avant les scrutins : %s écoulées\n", time.Since(e.start).Round(time.Second))
 
 	electionsUnchanged, stateElections, err := sectionUnchanged(ctx, e.pool, e.previousCache(), "scrutin")
@@ -1216,6 +1250,12 @@ var sectionNodes = map[string][]string{
 	"fiches":           {"fiches"},
 	"recherche":        {"recherche"},
 	"scrutin":          {"scrutin"},
+
+	// Output nodes (export_nodes.go): JSON objects for the pages rendered on the fly.
+	"export-ballots":        {"export-ballots"},
+	"export-municipalities": {"export-municipalities"},
+	"export-companies":      {"export-companies"},
+	"export-shareholders":   {"export-shareholders"},
 }
 
 // Sections lists every section name a caller may request (cmd/fpctl builds

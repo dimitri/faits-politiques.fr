@@ -38,11 +38,12 @@ commune.</p>{{end}}
   <div class="dedans">
   <div class="scroll"><table class="pile">
   <thead><tr><th>Nom</th><th>Fonction</th><th>Depuis</th></tr></thead>
-  <tbody>{{range $c.Elected}}<tr>
+  {{if $.Thin}}<tbody data-tbl="elus" data-src="{{$.DataSrc}}" data-root="{{$.Root}}"></tbody>
+  {{else}}<tbody>{{range $c.Elected}}<tr>
     <td>{{if .Profile}}<a href="{{$.Root}}/depute/{{.Slug}}/">{{.Name}}</a>{{else}}{{.Name}}{{end}}</td>
     <td class="small z" data-l="Fonction">{{if .Function}}{{.Function}}{{else}}conseiller{{end}}</td>
     <td class="small z" data-l="Depuis">{{.Depuis}}</td>
-  </tr>{{end}}</tbody></table></div>
+  </tr>{{end}}</tbody>{{end}}</table></div>
   </div>
 </details>
 {{end}}
@@ -51,22 +52,24 @@ commune.</p>{{end}}
 <h2>Municipales, {{if eq $c.RoundFinal 2}}second tour{{else}}premier tour{{end}}</h2>
 <div class="scroll"><table>
 <thead><tr><th>Liste</th><th>Nuance</th><th class="n">Voix</th><th class="n">Part</th><th class="n">Sièges</th></tr></thead>
-<tbody>{{range $c.Lists}}<tr>
+{{if $.Thin}}<tbody data-tbl="listes" data-src="{{$.DataSrc}}"></tbody>
+{{else}}<tbody>{{range $c.Lists}}<tr>
   <td class="small">{{.Label}}</td>
   <td class="small z">{{if .Nuance}}<code>{{.Nuance}}</code>{{else}}—{{end}}</td>
   <td class="n">{{nb .Votes}}</td><td class="n">{{dec .Pct 1}} %</td>
   <td class="n">{{if .Seats}}{{.Seats}}{{else}}<span class="z">0</span>{{end}}</td>
-</tr>{{end}}</tbody></table></div>
+</tr>{{end}}</tbody>{{end}}</table></div>
 {{if $c.ListsT1}}
 <details class="plus">
   <summary>Le premier tour ({{len $c.ListsT1}} listes)</summary>
   <div class="dedans"><div class="scroll"><table>
   <thead><tr><th>Liste</th><th>Nuance</th><th class="n">Voix</th><th class="n">Part</th></tr></thead>
-  <tbody>{{range $c.ListsT1}}<tr>
+  {{if $.Thin}}<tbody data-tbl="tour1" data-src="{{$.DataSrc}}"></tbody>
+  {{else}}<tbody>{{range $c.ListsT1}}<tr>
     <td class="small">{{.Label}}</td>
     <td class="small z">{{if .Nuance}}<code>{{.Nuance}}</code>{{else}}—{{end}}</td>
     <td class="n">{{nb .Votes}}</td><td class="n">{{dec .Pct 1}} %</td>
-  </tr>{{end}}</tbody></table></div></div>
+  </tr>{{end}}</tbody>{{end}}</table></div></div>
 </details>
 {{end}}
 <p class="note">Une nuance est attribuée à chaque liste par la préfecture&nbsp;; ce n'est pas une
@@ -81,9 +84,10 @@ donc pas.</p>
 <h2>Finances, exercice {{$c.YearFinances}}</h2>
 <div class="scroll"><table>
 <thead><tr><th>Indicateur</th><th class="n">Par habitant</th><th class="n">Médiane des communes de même taille</th></tr></thead>
-<tbody>{{range $c.Finances}}<tr>
+{{if $.Thin}}<tbody data-tbl="finances" data-src="{{$.DataSrc}}"></tbody>
+{{else}}<tbody>{{range $c.Finances}}<tr>
   <td>{{.Label}}</td><td class="n">{{.Value}}</td><td class="n z">{{.Median}}</td>
-</tr>{{end}}</tbody></table></div>
+</tr>{{end}}</tbody>{{end}}</table></div>
 <p class="note">La comparaison est faite avec les communes de la même strate de population&nbsp;: une
 médiane toutes communes confondues rapprocherait une métropole d'un village. Un écart ne dit rien
 d'une bonne ou d'une mauvaise gestion — il dépend d'abord de ce que la commune gère en propre plutôt
@@ -94,11 +98,12 @@ que par son intercommunalité.</p>
 <h2>Faits enregistrés, {{$c.YearSecurity}}</h2>
 <div class="scroll"><table>
 <thead><tr><th>Indicateur</th><th class="n">Faits</th><th class="n">Pour 1 000 habitants</th></tr></thead>
-<tbody>{{range $c.Security}}<tr>
+{{if $.Thin}}<tbody data-tbl="securite" data-src="{{$.DataSrc}}"></tbody>
+{{else}}<tbody>{{range $c.Security}}<tr>
   <td class="small">{{.Label}}</td>
   {{if .Mask}}<td colspan="2" class="n small z">non diffusé par le SSMSI — trop peu de faits pour publier sans identifier</td>
   {{else}}<td class="n">{{.Count}}</td><td class="n">{{.Rate}}</td>{{end}}
-</tr>{{end}}</tbody></table></div>
+</tr>{{end}}</tbody>{{end}}</table></div>
 <p class="note">Des faits <strong>enregistrés</strong> par la police et la gendarmerie, pas des faits
 commis. Rapportés à la population résidente, pas à la population présente.
 <a href="{{.Root}}/securite/">La carte par département →</a></p>

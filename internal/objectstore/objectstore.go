@@ -12,14 +12,20 @@
 package objectstore
 
 import (
+	"bytes"
 	"context"
+	"crypto/md5"
+	"encoding/hex"
 	"fmt"
+	"io"
 	"os"
 	"path/filepath"
 	"strings"
+	"sync/atomic"
 
 	"github.com/minio/minio-go/v7"
 	"github.com/minio/minio-go/v7/pkg/credentials"
+	"golang.org/x/sync/errgroup"
 )
 
 // Config : les quatre informations nécessaires pour joindre un object
@@ -89,6 +95,11 @@ func SyncDir(ctx context.Context, c *minio.Client, bucket, localRoot string) (se
 	if err := EnsureBucket(ctx, c, bucket); err != nil {
 		return 0, 0, err
 	}
+	type fichier struct {
+		path, key string
+		size      int64
+	}
+	var fichiers, derniers []fichier
 	err = filepath.WalkDir(localRoot, func(path string, d os.DirEntry, err error) error {
 		if err != nil {
 			return err
@@ -100,30 +111,70 @@ func SyncDir(ctx context.Context, c *minio.Client, bucket, localRoot string) (se
 		if err != nil {
 			return err
 		}
-		key := filepath.ToSlash(rel)
 		info, err := d.Info()
 		if err != nil {
 			return err
 		}
-		if existing, err := c.StatObject(ctx, bucket, key, minio.StatObjectOptions{}); err == nil && existing.Size == info.Size() {
-			return nil // déjà présent, même taille : rien à renvoyer
+		f := fichier{path, filepath.ToSlash(rel), info.Size()}
+		// revisions.json (written by the thin-JSON prototype, see
+		// internal/sitegen/thin_json.go) is the only mutable file: it keeps the same
+		// size from one build to the next (ten-character hashes) while its content
+		// changes. It is always sent, and last: until it is replaced the server
+		// reads the old revision, all of whose objects are still there; once
+		// replaced, those of the new one are there too.
+		if filepath.Base(f.key) == "revisions.json" {
+			derniers = append(derniers, f)
+		} else {
+			fichiers = append(fichiers, f)
 		}
-		f, err := os.Open(path)
-		if err != nil {
-			return err
-		}
-		defer f.Close()
-		_, err = c.PutObject(ctx, bucket, key, f, info.Size(), minio.PutObjectOptions{
-			ContentType: contentType(path),
-		})
-		if err != nil {
-			return fmt.Errorf("%s : %w", key, err)
-		}
-		sent++
-		bytes += info.Size()
 		return nil
 	})
-	return sent, bytes, err
+	if err != nil {
+		return 0, 0, err
+	}
+	envoyer := func(ctx context.Context, f fichier, toujours bool) (bool, error) {
+		if !toujours {
+			if existing, err := c.StatObject(ctx, bucket, f.key, minio.StatObjectOptions{}); err == nil && existing.Size == f.size {
+				return false, nil // already there, same size: nothing to send again
+			}
+		}
+		fh, err := os.Open(f.path)
+		if err != nil {
+			return false, err
+		}
+		defer fh.Close()
+		if _, err := c.PutObject(ctx, bucket, f.key, fh, f.size, minio.PutObjectOptions{ContentType: contentType(f.path)}); err != nil {
+			return false, fmt.Errorf("%s : %w", f.key, err)
+		}
+		return true, nil
+	}
+	// Sixteen uploads in parallel: an object of a few kilobytes is dominated by
+	// the round trip, not by the throughput.
+	var nSent, nBytes atomic.Int64
+	g, gctx := errgroup.WithContext(ctx)
+	g.SetLimit(16)
+	for _, f := range fichiers {
+		f := f
+		g.Go(func() error {
+			ok, err := envoyer(gctx, f, false)
+			if ok {
+				nSent.Add(1)
+				nBytes.Add(f.size)
+			}
+			return err
+		})
+	}
+	if err := g.Wait(); err != nil {
+		return int(nSent.Load()), nBytes.Load(), err
+	}
+	for _, f := range derniers {
+		if _, err := envoyer(ctx, f, true); err != nil {
+			return int(nSent.Load()), nBytes.Load(), err
+		}
+		nSent.Add(1)
+		nBytes.Add(f.size)
+	}
+	return int(nSent.Load()), nBytes.Load(), nil
 }
 
 // Object : ce qu'il faut à internal/sources pour décrire un document
@@ -169,4 +220,46 @@ func contentType(path string) string {
 	default:
 		return "application/octet-stream"
 	}
+}
+
+// Writer puts small JSON objects into a bucket under the key the caller chose
+// (internal/sitegen.Sink). An object whose content is already there, byte for
+// byte, is not sent again: the ETag of a single-part object is the MD5 of its
+// content, which is compared before sending.
+type Writer struct {
+	Client *minio.Client
+	Bucket string
+}
+
+// Put stores body under key and reports whether it was sent (false: the same
+// content was already stored).
+func (w Writer) Put(ctx context.Context, key string, body []byte) (bool, error) {
+	sum := md5.Sum(body)
+	if st, err := w.Client.StatObject(ctx, w.Bucket, key, minio.StatObjectOptions{}); err == nil &&
+		strings.Trim(st.ETag, `"`) == hex.EncodeToString(sum[:]) {
+		return false, nil
+	}
+	_, err := w.Client.PutObject(ctx, w.Bucket, key, bytes.NewReader(body), int64(len(body)),
+		minio.PutObjectOptions{ContentType: contentType(key)})
+	if err != nil {
+		return false, fmt.Errorf("%s: %w", key, err)
+	}
+	return true, nil
+}
+
+// Get returns the object stored under key; found is false when there is none.
+func (w Writer) Get(ctx context.Context, key string) (body []byte, found bool, err error) {
+	o, err := w.Client.GetObject(ctx, w.Bucket, key, minio.GetObjectOptions{})
+	if err != nil {
+		return nil, false, fmt.Errorf("%s: %w", key, err)
+	}
+	defer o.Close()
+	body, err = io.ReadAll(o)
+	if err != nil {
+		if minio.ToErrorResponse(err).Code == "NoSuchKey" {
+			return nil, false, nil
+		}
+		return nil, false, fmt.Errorf("%s: %w", key, err)
+	}
+	return body, true, nil
 }

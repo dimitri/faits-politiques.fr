@@ -1,0 +1,18 @@
+# Declared holdings of legal entities in the capital of companies.
+# One line per company, shareholder and date. Legal entities only: no natural
+# person. siren is given only when the declaration names the legal entity without
+# ambiguity ("Bpifrance" alone does not say which of its entities holds the shares).
+# basis: DECLARED (company's own page or report), THRESHOLD_CROSSING (declaration
+# of a threshold crossing), REGISTER (public register).
+# Loaded by: fpctl load shareholdings
+company_siren,shareholder,kind,siren,lei,country,as_of,pct_capital,pct_votes,basis,source_label,source_url
+378901946,Bpifrance,PUBLIC_BODY,,,FR,2023-12-31,4.5,,DECLARED,Worldline, relations investisseurs : capital social,https://investors.worldline.com/en/home/stock/share-capital
+378901946,SIX Group,GROUP,,,CH,2023-12-31,10.5,,DECLARED,Worldline, relations investisseurs : capital social,https://investors.worldline.com/en/home/stock/share-capital
+378901946,Bpifrance,PUBLIC_BODY,,,FR,2025-12-31,5.0,,DECLARED,Worldline, relations investisseurs : capital social,https://investors.worldline.com/en/home/stock/share-capital
+378901946,Crédit Agricole S.A.,COMPANY,784608416,,FR,2025-12-31,7.0,,DECLARED,Worldline, relations investisseurs : capital social,https://investors.worldline.com/en/home/stock/share-capital
+378901946,SIX Group,GROUP,,,CH,2025-12-31,10.5,,DECLARED,Worldline, relations investisseurs : capital social,https://investors.worldline.com/en/home/stock/share-capital
+378901946,Bpifrance,PUBLIC_BODY,,,FR,2026-06-30,10.3,10.7,DECLARED,Worldline, rapport semestriel 2026,https://investors.worldline.com/en/home/stock/share-capital
+378901946,Crédit Agricole S.A.,COMPANY,784608416,,FR,2026-06-30,10.2,10.0,DECLARED,Worldline, rapport semestriel 2026,https://investors.worldline.com/en/home/stock/share-capital
+378901946,BNP Paribas,COMPANY,662042449,,FR,2026-06-30,8.5,8.3,DECLARED,Worldline, rapport semestriel 2026,https://investors.worldline.com/en/home/stock/share-capital
+378901946,Banque Fédérative du Crédit Mutuel,COMPANY,355801929,,FR,2026-06-30,7.9,7.7,DECLARED,Worldline, rapport semestriel 2026,https://investors.worldline.com/en/home/stock/share-capital
+378901946,SIX Group,GROUP,,,CH,2026-06-30,1.3,2.6,DECLARED,Worldline, rapport semestriel 2026,https://investors.worldline.com/en/home/stock/share-capital

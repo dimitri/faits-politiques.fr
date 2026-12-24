@@ -1238,5 +1238,8 @@ func buildRegistry(env *environment) *pipeline.Registry {
 			return buildBallotSection(ctx, e, thresholds)
 		}})
 
+	// The output nodes (export_nodes.go) live in the same graph, with no page
+	// node among their dependencies: their data come from the database.
+	registerExports(region, env.pool)
 	return region
 }

@@ -8,7 +8,7 @@ export DATABASE_URL
 # jamais pouvoir effacer le troisième.
 DEPLOY_DIR ?= /var/www/faits-politiques.fr
 
-.PHONY: db-up db-down db-image db-dump db-restore migrate ingest build test reset site man fpctl lint-delete-copy install
+.PHONY: db-up db-down db-image db-dump db-restore migrate ingest build test reset site man fpctl lint-delete-copy install export-json build-secondary
 
 db-up:            ## démarre Postgres local
 	docker compose up -d --wait db
@@ -95,6 +95,28 @@ ingest: db-up fpctl     ## télécharge, archive et charge les jeux de données
 # que migrate/ingest/test s'en protégeaient déjà.
 build: db-up fpctl      ## génère le site statique dans ./site
 	./bin/fpctl build site
+
+# --- Secondary pages (ballots, municipalities, companies, shareholders) -------
+# Three steps; see docs/publication-dynamique-conception.md, section 10.
+#
+#   1. export-json         the output nodes of the build (export-ballots, ...) read
+#                          the SQL views export.* and write one JSON per entity
+#                          straight into the fp-data bucket (S3); a node is
+#                          skipped when its tables and code have not changed
+#   2. fpserve serve       renders the pages on the fly from the bucket
+#                          (-secondary=auto: a static file wins when it exists)
+#   3. build-secondary     or writes them as static files from the same JSON
+#
+# The municipality dressing (neighbouring addresses, map, sponsorships) and
+# layout.json come from the site build, which writes them to the same bucket:
+# fpctl build site -export-bucket fp-data -skip-secondary-pages.
+# The export prerequisites (ingestion, materialized views) are declared in the
+# dependency tree: see fpctl list deps --pages, group "export".
+export-json: db-up fpctl  ## step 1: write one JSON per entity into the fp-data bucket
+	./bin/fpctl build export -export-bucket fp-data
+
+build-secondary:          ## step 3, static option: write the secondary pages into ./site from ./export
+	go run ./cmd/fpserve build -json export -out site
 
 verify: fpctl           ## contrôles de cohérence des données chargées
 	./bin/fpctl verify data

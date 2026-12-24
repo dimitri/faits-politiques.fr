@@ -213,8 +213,51 @@ var checks = []check{
 	},
 	{
 		name: "décomptes nominatifs concordants avec le relevé officiel",
-		query: `WITH calc AS (
-		   SELECT s.id, s.nb_pour, s.nb_contre, s.nb_abstentions,
+		// Known gaps: 34 ballots of the 15th and 16th legislatures whose NOMINAL
+		// list published by the Assembly covers fewer voters than its own official
+		// count (checked on the source JSON: none of the listed actors is missing
+		// from the database, the source list is shorter). The 46 votes of the
+		// ballots of May to July 2020 (health restrictions) and the one-vote gaps
+		// of 2018-2023 have no other nominal trace. The gap is stated EXACTLY: if
+		// the source fixes it, or if our count moves, the line becomes an anomaly
+		// again. No ballot of the 17th legislature is concerned.
+		query: `WITH connus(slug, d_pour, d_contre, d_abst) AS (VALUES
+			('an-15-1027',0,6,0),
+			('an-15-1028',0,7,0),
+			('an-15-1029',0,7,0),
+			('an-15-2418',1,0,0),
+			('an-15-2744',46,0,0),
+			('an-15-2751',0,46,0),
+			('an-15-2752',0,46,0),
+			('an-15-2761',0,46,0),
+			('an-15-2762',0,46,0),
+			('an-15-2766',0,3,0),
+			('an-15-2814',44,0,2),
+			('an-15-2816',46,0,0),
+			('an-15-2875',1,0,0),
+			('an-15-2876',1,0,0),
+			('an-15-2877',1,0,0),
+			('an-15-2887',0,1,0),
+			('an-15-2888',1,0,0),
+			('an-15-2889',0,1,0),
+			('an-15-2890',0,1,0),
+			('an-15-2892',0,1,0),
+			('an-15-2931',0,1,0),
+			('an-15-2932',0,1,0),
+			('an-15-2934',0,1,0),
+			('an-15-2935',0,1,0),
+			('an-15-2936',0,1,0),
+			('an-15-2937',0,1,0),
+			('an-15-2938',0,1,0),
+			('an-15-3778',1,0,0),
+			('an-15-3871',1,0,0),
+			('an-15-3872',1,0,0),
+			('an-16-1927',0,1,0),
+			('an-16-1929',1,0,0),
+			('an-16-1930',1,0,0),
+			('an-16-1948',0,0,1)),
+		   calc AS (
+		   SELECT s.id, s.slug, s.nb_pour, s.nb_contre, s.nb_abstentions,
 		          count(*) FILTER (WHERE b.position='FOR')     c_pour,
 		          count(*) FILTER (WHERE b.position='AGAINST') c_contre,
 		          count(*) FILTER (WHERE b.position='ABSTAIN') c_abst
@@ -224,9 +267,13 @@ var checks = []check{
 		     -- porte sur tout le Parlement alors que seuls les votes français sont
 		     -- chargés. Les comparer serait une erreur de périmètre.
 		     AND s.institution = 'ASSEMBLEE_NATIONALE'
-		   GROUP BY 1,2,3,4)
-		 SELECT count(*) FROM calc
-		 WHERE nb_pour <> c_pour OR nb_contre <> c_contre OR nb_abstentions <> c_abst`,
+		   GROUP BY 1,2,3,4,5)
+		 SELECT count(*) FROM calc LEFT JOIN connus k USING (slug)
+		 WHERE (nb_pour <> c_pour OR nb_contre <> c_contre OR nb_abstentions <> c_abst)
+		   AND NOT (k.slug IS NOT NULL
+		            AND nb_pour - c_pour = k.d_pour
+		            AND nb_contre - c_contre = k.d_contre
+		            AND nb_abstentions - c_abst = k.d_abst)`,
 	},
 	{
 		name: "aucune période de validité vide",

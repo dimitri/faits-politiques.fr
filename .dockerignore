@@ -1,0 +1,17 @@
+# Docker build context: nothing large or nominative has a reason to enter it.
+# The Dockerfiles of this repository copy only what they name; this file also
+# prevents a future "COPY . ." from carrying enquete/, docs/partage/ or the
+# backups into an image layer.
+.git
+.claude
+bin
+site
+site.construction
+raw
+enquete
+docs/partage
+db/dump
+scripts/diagramme_worldline.py
+*.dump
+.env
+.env.*

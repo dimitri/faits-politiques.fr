@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
+	"strconv"
 	"strings"
 
 	"github.com/faits-politiques/faits-politiques/internal/bulkload"
@@ -121,12 +122,8 @@ func normalizeScrutins(ctx context.Context, pool *pgxpool.Pool,
 	personByUID map[string]int64, orgByUID map[string]int64,
 	unchanged bool, reason string, count, highWater int64) (int, int, error) {
 
-	var legID int64
-	if err := pool.QueryRow(ctx, `
-		INSERT INTO core.legislature (institution, numero, validity)
-		VALUES ('ASSEMBLEE_NATIONALE', 17, daterange('2024-07-07', NULL))
-		ON CONFLICT (institution, numero) DO UPDATE SET numero = EXCLUDED.numero
-		RETURNING id`).Scan(&legID); err != nil {
+	legIDs, err := ensureLegislatures(ctx, pool)
+	if err != nil {
 		return 0, 0, err
 	}
 
@@ -188,6 +185,24 @@ func normalizeScrutins(ctx context.Context, pool *pgxpool.Pool,
 	// copyMandates plus haut dans ce paquet.
 	rows2 := make([]scrutinRow, 0, len(all))
 	for _, s := range all {
+		// The legislature comes from the ballot itself (the source's "legislature"
+		// field), never from a constant: three archives, one per legislature,
+		// feed the same kind of record.
+		leg := s.Legislature.String()
+		// A ballot of the Congress (meeting at Versailles, uid "VTCG...") is
+		// numbered separately: no. 1 of the 16th legislature exists twice, in the
+		// Assembly and in the Congress, and the second is not an Assembly ballot.
+		// Outside the scope of this connector, reported rather than filed under a
+		// number that is not its own.
+		if !strings.HasPrefix(s.UID.String(), "VTANR") {
+			logs.Notice("ballot " + s.UID.String() + ": not an Assembly ballot (Congress), skipped")
+			continue
+		}
+		legID, ok := legIDs[leg]
+		if !ok {
+			logs.Notice("ballot " + s.UID.String() + ": unknown legislature " + strconv.Quote(leg) + ", skipped")
+			continue
+		}
 		// La granularité décrit ce que la SOURCE publie, jamais ce qu'on
 		// aimerait avoir (docs/perimetre.md §2.4).
 		gran := "GROUP"
@@ -208,15 +223,16 @@ func normalizeScrutins(ctx context.Context, pool *pgxpool.Pool,
 			objet = s.Titre
 		}
 		rows2 = append(rows2, scrutinRow{
-			uid: s.UID.String(), slug: "an-17-" + s.Numero.String(), numero: s.Numero.String(),
-			date: s.DateScrutin.String(), gran: gran, objet: objet,
+			uid: s.UID.String(), slug: "an-" + leg + "-" + s.Numero.String(), numero: s.Numero.String(),
+			legID: legID,
+			date:  s.DateScrutin.String(), gran: gran, objet: objet,
 			typeVote: s.TypeVote.LibelleTypeVote.String(), resultat: resultat,
 			votants: s.VoteSummary.VoterCount.Int(), pour: s.VoteSummary.Tally.Pour.Int(),
 			contre: s.VoteSummary.Tally.Contre.Int(), abstentions: s.VoteSummary.Tally.Abstentions.Int(),
 		})
 	}
 
-	sidByUID, err := copyScrutins(ctx, pool, legID, rows2)
+	sidByUID, err := copyScrutins(ctx, pool, rows2)
 	if err != nil {
 		return 0, 0, err
 	}
@@ -397,13 +413,56 @@ func normalizeScrutins(ctx context.Context, pool *pgxpool.Pool,
 type scrutinRow struct {
 	uid, slug, numero, date, gran, objet, typeVote, resultat string
 	votants, pour, contre, abstentions                       int
+	legID                                                    int64
+}
+
+// legislaturesAN lists the legislatures whose ballots are loaded, with their
+// span: the 15th from 21 June 2017, the 16th from 22 June 2022, the 17th from
+// 7 July 2024 (after the snap election of 30 June and 7 July 2024). These are
+// reading bounds for the ballots, not a statement about the mandate of each
+// member.
+var legislaturesAN = []struct {
+	numero         int
+	debut, finExcl string // empty finExcl: legislature in progress
+}{
+	{15, "2017-06-21", "2022-06-22"},
+	{16, "2022-06-22", "2024-06-10"},
+	{17, "2024-07-07", ""},
+}
+
+// ensureLegislatures creates the core.legislature rows of the Assembly and
+// returns their ids by number ("15", "16", "17").
+func ensureLegislatures(ctx context.Context, pool *pgxpool.Pool) (map[string]int64, error) {
+	ids := map[string]int64{}
+	for _, l := range legislaturesAN {
+		var id int64
+		var err error
+		if l.finExcl == "" {
+			err = pool.QueryRow(ctx, `
+				INSERT INTO core.legislature (institution, numero, validity)
+				VALUES ('ASSEMBLEE_NATIONALE', $1, daterange($2::date, NULL))
+				ON CONFLICT (institution, numero) DO UPDATE SET numero = EXCLUDED.numero
+				RETURNING id`, l.numero, l.debut).Scan(&id)
+		} else {
+			err = pool.QueryRow(ctx, `
+				INSERT INTO core.legislature (institution, numero, validity)
+				VALUES ('ASSEMBLEE_NATIONALE', $1, daterange($2::date, $3::date))
+				ON CONFLICT (institution, numero) DO UPDATE SET numero = EXCLUDED.numero
+				RETURNING id`, l.numero, l.debut, l.finExcl).Scan(&id)
+		}
+		if err != nil {
+			return nil, err
+		}
+		ids[strconv.Itoa(l.numero)] = id
+	}
+	return ids, nil
 }
 
 // copyScrutins upserte tous les scrutins d'un coup — une table temporaire,
 // une copie, un WITH...INSERT...RETURNING joint sur cette même table pour
 // retrouver l'id attribué à chaque source_uid, exactement le patron déjà
 // suivi par normalizeBodies (internal/an/normalize.go) pour la même raison.
-func copyScrutins(ctx context.Context, pool *pgxpool.Pool, legID int64, batch []scrutinRow) (map[string]int64, error) {
+func copyScrutins(ctx context.Context, pool *pgxpool.Pool, batch []scrutinRow) (map[string]int64, error) {
 	if len(batch) == 0 {
 		return map[string]int64{}, nil
 	}
@@ -416,18 +475,19 @@ func copyScrutins(ctx context.Context, pool *pgxpool.Pool, legID int64, batch []
 	if _, err := tx.Exec(ctx, `
 		CREATE TEMP TABLE tmp_scrutin (
 			uid text, slug text, numero text, date_seance text, gran text, objet text,
-			type_vote text, resultat text, votants int, pour int, contre int, abstentions int
+			type_vote text, resultat text, votants int, pour int, contre int, abstentions int,
+			leg_id bigint
 		) ON COMMIT DROP`); err != nil {
 		return nil, err
 	}
 	rows := make([][]any, len(batch))
 	for i, l := range batch {
 		rows[i] = []any{l.uid, l.slug, l.numero, l.date, l.gran, l.objet, l.typeVote,
-			nullable(l.resultat), l.votants, l.pour, l.contre, l.abstentions}
+			nullable(l.resultat), l.votants, l.pour, l.contre, l.abstentions, l.legID}
 	}
 	if _, err := tx.CopyFrom(ctx, pgx.Identifier{"tmp_scrutin"},
 		[]string{"uid", "slug", "numero", "date_seance", "gran", "objet", "type_vote",
-			"resultat", "votants", "pour", "contre", "abstentions"},
+			"resultat", "votants", "pour", "contre", "abstentions", "leg_id"},
 		pgx.CopyFromRows(rows)); err != nil {
 		return nil, err
 	}
@@ -436,13 +496,13 @@ func copyScrutins(ctx context.Context, pool *pgxpool.Pool, legID int64, batch []
 			INSERT INTO core.scrutin
 			  (slug, institution, legislature_id, source_uid, numero, date_seance,
 			   granularite, objet, type_vote, resultat, nb_votants, nb_pour, nb_contre, nb_abstentions)
-			SELECT slug, 'ASSEMBLEE_NATIONALE'::core.institution, $1, uid, numero, date_seance::date,
+			SELECT slug, 'ASSEMBLEE_NATIONALE'::core.institution, leg_id, uid, numero, date_seance::date,
 			       gran::core.scrutin_granularite, objet, type_vote, resultat, votants, pour, contre, abstentions
 			  FROM tmp_scrutin
 			ON CONFLICT (institution, source_uid) DO UPDATE SET objet = EXCLUDED.objet
 			RETURNING id, source_uid
 		)
-		SELECT source_uid, id FROM upsert`, legID)
+		SELECT source_uid, id FROM upsert`)
 	if err != nil {
 		return nil, fmt.Errorf("scrutins : %w", err)
 	}

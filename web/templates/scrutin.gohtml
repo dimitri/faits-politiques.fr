@@ -6,7 +6,7 @@
 <span class="sur">{{if .S.EstEuropean}}Scrutin nominatif
   {{else}}Scrutin public{{if .S.Number}} n° {{.S.Number}}{{end}}{{end}} ·
   {{.S.InstitutionName}}{{if not (or .S.EstEuropean .S.EstSenate)}} ·
-  17<sup>e</sup> législature{{end}} · {{.S.Date}}</span>
+  {{.S.Legislature}}<sup>e</sup> législature{{end}} · {{.S.Date}}</span>
 <h1>{{.S.TitleShort}}</h1>
 
 {{if .S.Truncated}}
@@ -97,7 +97,7 @@ ceux de l'Assemblée&nbsp;: objets différents, majorités différentes, groupes
 </div>
 <p class="cite" id="citation">faits-politiques.fr — <b>{{if .S.EstEuropean}}Scrutin nominatif
   {{else}}Scrutin public{{if .S.Number}} n° {{.S.Number}}{{end}}{{end}},
-  {{.S.InstitutionName}}{{if not (or .S.EstEuropean .S.EstSenate)}}, 17<sup>e</sup> législature{{end}},
+  {{.S.InstitutionName}}{{if not (or .S.EstEuropean .S.EstSenate)}}, {{.S.Legislature}}<sup>e</sup> législature{{end}},
   {{.S.Date}}</b>, identifiant <b>{{.S.SourceUID}}</b>.
   {{.Src.Attribution}}, consultée le {{.Src.Fetched}}, empreinte SHA-256
   <b>{{.Src.SHA}}</b>.</p>
@@ -217,7 +217,7 @@ axe gauche-droite que ce site ne produit pas.</p>
 <div class="bloc-gr">
 {{range .Groups}}<div class="g">
   <div class="nom"><b>{{.Name}}</b><span>{{.Total}} recensés</span></div>
-  <div class="grille">{{grille .For .Against .Abstention .Absent 0}}</div>
+  {{if $.Thin}}<div class="grille" data-grille="{{.For}},{{.Against}},{{.Abstention}},{{.Absent}},0"></div>{{else}}<div class="grille">{{grille .For .Against .Abstention .Absent 0}}</div>{{end}}
 </div>{{end}}
 </div>
 {{if gt .S.WithoutPosition 0}}
@@ -226,7 +226,7 @@ axe gauche-droite que ce site ne produit pas.</p>
     gap:.6rem;font-size:.83rem;margin-bottom:.5rem">
     <b style="font-weight:600">Sans position enregistrée</b>
     <span style="color:var(--attenue);font:400 .76rem/1 var(--mono)">{{nb .S.WithoutPosition}} sièges</span></div>
-  <div class="grille">{{grille 0 0 0 0 .S.WithoutPosition}}</div>
+  {{if .Thin}}<div class="grille" data-grille="0,0,0,0,{{.S.WithoutPosition}}"></div>{{else}}<div class="grille">{{grille 0 0 0 0 .S.WithoutPosition}}</div>{{end}}
 </div>
 {{end}}
 <div class="seuil-lg">
@@ -245,14 +245,14 @@ Code de non-couverture&nbsp;: <code>SENAT_BALLOT_SANS_GROUPE</code>.
 ce scrutin.{{end}}</p>{{end}}
 
 <h2>Votes nominatifs{{if .S.EstSenate}} des sénateurs{{end}}</h2>
-{{if .Votes}}
+{{if .NVotes}}
 <div class="filtre" data-filtre="nominatifs">
   <input type="search" placeholder="Filtrer par nom…" aria-label="Filtrer par nom">
   <button type="button" class="puce" aria-pressed="true">Tous</button>
   {{range .Groups}}<button type="button" class="puce" data-g="{{.Name}}">{{.Name}}</button>{{end}}
 </div>
-<p class="small muted"><span data-compte>{{len .Votes}}</span> lignes affichées sur
-  {{len .Votes}} positions enregistrées{{if gt .S.WithoutPosition 0}}, et {{nb .S.WithoutPosition}} sièges
+<p class="small muted"><span data-compte>{{.NVotes}}</span> lignes affichées sur
+  {{.NVotes}} positions enregistrées{{if gt .S.WithoutPosition 0}}, et {{nb .S.WithoutPosition}} sièges
   sans position{{end}}.</p>
 {{/* Le sigle du groupe n'est plus un lien ligne à ligne : le tableau
      « Positions par groupe », juste au-dessus, porte déjà le lien vers chacun.
@@ -261,13 +261,17 @@ ce scrutin.{{end}}</p>{{end}}
      mise en page mobile (data-l) passent pour la même raison dans la feuille
      de style : elles sont fixes, colonne par colonne. */}}
 <div class="scroll"><table class="pile nomin" id="nominatifs">
-<thead><tr><th>Député</th><th>Groupe</th><th>Position</th></tr></thead><tbody>
+<thead><tr><th>Député</th><th>Groupe</th><th>Position</th></tr></thead>
+{{if .Thin}}<tbody data-tbl="votes" data-src="{{.DataSrc}}" data-pers="{{.PeopleSrc}}" data-root="{{.Root}}"></tbody></table></div>
+<noscript><p class="note">Le relevé nominatif de ce scrutin ({{.NVotes}} positions) est chargé par un petit script.
+Le tableau «&nbsp;Positions par groupe&nbsp;», plus haut, donne les totaux sans JavaScript.</p></noscript>
+{{else}}<tbody>
 {{range .Votes}}<tr data-g="{{.Group}}">
 <td><a href="{{$.Root}}/depute/{{.Slug}}/">{{.Name}}</a></td>
 <td class="small z">{{.Group}}</td>
 <td><span class="pastille {{.Position}}">{{.PositionFr}}</span>{{if .Adjusted}}
   <span class="small muted">(mise au point)</span>{{end}}</td>
-</tr>{{end}}</tbody></table></div>
+</tr>{{end}}</tbody></table></div>{{end}}
 {{else}}<p class="nodata">Ce scrutin ne fait pas l'objet d'une publication nominative.</p>{{end}}
 
 <details class="plus" open>
@@ -284,10 +288,10 @@ ce scrutin.{{end}}</p>{{end}}
   </div>
 </details>
 
-{{if or .Previous .Suiv}}
+{{if or .Previous .Next}}
 <nav class="voisins">
   {{if .Previous}}<a href="{{.Root}}/scrutin/{{.Previous.Slug}}/"><span class="lb">← Scrutin précédent</span>{{.Previous.Object}}</a>{{else}}<span></span>{{end}}
-  {{if .Suiv}}<a href="{{.Root}}/scrutin/{{.Suiv.Slug}}/" style="text-align:right"><span class="lb">Scrutin suivant →</span>{{.Suiv.Object}}</a>{{end}}
+  {{if .Next}}<a href="{{.Root}}/scrutin/{{.Next.Slug}}/" style="text-align:right"><span class="lb">Scrutin suivant →</span>{{.Next.Object}}</a>{{end}}
 </nav>
 {{end}}
 {{end}}

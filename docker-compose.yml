@@ -104,6 +104,71 @@ services:
       retries: 30
       start_period: 10s
 
+  # S3 object store for the "secondary pages rendered on the fly" track
+  # (docs/publication-dynamique-conception.md, section 9): two buckets, fp-site
+  # (the static pages relayed by the proxy) and fp-data (one JSON object per
+  # entity, read by fpserve). SeaweedFS rather than MinIO: the minio/minio image
+  # is no longer published on Docker Hub or quay.io ("pull access denied"), so
+  # the minio service below no longer starts on a fresh machine. Same S3 API:
+  # fpctl build export -export-bucket and fpctl sync site work as they are with
+  # FP_S3_ENDPOINT=localhost:9092.
+  #
+  # With no identity configured, SeaweedFS accepts anonymous reads, as a public
+  # Scaleway bucket would, which is what fpserve assumes.
+  s3:
+    image: chrislusf/seaweedfs:latest
+    container_name: fp_s3
+    # volumeSizeLimitMB and volume.max: without them SeaweedFS reserves 30 GB
+    # volumes and, the machine's disk being shared, finds no free one after a few
+    # thousand objects ("Not enough data nodes").
+    command: server -dir=/data -s3 -s3.port=8333 -ip.bind=0.0.0.0 -master.volumeSizeLimitMB=256 -volume.max=200
+    ports:
+      - "127.0.0.1:9092:8333"   # API S3
+    volumes:
+      - "fp_s3_data:/data"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8333/ || exit 1"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+      start_period: 5s
+  # The Go server: main pages relayed, secondary pages rendered on the fly.
+  # Host network: the development database is the host cluster (localhost:5433),
+  # which does not listen on the Docker bridge. Profile "serveur": starts only on
+  # demand (docker compose --profile serveur up fpserve).
+  fpserve:
+    profiles: ["serveur"]
+    build:
+      context: .
+      dockerfile: docker/fpserve.Dockerfile
+    image: faits-politiques/fpserve:dev
+    container_name: fp_serve
+    network_mode: host
+    depends_on:
+      s3:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgres://fp:fp@localhost:5433/fp?sslmode=disable}
+    # auto: the static file of /site when it exists, else the page is rendered
+    # from the JSON objects of the fp-data bucket (ballots, municipalities,
+    # companies, shareholders), with no database.
+    command:
+      - serve
+      - -listen=:8088
+      - -static=/site
+      - -layout=/export/layout.json
+      - -templates=/app/web/templates
+      - -data=/app/data
+      - -origin=http://localhost:9092/fp-site
+      - -json=http://localhost:9092/fp-data
+      - -secondary=auto
+      - -cache-mb=256
+      - -cache-pages-mb=128
+    volumes:
+      - "${FP_SERVE_SITE:-./site}:/site:ro"
+      - "${FP_EXPORT:-./export}:/export:ro"
+
 volumes:
   fp_pgdata_debian:
   fp_minio_data:
+  fp_s3_data:

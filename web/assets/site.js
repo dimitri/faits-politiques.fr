@@ -79,25 +79,115 @@
 })();
 
 // Filtre local des relevés nominatifs : purement client, le site reste statique.
-(function(){
+// Rappelable : quand le relevé est chargé après coup (données JSON, ci-dessous),
+// le filtre est relié à ses lignes une fois qu'elles existent.
+function initFiltre(){
   var f=document.querySelector('[data-filtre]'); if(!f) return;
   var tbl=document.getElementById(f.dataset.filtre); if(!tbl) return;
   var lignes=[].slice.call(tbl.tBodies[0].rows), champ=f.querySelector('input'),
-      puces=[].slice.call(f.querySelectorAll('.puce')), grp='', cpt=f.querySelector('[data-compte]');
+      puces=[].slice.call(f.querySelectorAll('.puce')), cpt=f.querySelector('[data-compte]');
   function norm(s){return s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()}
-  function passe(){
-    var t=norm(champ?champ.value.trim():''), n=0;
+  f.__passe=function(){
+    var t=norm(champ?champ.value.trim():''), grp=f.__grp||'', n=0;
     lignes.forEach(function(tr){
       var ok=(!t||norm(tr.cells[0].textContent).indexOf(t)>=0)&&(!grp||tr.dataset.g===grp);
       tr.hidden=!ok; if(ok)n++;
     });
     if(cpt) cpt.textContent=n;
+  };
+  if(f.dataset.lie!=='1'){
+    f.dataset.lie='1';
+    if(champ) champ.addEventListener('input',function(){f.__passe()});
+    puces.forEach(function(b){b.addEventListener('click',function(){
+      puces.forEach(function(o){o.setAttribute('aria-pressed','false')});
+      b.setAttribute('aria-pressed','true'); f.__grp=b.dataset.g||''; f.__passe();
+    })});
   }
-  if(champ) champ.addEventListener('input',passe);
-  puces.forEach(function(b){b.addEventListener('click',function(){
-    puces.forEach(function(o){o.setAttribute('aria-pressed','false')});
-    b.setAttribute('aria-pressed','true'); grp=b.dataset.g||''; passe();
-  })});
+}
+initFiltre();
+
+// Thin pages (prototype, docs/publication-dynamique-conception.md, section 7):
+// the heavy tables (roll call of a ballot, council and results of a municipality)
+// are not in the HTML. They are read from a JSON file and written with the same
+// markup as the static HTML, so the stylesheet and the filter above apply as
+// they are. Without JavaScript, the page keeps its totals and its texts.
+// Two roll-call formats are understood: ballot/<slug>.json of the export
+// ({vote_groups, votes: [[person id, group, position, correction]]} with
+// people.json as [[id, slug, name]]) and the prototype's own ({g, p} with
+// people as [[slug, name]] indexed by position).
+(function(){
+  var NB='\u202f', POS={1:['FOR','Pour'],2:['AGAINST','Contre'],3:['ABSTAIN','Abstention'],
+    4:['ABSENT','Non-votant'],5:['NON_VOTING',"N'a pas pris part"]};
+  function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+  function nb(n){var s=String(Math.abs(Math.trunc(n))).replace(/\B(?=(\d{3})+(?!\d))/g,NB);return (n<0?'\u2212':'')+s}
+  function dec(v,d){var t=Math.abs(v).toFixed(d).split('.');var o=nb(+t[0]);if(t[1])o+=','+t[1];return (v<0?'\u2212':'')+o}
+  var cache={};
+  function charge(url){return cache[url]||(cache[url]=fetch(url).then(function(r){
+    if(!r.ok) throw new Error(url+' '+r.status); return r.json()}))}
+  var R={
+    votes:function(d,el,pers){
+      var root=el.dataset.root||'', h='', g, rows, who;
+      if(d.votes){ // export format: persons by id
+        var byId={}; pers.forEach(function(r){byId[r[0]]=[r[1],r[2]]});
+        g=d.vote_groups; rows=d.votes; who=function(v){return byId[v[0]]||['','?']};
+      } else {
+        g=d.g; rows=d.p; who=function(v){return pers[v[0]]};
+      }
+      rows.forEach(function(v){
+        var p=who(v), pos=POS[v[2]]||['','']; // [slug, "Family, Given"]
+        h+='<tr data-g="'+esc(g[v[1]])+'"><td><a href="'+root+'/depute/'+esc(p[0])+'/">'+esc(p[1])+'</a></td>'
+          +'<td class="small z">'+esc(g[v[1]])+'</td><td><span class="pastille '+pos[0]+'">'+pos[1]+'</span>'
+          +(v[3]?' <span class="small muted">(mise au point)</span>':'')+'</td></tr>';
+      });
+      return h;
+    },
+    elus:function(d,el){
+      var root=el.dataset.root||'';
+      return (d.e||[]).map(function(e){
+        return '<tr><td>'+(e[2]?'<a href="'+root+'/depute/'+esc(e[1])+'/">'+esc(e[0])+'</a>':esc(e[0]))+'</td>'
+          +'<td class="small z" data-l="Fonction">'+esc(e[3]||'conseiller')+'</td>'
+          +'<td class="small z" data-l="Depuis">'+esc(e[4])+'</td></tr>'}).join('');
+    },
+    listes:function(d){
+      return (d.l||[]).map(function(l){
+        return '<tr><td class="small">'+esc(l[0])+'</td><td class="small z">'+(l[1]?'<code>'+esc(l[1])+'</code>':'—')+'</td>'
+          +'<td class="n">'+nb(l[2])+'</td><td class="n">'+dec(l[3],1)+' %</td>'
+          +'<td class="n">'+(l[4]?l[4]:'<span class="z">0</span>')+'</td></tr>'}).join('');
+    },
+    tour1:function(d){
+      return (d.t||[]).map(function(l){
+        return '<tr><td class="small">'+esc(l[0])+'</td><td class="small z">'+(l[1]?'<code>'+esc(l[1])+'</code>':'—')+'</td>'
+          +'<td class="n">'+nb(l[2])+'</td><td class="n">'+dec(l[3],1)+' %</td></tr>'}).join('');
+    },
+    finances:function(d){
+      return (d.f||[]).map(function(f){
+        return '<tr><td>'+esc(f[0])+'</td><td class="n">'+esc(f[1])+'</td><td class="n z">'+esc(f[2])+'</td></tr>'}).join('');
+    },
+    securite:function(d){
+      return (d.s||[]).map(function(s){
+        return '<tr><td class="small">'+esc(s[0])+'</td>'+(s[1]
+          ?'<td colspan="2" class="n small z">non diffusé par le SSMSI — trop peu de faits pour publier sans identifier</td>'
+          :'<td class="n">'+esc(s[2])+'</td><td class="n">'+esc(s[3])+'</td>')+'</tr>'}).join('');
+    }
+  };
+  // The squares of a ballot: one per seat, from the totals already in the page.
+  [].forEach.call(document.querySelectorAll('[data-grille]'),function(el){
+    var n=el.dataset.grille.split(',').map(Number), cl=['p','c','a','nv','nr'], h='';
+    n.forEach(function(k,i){for(var j=0;j<k;j++)h+='<b class="'+cl[i]+'"></b>'});
+    el.innerHTML=h;
+  });
+  [].forEach.call(document.querySelectorAll('[data-tbl]'),function(el){
+    var f=R[el.dataset.tbl]; if(!f) return;
+    var jobs=[charge(el.dataset.src)];
+    if(el.dataset.pers) jobs.push(charge(el.dataset.pers));
+    Promise.all(jobs).then(function(r){
+      el.innerHTML=f(r[0],el,r[1]);
+      try{performance.mark('fp:'+el.dataset.tbl)}catch(e){} // mark to measure the display
+      if(el.dataset.tbl==='votes') initFiltre();
+    }).catch(function(e){
+      el.innerHTML='<tr><td colspan="3" class="small muted">Données indisponibles ('+esc(e.message)+').</td></tr>';
+    });
+  });
 })();
 
 // « Copier le lien » et « citer » : ce qui manquait au cas d'usage réel —

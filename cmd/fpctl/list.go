@@ -196,7 +196,7 @@ var stepComponents = map[string]struct {
 	SourceSlugs []string
 	Tables      []string
 }{
-	"download":  {SourceSlugs: []string{"an-amo", "an-amo-15", "an-amo-16", "an-dossiers", "an-scrutins"}},
+	"download":  {SourceSlugs: []string{"an-amo", "an-amo-15", "an-amo-16", "an-dossiers", "an-scrutins", "an-scrutins-15", "an-scrutins-16"}},
 	"partis":    {SourceSlugs: []string{"ches-2024", "vparty-v2", "cnccfp-comptes", "populist-v4"}},
 	"senat":     {SourceSlugs: []string{"senat-dosleg", "senat-senateurs"}},
 	"europe":    {SourceSlugs: []string{"howtheyvote"}},
