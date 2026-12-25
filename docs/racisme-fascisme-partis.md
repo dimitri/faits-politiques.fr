@@ -2,23 +2,47 @@
 
 > **Dossier** · version 1 · 25 décembre 2026
 >
-> Une grille de faits vérifiés et datés, pour chacun des partis représentés à l'Assemblée
-> nationale ou présents à la présidentielle de 2022 : décisions de justice visant leurs
-> dirigeants ou élus, réactions aux décisions de justice, exclusions et sanctions internes, textes
-> du parti, consignes de second tour, votes sur les textes de lutte contre le racisme, et ce que
-> leurs responsables affirment d'eux-mêmes. **Il ne note ni ne classe personne** : chaque fait dit
-> de quoi il s'agit, de quelle source il vient et, pour une décision de justice, à quel stade elle
-> en est. Pour chaque parti on relève aussi bien ce qui a été jugé ou reproché que ce qui a été
-> fait ou dit pour y répondre (exclusions, textes, votes, déclarations).
+> Les spécialistes ne s'accordent pas sur une définition du fascisme (voir [Le fascisme](fascisme-comprendre.md)),
+> mais leurs grilles posent des questions sur **la conduite** d'un parti plutôt que sur ses idées :
+> accepte-t-il de perdre une élection et de se voir condamner ? tolère-t-il la violence dans ses
+> rangs ? désigne-t-il un groupe comme ennemi ? Cette page réunit, pour chaque parti représenté à
+> l'Assemblée nationale ou présent à la présidentielle de 2022, **les faits datés et sourcés qui
+> renseignent ces questions**, et rien d'autre : décisions de justice, réactions à ces décisions,
+> exclusions et sanctions internes, textes du parti, consignes de second tour, votes, déclarations.
+> **Il ne note ni ne classe personne** : chaque fait dit de quoi il s'agit, de quelle source il vient
+> et, pour une décision de justice, à quel stade elle en est.
 
 ---
 
-## Avant-propos : à quoi sert cette grille
+## Avant-propos : à quoi sert cette grille, et pourquoi ces faits
 
 Quand un responsable politique affirme que les accusations de racisme ou de fascisme portées
 contre son parti sont infondées, ou qu'un adversaire est « raciste » ou « fasciste », la
 réponse utile n'est pas un autre qualificatif : c'est un fait daté, de source identifiée, dont on
 connaît le stade. Cette grille réunit ces faits pour tous les partis, de la même façon.
+
+**Pourquoi ces faits et pas d'autres ?** Le dossier [Le fascisme](fascisme-comprendre.md) montre
+que les spécialistes (Paxton, Eco, Stanley, Griffin, Levitsky et Ziblatt) ne tombent pas d'accord
+sur une définition, mais qu'ils s'accordent sur un point de méthode : regarder **ce qu'un parti
+fait** (ses actes, dans la durée) plus que ce qu'il dit de lui. Parmi leurs critères, certains sont
+des idées ou un style (le nationalisme, le mythe d'une renaissance, le culte du chef) : ils ne se
+constatent pas par des faits datés et ne figurent pas ici. Ceux qui se constatent se ramènent à
+cinq questions, et chaque rubrique de la grille sert à l'une d'elles :
+
+| La question | D'où elle vient | Les faits relevés |
+|---|---|---|
+| **Règles du jeu** : le parti accepte-t-il le résultat d'une élection et les décisions de justice, en n'usant que des recours prévus par la loi ? | Levitsky et Ziblatt (respect des règles démocratiques, légitimité des adversaires) ; Eco (le désaccord vu comme une trahison) | Réaction à une défaite électorale, réaction à une décision de justice, action visant le Conseil constitutionnel |
+| **Violence** : le parti tolère-t-il ou encourage-t-il la violence, y compris dans ses rangs ? | Paxton, Eco, Levitsky et Ziblatt (violence organisée, valorisée ou tolérée) | Réaction à des violences, sanction interne, pas de sanction rapportée, mise en examen |
+| **Groupes désignés** : le parti désigne-t-il un groupe comme ennemi ou comme inférieur ? Et s'engage-t-il par écrit contre le racisme ? | Eco, Stanley, Paxton (un groupe « pur » et des ennemis désignés) ; le droit français (provocation à la haine, injure raciste) | Décisions de justice, textes du parti, programme, propos de candidats, controverses, mobilisations, votes sur les textes contre le racisme |
+| **Alliances** : avec qui le parti s'allie-t-il, ou refuse-t-il de s'allier, face aux autres forces politiques ? | Paxton (l'arrivée au pouvoir avec l'aide d'élites conservatrices) | Consignes de second tour (une pratique électorale ordinaire : elles sont relevées pour la position de chaque parti face au RN et à la gauche, sans rien présumer) |
+| **Dire et faire** : ce que ses responsables disent de leur parti correspond-il aux faits ? | Paxton (on reconnaît un mouvement à ses actes, pas à ses programmes) | Affirmations relevées |
+
+**Ce que cela permet, et ne permet pas.** Ces faits documentent les cinq questions ; ils ne les
+tranchent pas. Un seul fait ne suffit jamais (Eco le dit lui-même), et un parti a normalement des
+faits de natures très différentes : une exclusion et un cas sans sanction, une condamnation et un
+texte. La grille ne permet donc de conclure ni qu'un parti est fasciste, ni qu'il ne l'est pas ;
+elle permet de vérifier une phrase précise (« jamais condamné », « a toujours exclu », « n'a jamais
+appelé à la violence ») contre les faits connus, parti par parti.
 
 Trois règles ont guidé sa construction :
 
@@ -44,32 +68,32 @@ Chaque parti est présenté avec les mêmes rubriques :
 
 1. **Décisions de justice** : ce que les tribunaux ont retenu à propos de propos tenus par ses
    dirigeants ou élus (provocation à la haine, injure raciste, contestation de crime contre
-   l'humanité, apologie du terrorisme), avec **le stade** de chaque procédure ;
+   l'humanité, apologie du terrorisme), avec **le stade** de chaque procédure (question « groupes
+   désignés ») ;
 2. **Autres faits** : une colonne « Nature » dit de quoi il s'agit, en mots simples, les mêmes pour
    tous les partis ;
-3. **Consignes de second tour** ;
-4. **Affirmations relevées** : ce que ses responsables disent de leur parti, avec la date.
+3. **Consignes de second tour** (question « alliances ») ;
+4. **Affirmations relevées** : ce que ses responsables disent de leur parti, avec la date (question « dire et faire »).
 
 Les natures de faits utilisées dans la colonne « Nature » :
 
-| Nature | Ce que c'est |
-|---|---|
-| **Texte du parti** | Un article des statuts, une charte ou un règlement de sanctions publié par le parti |
-| **Programme** | Une proposition d'un programme électoral |
-| **Sanction interne** | Une exclusion, une suspension ou un retrait d'investiture décidé par le parti |
-| **Pas de sanction rapportée** | La presse relève des propos ou des faits, et ne rapporte aucune sanction du parti |
-| **Propos de candidats** | Un constat de la presse sur des propos de candidats, avec la réaction du parti |
-| **Réaction à une décision de justice** | Ce qu'un responsable dit ou fait après un jugement, y compris le jugement d'un adversaire |
-| **Réaction à des violences** | Ce qu'un responsable dit ou fait après des violences ou des menaces |
-| **Action visant le Conseil constitutionnel** | Une saisine ou une demande qui met en cause le Conseil ou son président |
-| **Mobilisation** | Une manifestation ou une marche à laquelle le parti appelle ou participe |
-| **Mise en examen** | Une procédure en cours : **ce n'est pas une condamnation**, la personne est présumée innocente |
-| **Controverse et réactions** | Des propos contestés et les réactions qu'ils ont suscitées |
+| Nature | Ce que c'est | Question |
+|---|---|---|
+| **Texte du parti** | Un article des statuts, une charte ou un règlement de sanctions publié par le parti | Groupes désignés |
+| **Programme** | Une proposition d'un programme électoral | Groupes désignés |
+| **Sanction interne** | Une exclusion, une suspension ou un retrait d'investiture décidé par le parti | Violence |
+| **Pas de sanction rapportée** | La presse relève des propos ou des faits, et ne rapporte aucune sanction du parti | Violence |
+| **Propos de candidats** | Un constat de la presse sur des propos de candidats, avec la réaction du parti | Groupes désignés |
+| **Réaction à une décision de justice** | Ce qu'un responsable dit ou fait après un jugement, y compris le jugement d'un adversaire | Règles du jeu |
+| **Réaction à des violences** | Ce qu'un responsable dit ou fait après des violences ou des menaces | Violence |
+| **Action visant le Conseil constitutionnel** | Une saisine ou une demande qui met en cause le Conseil ou son président | Règles du jeu |
+| **Mobilisation** | Une manifestation ou une marche à laquelle le parti appelle ou participe | Groupes désignés ou règles du jeu, selon l'objet |
+| **Mise en examen** | Une procédure en cours : **ce n'est pas une condamnation**, la personne est présumée innocente | Violence |
+| **Controverse et réactions** | Des propos contestés et les réactions qu'ils ont suscitées | Groupes désignés |
 
 Aucun fait n'est classé « bon » ou « mauvais » : les tableaux disent ce qui s'est passé, et vous en
-tirez vos conclusions. Un même parti a normalement des faits de natures très différentes (une
-exclusion et un cas sans sanction, un texte et une condamnation) : ils se lisent ensemble, pas
-séparément, et ne s'additionnent pas.
+tirez vos conclusions. Les faits d'un même parti se lisent ensemble, pas séparément, et ne
+s'additionnent pas.
 
 **Consignes de second tour.** Les désistements et appels à voter ne disent rien du racisme
 d'un parti : ils sont relevés à part, pour documenter sa position face au Rassemblement national et
