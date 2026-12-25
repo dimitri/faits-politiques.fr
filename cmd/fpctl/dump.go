@@ -229,7 +229,7 @@ func uploadDumpFile(ctx context.Context, path, bucket, key string) error {
 	if err != nil {
 		return err
 	}
-	n, bytes, err := objectstore.SyncDir(ctx, c, bucket, tmp)
+	n, bytes, err := objectstore.SyncDir(ctx, c, bucket, tmp, false)
 	if err != nil {
 		return err
 	}

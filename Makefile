@@ -8,7 +8,7 @@ export DATABASE_URL
 # jamais pouvoir effacer le troisième.
 DEPLOY_DIR ?= /var/www/faits-politiques.fr
 
-.PHONY: db-up db-down db-image db-dump db-restore migrate ingest build test reset site man fpctl lint-delete-copy install export-json build-secondary
+.PHONY: db-up db-down db-image db-dump db-restore migrate ingest build test reset site man fpctl lint-delete-copy install export-json build-secondary staging
 
 db-up:            ## démarre Postgres local
 	docker compose up -d --wait db
@@ -117,6 +117,21 @@ export-json: db-up fpctl  ## step 1: write one JSON per entity into the fp-data 
 
 build-secondary:          ## step 3, static option: write the secondary pages into ./site from ./export
 	go run ./cmd/fpserve build -json export -out site
+
+# --- Staging under /fp ----------------------------------------------------------
+# The site built with the /fp prefix, its main pages in the bucket
+# fp-site-staging and its JSON objects in fp-data, served by the fpserve-staging
+# container (docker-compose.yml, profile "staging"). The "docs" reverse proxy of
+# the development machine forwards /fp/ to 127.0.0.1:8147.
+# DATABASE_URL must point at the development database (the host cluster, port 5433).
+STAGING_DIR ?= $(HOME)/dev/temp/fp-staging
+STAGING_ENV  = FP_S3_ENDPOINT=localhost:9092 FP_STAGING_SITE=$(STAGING_DIR)/site FP_STAGING_EXPORT=$(STAGING_DIR)/export
+staging: fpctl     ## build with root /fp, upload to the S3 buckets, (re)start fpserve-staging
+	mkdir -p $(STAGING_DIR)/export
+	$(STAGING_ENV) ./bin/fpctl build site -root /fp -skip-secondary-pages -export-bucket fp-data -out $(STAGING_DIR)/site
+	$(STAGING_ENV) ./bin/fpctl sync site -force -dir $(STAGING_DIR)/site -bucket fp-site-staging
+	curl -fsS http://localhost:9092/fp-data/layout.json -o $(STAGING_DIR)/export/layout.json
+	$(STAGING_ENV) docker compose --profile staging up -d --build --force-recreate fpserve-staging
 
 verify: fpctl           ## contrôles de cohérence des données chargées
 	./bin/fpctl verify data
