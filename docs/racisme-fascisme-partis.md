@@ -6,9 +6,10 @@
 > nationale ou présents à la présidentielle de 2022 : décisions de justice visant leurs
 > dirigeants ou élus, réactions aux décisions de justice, exclusions et sanctions internes, textes
 > du parti, consignes de second tour, votes sur les textes de lutte contre le racisme, et ce que
-> leurs responsables affirment d'eux-mêmes. **Il ne note ni ne classe personne** : chaque fait
-> dit dans quel sens il va, de quelle source il vient et à quel stade en est la procédure. Les
-> faits qui vont dans un sens et dans l'autre figurent pour tous les partis.
+> leurs responsables affirment d'eux-mêmes. **Il ne note ni ne classe personne** : chaque fait dit
+> de quoi il s'agit, de quelle source il vient et, pour une décision de justice, à quel stade elle
+> en est. Pour chaque parti on relève aussi bien ce qui a été jugé ou reproché que ce qui a été
+> fait ou dit pour y répondre (exclusions, textes, votes, déclarations).
 
 ---
 
@@ -28,9 +29,9 @@ Trois règles ont guidé sa construction :
 2. **Le stade avant tout.** Une relaxe en première instance, une condamnation en appel, une
    condamnation définitive et une mise en examen ne se valent pas. Chaque ligne le dit. Une
    mise en examen n'est pas une condamnation, et la personne est présumée innocente.
-3. **Les deux sens, pour tous.** Pour chaque parti, on relève ce qui va dans le sens d'un
-   engagement contre le racisme et la violence (exclusion d'un membre, texte, vote) comme ce qui
-   va à l'encontre. Les allégations non jugées ne sont pas reprises ; au plus leur démenti.
+3. **Les mêmes rubriques pour tous.** Chaque parti est traité de la même façon, avec ce qui a été
+   jugé ou reproché comme avec ce qui a été fait ou dit en réponse. Les allégations non jugées ne
+   sont pas reprises ; au plus leur démenti.
 
 Le cadre juridique, les contrôles institutionnels et les statistiques sont dans le dossier
 [Le racisme en France](racisme-france-donnees.md).
@@ -39,26 +40,40 @@ Le cadre juridique, les contrôles institutionnels et les statistiques sont dans
 
 ## 1. Comment lire les tableaux
 
-**Quatre indicateurs** décrivent la nature des faits ; ils ne se résument pas à un chiffre et
-n'ont pas de poids relatif.
+Chaque parti est présenté avec les mêmes rubriques :
 
-| Code | Indicateur | Ce qu'on y range |
-|---|---|---|
-| **Pluralisme** | Acceptation du pluralisme et de l'alternance | Reconnaissance des résultats électoraux ; respect des décisions de justice et du Conseil constitutionnel ; recours aux voies légales |
-| **Violence** | Rejet de la violence politique | Condamnation publique de violences ; exclusion ou suspension de membres après des violences ou des propos racistes ou antisémites |
-| **Minorités** | Traitement des minorités | Engagements écrits contre le racisme ; mesures disciplinaires internes ; décisions de justice pour provocation à la haine ou injure raciste ; propositions de programme contestées en droit |
-| **Contre-pouvoirs** | Rapport aux contre-pouvoirs | Justice, presse, Conseil constitutionnel, autorités indépendantes ; réaction à la condamnation de ses propres élus |
+1. **Décisions de justice** : ce que les tribunaux ont retenu à propos de propos tenus par ses
+   dirigeants ou élus (provocation à la haine, injure raciste, contestation de crime contre
+   l'humanité, apologie du terrorisme), avec **le stade** de chaque procédure ;
+2. **Autres faits** : une colonne « Nature » dit de quoi il s'agit, en mots simples, les mêmes pour
+   tous les partis ;
+3. **Consignes de second tour** ;
+4. **Affirmations relevées** : ce que ses responsables disent de leur parti, avec la date.
 
-**Sens.** « Dans le sens » : le fait va dans le sens de ce que décrit l'indicateur (par exemple
-une exclusion pour propos racistes, ou le choix de faire appel d'une décision plutôt que de la
-contester). « Contraire » : il va à l'encontre. « Neutre » : contexte, ou fait qui ne tranche
-pas (par exemple une critique de la sévérité d'une peine, qui ne conteste pas la légitimité de la
-décision, ou une mise en examen).
+Les natures de faits utilisées dans la colonne « Nature » :
 
-**Consignes de second tour.** Les désistements et appels à voter ne sont pas un indicateur de
-racisme : ils sont relevés à part, pour documenter la position de chaque parti face au Rassemblement
-national et à la gauche. Chaque ligne dit **qui est visé** (« contre le RN » ou « contre la
-gauche ») et ne porte pas de sens.
+| Nature | Ce que c'est |
+|---|---|
+| **Texte du parti** | Un article des statuts, une charte ou un règlement de sanctions publié par le parti |
+| **Programme** | Une proposition d'un programme électoral |
+| **Sanction interne** | Une exclusion, une suspension ou un retrait d'investiture décidé par le parti |
+| **Pas de sanction rapportée** | La presse relève des propos ou des faits, et ne rapporte aucune sanction du parti |
+| **Propos de candidats** | Un constat de la presse sur des propos de candidats, avec la réaction du parti |
+| **Réaction à une décision de justice** | Ce qu'un responsable dit ou fait après un jugement, y compris le jugement d'un adversaire |
+| **Réaction à des violences** | Ce qu'un responsable dit ou fait après des violences ou des menaces |
+| **Action visant le Conseil constitutionnel** | Une saisine ou une demande qui met en cause le Conseil ou son président |
+| **Mobilisation** | Une manifestation ou une marche à laquelle le parti appelle ou participe |
+| **Mise en examen** | Une procédure en cours : **ce n'est pas une condamnation**, la personne est présumée innocente |
+| **Controverse et réactions** | Des propos contestés et les réactions qu'ils ont suscitées |
+
+Aucun fait n'est classé « bon » ou « mauvais » : les tableaux disent ce qui s'est passé, et vous en
+tirez vos conclusions. Un même parti a normalement des faits de natures très différentes (une
+exclusion et un cas sans sanction, un texte et une condamnation) : ils se lisent ensemble, pas
+séparément, et ne s'additionnent pas.
+
+**Consignes de second tour.** Les désistements et appels à voter ne disent rien du racisme
+d'un parti : ils sont relevés à part, pour documenter sa position face au Rassemblement national et
+à la gauche. Chaque ligne dit **qui est visé** (« contre le RN » ou « contre la gauche »).
 
 **Qualité de la source.** *officiel* : décision, journal officiel, statuts publiés par le parti.
 *déclaratif* : propos d'une personne rapporté dans le texte de son intervention. *presse* : article
@@ -84,7 +99,7 @@ mentionnés par la presse nationale, sont désignés sans nom : le fait compte, 
 
 *Ces décisions ne portent pas sur du racisme* : l'affaire des assistants parlementaires est une
 affaire de détournement de fonds publics. Elles figurent ici parce que la réaction à une décision
-de justice est l'un des indicateurs (Pluralisme, Contre-pouvoirs).
+de justice fait partie des faits relevés pour tous les partis.
 
 ---
 
@@ -121,25 +136,25 @@ résultat de recherche non ouvert, dont l'issue est inconnue.
 
 #### Autres faits
 
-| Indicateur | Sens | Date | Fait | Source |
-|---|---|---|---|---|
-| Pluralisme | Dans le sens | 24 avr. 2022 | Soir du second tour de la présidentielle, Marine Le Pen se dit battue : « le sort des urnes en a décidé autrement » ; elle critique aussi le mode de scrutin et qualifie son score d'« éclatante victoire » | [Public Sénat](https://www.publicsenat.fr/actualites/politique/marine-le-pen-battue-avec-418-des-voix-lance-la-campagne-des-legislatives-203614) [presse] |
-| Pluralisme | Contraire | 31 mars 2025 | Après sa condamnation, elle dénonce au JT de TF1 une « décision politique » et affirme que l'État de droit a été violé | [LCP](https://lcp.fr/actualites/ineligibilite-marine-le-pen-fustige-une-decision-politique-de-la-justice-et-confirme-qu) [presse] |
-| Pluralisme | Dans le sens | 31 mars 2025 | Dans la même intervention, elle annonce faire appel et vouloir « utiliser les voies de recours » | idem |
-| Contre-pouvoirs | Contraire | 1er avr. 2025 | Marine Le Pen dénonce « l'ingérence des magistrats dans l'élection présidentielle » ; [Jordan Bardella](/depute/jordan-bardella/) dénonce « la tyrannie des juges » | [AFP/DH](https://www.dhnet.be/dernieres-depeches/2025/04/01/premier-jour-dans-linconnu-pour-le-pen-et-le-rn-qui-lancent-la-contre-offensive-5QA4FQ3N7RFFHPOLVW3FENGYDI/) [presse] |
-| Violence | Dans le sens | 1er avr. 2025 | Même dépêche : Jordan Bardella condamne les menaces dont les magistrats ont fait l'objet | idem |
-| Contre-pouvoirs | Contraire | 2 et 6 avr. 2025 | Le RN appelle à manifester pour Marine Le Pen (6 avril, Paris) ; elle parle d'une « chasse aux sorcières » | [Public Sénat](https://www.publicsenat.fr/actualites/politique/marine-le-pen-condamnee-le-rn-joue-avec-le-feu-en-appelant-a-manifester-previent-christophe-bechu-horizons) [presse] |
-| Contre-pouvoirs | Contraire | 16-26 oct. 2026 | Des députés RN et UDR saisissent le Conseil constitutionnel pour obtenir la « démission d'office » de son président Richard Ferrand, à qui ils reprochent une prise de position contre la préférence nationale ; le Conseil répond le 26 octobre, sous la signature du doyen d'âge, que la procédure ne repose « sur aucune base constitutionnelle ». Jordan Bardella accuse les Sages d'utiliser « les institutions à des fins politiciennes » | [LCP](https://lcp.fr/actualites/demande-de-demission-d-office-de-richard-ferrand-le-conseil-constitutionnel-ecarte-la) [presse] |
-| Minorités | Dans le sens | 5 nov. 2022 | Statuts du RN, art. 1er : parti « attaché à l'égalité devant la loi de tous les citoyens français sans distinction d'origine, de race ou de religion ». Art. 8 : perte de la qualité de membre par « radiation ou exclusion pour motif grave » (motifs non détaillés) | [Statuts 2022](https://www.politicalpartydb.org/wp-content/uploads/2023/03/France_RassemblementNational_Statuts_2022.pdf) [officiel, copie tierce] |
-| Minorités | Dans le sens | 10 nov. 2023 | Le RN est « le premier parti à répondre présent » à la marche contre l'antisémitisme du 12 novembre 2023 ; le porte-parole du gouvernement estime qu'il n'y a pas sa place, LFI dénonce sa participation | [Public Sénat](https://www.publicsenat.fr/actualites/politique/presence-du-rn-a-la-marche-contre-lantisemitisme-cest-donner-lillusion-davoir-entame-une-autre-phase-de-son-histoire) [presse] |
-| Violence | Dans le sens | 3 juin 2021 | Une candidate aux départementales (Creuse) est désinvestie après des publications jugées racistes par l'AFP | [Times of Israel](https://fr.timesofisrael.com/une-candidate-rn-desinvestie-pour-des-propos-racistes-et-antisemites/) [presse] |
-| Violence | Dans le sens | 3 juil. 2024 | Une candidate du Calvados est écartée du second tour après la diffusion d'une photo avec un képi nazi, par « une décision concertée » des instances | [Public Sénat](https://www.publicsenat.fr/actualites/politique/deuxieme-tour-des-legislatives-qui-sont-ces-candidats-soutenus-par-le-rn-qui-se-desistent) [presse] |
-| Violence | Dans le sens | 8 juil. 2024 | Jordan Bardella qualifie de « propos abjects » ceux d'un député sortant visant les binationaux maghrébins et annonce une « commission des conflits » ; Marine Le Pen désavoue un autre député sortant, [Roger Chudeau](/depute/roger-chudeau/), qui avait évoqué une « double loyauté » des binationaux | [Times of Israel](https://fr.timesofisrael.com/le-rn-a-lepreuve-de-ses-deputes-brebis-galeuses/) [presse] |
-| Violence | Contraire | 8 juil. 2024 | Même article : « aucune sanction n'est confirmée » à la date de publication ; le RN n'a pas précisé quels élus passent en commission des conflits ; d'autres cas sont cités sans sanction mentionnée | idem |
-| Minorités | Contraire | 9 juil. 2024 | « Plusieurs dizaines » de candidats RN ont été pris en défaut pour des propos racistes, antisémites ou conspirationnistes pendant la campagne ; Jordan Bardella : « sur quelques circonscriptions, les choix que nous avons faits n'étaient pas les bons » | [Times of Israel](https://fr.timesofisrael.com/propos-racistes-et-antisemites-le-rn-face-a-ses-faiblesses/) [presse] |
-| Violence | Dans le sens | 5 févr. 2026 | Municipales : le RN retire l'investiture d'une tête de liste à Carpentras après la révélation par *Libération* de tweets racistes ; elle est suspendue du parti | [Brut](https://www.brut.media/fr/articles/france/politique/le-candidat-rn-a-carpentras-perd-son-investiture-apres-des-tweets-racistes) [presse] |
-| Violence | Contraire | 8 févr. 2026 | Même période, un candidat à Belfort n'est pas désinvesti malgré la révélation de son décompte de « prénoms à consonance étrangère » (formulation de l'AFP) | [Times of Israel](https://fr.timesofisrael.com/municipales-au-rn-encore-des-brebis-galeuses-et-toujours-pas-de-remede/) [presse] |
-| Violence | Dans le sens | 8-9 sept. 2026 | Un policier municipal de Carcassonne, adhérent et membre du service d'ordre, dont des propos racistes ont été enregistrés par sa caméra piéton, est exclu du RN ; le communiqué qualifie les propos de « pénalement répréhensibles » ; le parquet ouvre une enquête | [Le Petit Journal / AFP](https://lepetitjournal.com/fil-afp/rn-tourmente-propos-racistes-policier-membre-service-dordre-452940) [presse] |
+| Nature | Date | Fait | Source |
+|---|---|---|---|
+| Réaction à une défaite électorale | 24 avr. 2022 | Soir du second tour de la présidentielle, Marine Le Pen se dit battue : « le sort des urnes en a décidé autrement » ; elle critique aussi le mode de scrutin et qualifie son score d'« éclatante victoire » | [Public Sénat](https://www.publicsenat.fr/actualites/politique/marine-le-pen-battue-avec-418-des-voix-lance-la-campagne-des-legislatives-203614) [presse] |
+| Réaction à une décision de justice | 31 mars 2025 | Après sa condamnation, elle dénonce au JT de TF1 une « décision politique » et affirme que l'État de droit a été violé | [LCP](https://lcp.fr/actualites/ineligibilite-marine-le-pen-fustige-une-decision-politique-de-la-justice-et-confirme-qu) [presse] |
+| Réaction à une décision de justice | 31 mars 2025 | Dans la même intervention, elle annonce faire appel et vouloir « utiliser les voies de recours » | idem |
+| Réaction à une décision de justice | 1er avr. 2025 | Marine Le Pen dénonce « l'ingérence des magistrats dans l'élection présidentielle » ; [Jordan Bardella](/depute/jordan-bardella/) dénonce « la tyrannie des juges » | [AFP/DH](https://www.dhnet.be/dernieres-depeches/2025/04/01/premier-jour-dans-linconnu-pour-le-pen-et-le-rn-qui-lancent-la-contre-offensive-5QA4FQ3N7RFFHPOLVW3FENGYDI/) [presse] |
+| Réaction à des violences | 1er avr. 2025 | Même dépêche : Jordan Bardella condamne les menaces dont les magistrats ont fait l'objet | idem |
+| Réaction à une décision de justice | 2 et 6 avr. 2025 | Le RN appelle à manifester pour Marine Le Pen (6 avril, Paris) ; elle parle d'une « chasse aux sorcières » | [Public Sénat](https://www.publicsenat.fr/actualites/politique/marine-le-pen-condamnee-le-rn-joue-avec-le-feu-en-appelant-a-manifester-previent-christophe-bechu-horizons) [presse] |
+| Action visant le Conseil constitutionnel | 16-26 oct. 2026 | Des députés RN et UDR saisissent le Conseil constitutionnel pour obtenir la « démission d'office » de son président Richard Ferrand, à qui ils reprochent une prise de position contre la préférence nationale ; le Conseil répond le 26 octobre, sous la signature du doyen d'âge, que la procédure ne repose « sur aucune base constitutionnelle ». Jordan Bardella accuse les Sages d'utiliser « les institutions à des fins politiciennes » | [LCP](https://lcp.fr/actualites/demande-de-demission-d-office-de-richard-ferrand-le-conseil-constitutionnel-ecarte-la) [presse] |
+| Texte du parti | 5 nov. 2022 | Statuts du RN, art. 1er : parti « attaché à l'égalité devant la loi de tous les citoyens français sans distinction d'origine, de race ou de religion ». Art. 8 : perte de la qualité de membre par « radiation ou exclusion pour motif grave » (motifs non détaillés) | [Statuts 2022](https://www.politicalpartydb.org/wp-content/uploads/2023/03/France_RassemblementNational_Statuts_2022.pdf) [officiel, copie tierce] |
+| Mobilisation | 10 nov. 2023 | Le RN est « le premier parti à répondre présent » à la marche contre l'antisémitisme du 12 novembre 2023 ; le porte-parole du gouvernement estime qu'il n'y a pas sa place, LFI dénonce sa participation | [Public Sénat](https://www.publicsenat.fr/actualites/politique/presence-du-rn-a-la-marche-contre-lantisemitisme-cest-donner-lillusion-davoir-entame-une-autre-phase-de-son-histoire) [presse] |
+| Sanction interne | 3 juin 2021 | Une candidate aux départementales (Creuse) est désinvestie après des publications jugées racistes par l'AFP | [Times of Israel](https://fr.timesofisrael.com/une-candidate-rn-desinvestie-pour-des-propos-racistes-et-antisemites/) [presse] |
+| Sanction interne | 3 juil. 2024 | Une candidate du Calvados est écartée du second tour après la diffusion d'une photo avec un képi nazi, par « une décision concertée » des instances | [Public Sénat](https://www.publicsenat.fr/actualites/politique/deuxieme-tour-des-legislatives-qui-sont-ces-candidats-soutenus-par-le-rn-qui-se-desistent) [presse] |
+| Réaction à des propos d'élus | 8 juil. 2024 | Jordan Bardella qualifie de « propos abjects » ceux d'un député sortant visant les binationaux maghrébins et annonce une « commission des conflits » ; Marine Le Pen désavoue un autre député sortant, [Roger Chudeau](/depute/roger-chudeau/), qui avait évoqué une « double loyauté » des binationaux | [Times of Israel](https://fr.timesofisrael.com/le-rn-a-lepreuve-de-ses-deputes-brebis-galeuses/) [presse] |
+| Pas de sanction rapportée | 8 juil. 2024 | Même article : « aucune sanction n'est confirmée » à la date de publication ; le RN n'a pas précisé quels élus passent en commission des conflits ; d'autres cas sont cités sans sanction mentionnée | idem |
+| Propos de candidats | 9 juil. 2024 | « Plusieurs dizaines » de candidats RN ont été pris en défaut pour des propos racistes, antisémites ou conspirationnistes pendant la campagne ; Jordan Bardella : « sur quelques circonscriptions, les choix que nous avons faits n'étaient pas les bons » | [Times of Israel](https://fr.timesofisrael.com/propos-racistes-et-antisemites-le-rn-face-a-ses-faiblesses/) [presse] |
+| Sanction interne | 5 févr. 2026 | Municipales : le RN retire l'investiture d'une tête de liste à Carpentras après la révélation par *Libération* de tweets racistes ; elle est suspendue du parti | [Brut](https://www.brut.media/fr/articles/france/politique/le-candidat-rn-a-carpentras-perd-son-investiture-apres-des-tweets-racistes) [presse] |
+| Pas de sanction rapportée | 8 févr. 2026 | Même période, un candidat à Belfort n'est pas désinvesti malgré la révélation de son décompte de « prénoms à consonance étrangère » (formulation de l'AFP) | [Times of Israel](https://fr.timesofisrael.com/municipales-au-rn-encore-des-brebis-galeuses-et-toujours-pas-de-remede/) [presse] |
+| Sanction interne | 8-9 sept. 2026 | Un policier municipal de Carcassonne, adhérent et membre du service d'ordre, dont des propos racistes ont été enregistrés par sa caméra piéton, est exclu du RN ; le communiqué qualifie les propos de « pénalement répréhensibles » ; le parquet ouvre une enquête | [Le Petit Journal / AFP](https://lepetitjournal.com/fil-afp/rn-tourmente-propos-racistes-policier-membre-service-dordre-452940) [presse] |
 
 **Consignes de second tour (RN).** 1er et 7 juil. 2024 : Jordan Bardella qualifie d'« alliance du
 déshonneur » les retraits de candidats d'Ensemble au profit du bloc de gauche ([Public
@@ -187,9 +202,9 @@ dates de cassation viennent de la presse (voir § 6).
 
 #### Autres faits
 
-| Indicateur | Sens | Date | Fait | Source |
-|---|---|---|---|---|
-| Minorités | Contraire | 23 mars 2022 | Programme présidentiel d'Éric Zemmour décrit par Public Sénat : « grand ministère de la remigration », droit d'asile limité à « une centaine d'individus » par an, suppression du droit du sol et du regroupement familial, suppression des aides sociales aux étrangers extra-européens ; l'article relève que le regroupement familial est protégé par la charte des droits fondamentaux de l'UE et que plusieurs mesures seraient contraires au droit international | [Public Sénat](https://www.publicsenat.fr/actualites/politique/presidentielle-2022-eric-zemmour-detaille-son-programme-et-assume-le-terme) [presse] |
+| Nature | Date | Fait | Source |
+|---|---|---|---|
+| Programme | 23 mars 2022 | Programme présidentiel d'Éric Zemmour décrit par Public Sénat : « grand ministère de la remigration », droit d'asile limité à « une centaine d'individus » par an, suppression du droit du sol et du regroupement familial, suppression des aides sociales aux étrangers extra-européens ; l'article relève que le regroupement familial est protégé par la charte des droits fondamentaux de l'UE et que plusieurs mesures seraient contraires au droit international | [Public Sénat](https://www.publicsenat.fr/actualites/politique/presidentielle-2022-eric-zemmour-detaille-son-programme-et-assume-le-terme) [presse] |
 
 **Consignes de second tour (Reconquête).** 11 avr. 2022 : Éric Zemmour appelle à voter Marine Le Pen
 (« je ne me trompe pas d'adversaire »), contre Emmanuel Macron ([Public
@@ -212,10 +227,10 @@ retrouvée.*
 
 ### UDR (Union des droites pour la République)
 
-| Indicateur | Sens | Date | Fait | Source |
-|---|---|---|---|---|
-| Contre-pouvoirs | Contraire | 31 mars 2025 | [Éric Ciotti](/depute/eric-ciotti/), président du groupe UDR, sur X : « La France est-elle encore une démocratie ? » et « cabale judiciaire indigne » | [LCP](https://lcp.fr/actualites/marine-le-pen-les-reactions-politiques-a-l-ineligibilite-prononcee-a-l-encontre-de-la) [presse] |
-| Contre-pouvoirs | Contraire | 16-26 oct. 2026 | Des députés UDR, avec des députés RN, saisissent le Conseil constitutionnel pour obtenir la « démission d'office » de Richard Ferrand (voir RN) ; l'article ne rapporte pas de déclaration d'Éric Ciotti | [LCP](https://lcp.fr/actualites/demande-de-demission-d-office-de-richard-ferrand-le-conseil-constitutionnel-ecarte-la) [presse] |
+| Nature | Date | Fait | Source |
+|---|---|---|---|
+| Réaction à une décision de justice | 31 mars 2025 | [Éric Ciotti](/depute/eric-ciotti/), président du groupe UDR, sur X : « La France est-elle encore une démocratie ? » et « cabale judiciaire indigne » | [LCP](https://lcp.fr/actualites/marine-le-pen-les-reactions-politiques-a-l-ineligibilite-prononcee-a-l-encontre-de-la) [presse] |
+| Action visant le Conseil constitutionnel | 16-26 oct. 2026 | Des députés UDR, avec des députés RN, saisissent le Conseil constitutionnel pour obtenir la « démission d'office » de Richard Ferrand (voir RN) ; l'article ne rapporte pas de déclaration d'Éric Ciotti | [LCP](https://lcp.fr/actualites/demande-de-demission-d-office-de-richard-ferrand-le-conseil-constitutionnel-ecarte-la) [presse] |
 
 Aucune décision de justice visant l'UDR ou ses responsables dans le périmètre étudié. Aucune
 affirmation relevée. Éric Ciotti a été exclu des Républicains le 12 juin 2024 après avoir annoncé une
@@ -236,11 +251,11 @@ par le parquet de Paris ; la source n'a pas pu être ouverte.
 
 #### Autres faits
 
-| Indicateur | Sens | Date | Fait | Source |
-|---|---|---|---|---|
-| Contre-pouvoirs | Neutre | 31 mars 2025 | [Laurent Wauquiez](/depute/laurent-wauquiez/) : décision « très lourde et exceptionnelle » ; « il n'est pas sain » qu'une élue soit interdite de candidature. François-Xavier Bellamy : « jour très sombre pour la démocratie française » | [LCP](https://lcp.fr/actualites/marine-le-pen-les-reactions-politiques-a-l-ineligibilite-prononcee-a-l-encontre-de-la) [presse] |
-| Contre-pouvoirs | Contraire | 31 mars 2025 | Un sénateur LR de l'Oise dit ne « pas aimer cette jugocratie qui prive les électeurs de faire un choix » | [Public Sénat](https://www.publicsenat.fr/actualites/politique/ineligibilite-de-marine-le-pen-decision-previsible-ou-generatrice-dun-malaise-democratique) [presse] |
-| Contre-pouvoirs | Contraire | 16 oct. 2026 (article) | Le programme de [Bruno Retailleau](/depute/bruno-retailleau/) prévoit un référendum permettant de revenir sur une décision du Conseil constitutionnel (l'article ne le présente pas comme une réaction à l'affaire Ferrand) | [Public Sénat](https://www.publicsenat.fr/actualites/politique/marine-le-pen-demande-la-demission-de-richard-ferrand-le-president-du-conseil-constitutionnel-est-il-vraiment-sorti-de-sa-reserve) [presse] |
+| Nature | Date | Fait | Source |
+|---|---|---|---|
+| Réaction à une décision de justice | 31 mars 2025 | [Laurent Wauquiez](/depute/laurent-wauquiez/) : décision « très lourde et exceptionnelle » ; « il n'est pas sain » qu'une élue soit interdite de candidature. François-Xavier Bellamy : « jour très sombre pour la démocratie française » | [LCP](https://lcp.fr/actualites/marine-le-pen-les-reactions-politiques-a-l-ineligibilite-prononcee-a-l-encontre-de-la) [presse] |
+| Réaction à une décision de justice | 31 mars 2025 | Un sénateur LR de l'Oise dit ne « pas aimer cette jugocratie qui prive les électeurs de faire un choix » | [Public Sénat](https://www.publicsenat.fr/actualites/politique/ineligibilite-de-marine-le-pen-decision-previsible-ou-generatrice-dun-malaise-democratique) [presse] |
+| Programme | 16 oct. 2026 (article) | Le programme de [Bruno Retailleau](/depute/bruno-retailleau/) prévoit un référendum permettant de revenir sur une décision du Conseil constitutionnel (l'article ne le présente pas comme une réaction à l'affaire Ferrand) | [Public Sénat](https://www.publicsenat.fr/actualites/politique/marine-le-pen-demande-la-demission-de-richard-ferrand-le-president-du-conseil-constitutionnel-est-il-vraiment-sorti-de-sa-reserve) [presse] |
 
 **Alliance avec le RN et consignes de second tour (LR).** 12 juin 2024 : [Éric Ciotti](/depute/eric-ciotti/), président de LR, est exclu à l'unanimité du bureau politique (art. 5 du règlement intérieur) après avoir annoncé une alliance avec le RN ; Annie Genevard : il est « en rupture totale avec les statuts et la ligne portée par Les Républicains » ; il conteste la validité de la décision. 11 avr. 2022 : Valérie Pécresse annonce voter Emmanuel Macron « en
 conscience » ; LR adopte une motion disant qu'« aucune voix ne peut se porter sur Marine Le Pen »
@@ -258,10 +273,10 @@ Sénat](https://www.publicsenat.fr/actualites/politique/alliance-avec-le-rn-eric
 
 ### Renaissance (Ensemble pour la République)
 
-| Indicateur | Sens | Date | Fait | Source |
-|---|---|---|---|---|
-| Minorités | Dans le sens | statuts du 17 sept. 2022 | Corpus des valeurs, « La République » : l'adhésion « vaut engagement à combattre implacablement toutes les formes, anciennes et nouvelles, de racisme, d'antisémitisme et de haine contre les personnes LGBT+ ». Statuts, art. 17.1 : sanctions possibles (« le blâme », « la suspension temporaire », « l'exclusion définitive ») | [Corpus](https://utilisateur.parti-renaissance.fr/assets/corpus-des-valeurs-parti-renaissance.pdf) ; [Statuts](https://utilisateur.parti-renaissance.fr/assets/static/Statuts-Renaissance.pdf) [officiel] |
-| Contre-pouvoirs | Dans le sens | 6 avr. 2025 | [Gabriel Attal](/depute/gabriel-attal/), à Marine Le Pen : « Tu voles, tu payes ! » ; il accuse l'extrême droite d'attaquer les juges et les institutions | [LCP](https://lcp.fr/actualites/ineligibilite-tu-voles-tu-payes-lance-gabriel-attal-a-marine-le-pen-qui-denonce-une) [presse] |
+| Nature | Date | Fait | Source |
+|---|---|---|---|
+| Texte du parti | statuts du 17 sept. 2022 | Corpus des valeurs, « La République » : l'adhésion « vaut engagement à combattre implacablement toutes les formes, anciennes et nouvelles, de racisme, d'antisémitisme et de haine contre les personnes LGBT+ ». Statuts, art. 17.1 : sanctions possibles (« le blâme », « la suspension temporaire », « l'exclusion définitive ») | [Corpus](https://utilisateur.parti-renaissance.fr/assets/corpus-des-valeurs-parti-renaissance.pdf) ; [Statuts](https://utilisateur.parti-renaissance.fr/assets/static/Statuts-Renaissance.pdf) [officiel] |
+| Réaction à une décision de justice | 6 avr. 2025 | [Gabriel Attal](/depute/gabriel-attal/), à Marine Le Pen : « Tu voles, tu payes ! » ; il accuse l'extrême droite d'attaquer les juges et les institutions | [LCP](https://lcp.fr/actualites/ineligibilite-tu-voles-tu-payes-lance-gabriel-attal-a-marine-le-pen-qui-denonce-une) [presse] |
 
 **Consignes de second tour (Renaissance).** 1er juil. 2024 : Gabriel Attal, Premier ministre : « Pas une
 voix ne doit aller au Rassemblement national » ; appel au désistement des candidats arrivés
@@ -279,12 +294,12 @@ Aucune décision de justice relevée dans le périmètre ; aucune affirmation re
 ### MoDem
 
 Aucune décision de justice relevée pour des propos racistes dans le périmètre étudié. Faits hors
-sujet racisme mais utiles à l'indicateur Contre-pouvoirs :
+sujet racisme, relevés parce que la réaction à une décision de justice est documentée pour tous :
 
-| Indicateur | Sens | Date | Fait | Source |
-|---|---|---|---|---|
-| Contre-pouvoirs | Dans le sens | 5 févr. 2024 | Affaire des assistants d'eurodéputés : François Bayrou, président du MoDem, est relaxé ; le MoDem est condamné à 300 000 € d'amende pour complicité et recel de détournement de fonds publics ; Bayrou : « un cauchemar de sept années qui vient de s'achever par une décision sans contestation du tribunal » | [Public Sénat](https://www.publicsenat.fr/actualites/politique/proces-des-assistants-parlementaires-du-modem-francois-bayrou-relaxe) [presse] |
-| Contre-pouvoirs | Neutre | 31 mars 2025 | François Bayrou, Premier ministre, « troublé par l'énoncé du jugement » selon son entourage (*Le Parisien*) ; pas de déclaration directe rapportée | [LCP](https://lcp.fr/actualites/marine-le-pen-les-reactions-politiques-a-l-ineligibilite-prononcee-a-l-encontre-de-la) [presse] |
+| Nature | Date | Fait | Source |
+|---|---|---|---|
+| Décision de justice et réaction | 5 févr. 2024 | Affaire des assistants d'eurodéputés : François Bayrou, président du MoDem, est relaxé ; le MoDem est condamné à 300 000 € d'amende pour complicité et recel de détournement de fonds publics ; Bayrou : « un cauchemar de sept années qui vient de s'achever par une décision sans contestation du tribunal » | [Public Sénat](https://www.publicsenat.fr/actualites/politique/proces-des-assistants-parlementaires-du-modem-francois-bayrou-relaxe) [presse] |
+| Réaction à une décision de justice | 31 mars 2025 | François Bayrou, Premier ministre, « troublé par l'énoncé du jugement » selon son entourage (*Le Parisien*) ; pas de déclaration directe rapportée | [LCP](https://lcp.fr/actualites/marine-le-pen-les-reactions-politiques-a-l-ineligibilite-prononcee-a-l-encontre-de-la) [presse] |
 
 *Consigne de second tour.* 1er juil. 2024 : François Bayrou recommande de « regarder circonscription
 par circonscription » avant de décider d'un désistement. L'arrêt de la cour d'appel du 17 décembre
@@ -294,9 +309,9 @@ par circonscription » avant de décider d'un désistement. L'arrêt de la cour 
 
 ### Horizons
 
-| Indicateur | Sens | Date | Fait | Source |
-|---|---|---|---|---|
-| Pluralisme | Dans le sens | 2 avr. 2025 | [Christophe Béchu](/depute/christophe-bechu/), secrétaire général : le RN « joue avec le feu » en appelant à manifester ; « s'il y a des dérapages, des expressions de violence, ça desservira le RN bien plus que ça ne le servira » ; « il n'y a plus de justice » si les juges renoncent à des décisions conformes au droit à cause de rassemblements | [Public Sénat](https://www.publicsenat.fr/actualites/politique/marine-le-pen-condamnee-le-rn-joue-avec-le-feu-en-appelant-a-manifester-previent-christophe-bechu-horizons) [presse] |
+| Nature | Date | Fait | Source |
+|---|---|---|---|
+| Réaction à une mobilisation | 2 avr. 2025 | [Christophe Béchu](/depute/christophe-bechu/), secrétaire général : le RN « joue avec le feu » en appelant à manifester ; « s'il y a des dérapages, des expressions de violence, ça desservira le RN bien plus que ça ne le servira » ; « il n'y a plus de justice » si les juges renoncent à des décisions conformes au droit à cause de rassemblements | [Public Sénat](https://www.publicsenat.fr/actualites/politique/marine-le-pen-condamnee-le-rn-joue-avec-le-feu-en-appelant-a-manifester-previent-christophe-bechu-horizons) [presse] |
 
 *Consigne de second tour.* 1er juil. 2024 : Édouard Philippe : « Aucune voix ne doit se porter sur les
 candidats du Rassemblement national, ni sur ceux de la France insoumise » (contre le RN **et** contre
@@ -314,12 +329,12 @@ LFI). Aucune décision de justice ni affirmation relevée.
 
 #### Autres faits
 
-| Indicateur | Sens | Date | Fait | Source |
-|---|---|---|---|---|
-| Minorités | Dans le sens | version 2025 | Charte éthique : accès aux responsabilités « sans discriminations de sexes, d'âge ou d'origine » ; adhésion aux valeurs « d'égalité, de liberté, de solidarité, de laïcité, de justice et de paix » ; le texte ne mentionne pas explicitement le racisme | [Charte éthique](https://parti-socialiste.fr/wp-content/uploads/2026/06/charte-ethique_2025.pdf) [officiel] |
-| Contre-pouvoirs | Dans le sens | version 2025 | Même charte : les élus ou dirigeants « condamnés pour des délits […] contraires aux valeurs et principes du parti pourront être suspendus en cas de condamnation en première instance et exclus en cas de condamnation définitive » | idem |
-| Pluralisme | Dans le sens | 31 mars 2025 | Patrick Kanner, président du groupe PS au Sénat : « Les juges n'ont fait qu'appliquer la loi dans toute sa sévérité » ; le PS appelle à signer un texte « pour soutenir l'indépendance de la justice » ; [Emmanuel Grégoire](/depute/emmanuel-gregoire/) : « Personne n'est au-dessus des lois » | [Public Sénat](https://www.publicsenat.fr/actualites/politique/marine-le-pen-condamnee-ce-nest-pas-une-decision-politique-assure-patrick-kanner) [presse] |
-| Violence | Dans le sens | 17-18 févr. 2026 | Après la mort de Quentin Deranque à Lyon, [Olivier Faure](/depute/olivier-faure/) : « Le niveau de violence atteint est inacceptable. Dans une démocratie, personne ne devrait mourir pour ses idées » ; puis « LFI ne peut conserver la moindre ambiguïté avec tout mouvement violent » | [Public Sénat](https://www.publicsenat.fr/actualites/politique/on-na-plus-rien-a-faire-avec-lfi-au-ps-les-voix-se-multiplient-pour-couper-les-ponts-avec-jean-luc-melenchon-apres-le-deces-de-quentin-deranque) [presse] |
+| Nature | Date | Fait | Source |
+|---|---|---|---|
+| Texte du parti | version 2025 | Charte éthique : accès aux responsabilités « sans discriminations de sexes, d'âge ou d'origine » ; adhésion aux valeurs « d'égalité, de liberté, de solidarité, de laïcité, de justice et de paix » ; le texte ne mentionne pas explicitement le racisme | [Charte éthique](https://parti-socialiste.fr/wp-content/uploads/2026/06/charte-ethique_2025.pdf) [officiel] |
+| Texte du parti | version 2025 | Même charte : les élus ou dirigeants « condamnés pour des délits […] contraires aux valeurs et principes du parti pourront être suspendus en cas de condamnation en première instance et exclus en cas de condamnation définitive » | idem |
+| Réaction à une décision de justice | 31 mars 2025 | Patrick Kanner, président du groupe PS au Sénat : « Les juges n'ont fait qu'appliquer la loi dans toute sa sévérité » ; le PS appelle à signer un texte « pour soutenir l'indépendance de la justice » ; [Emmanuel Grégoire](/depute/emmanuel-gregoire/) : « Personne n'est au-dessus des lois » | [Public Sénat](https://www.publicsenat.fr/actualites/politique/marine-le-pen-condamnee-ce-nest-pas-une-decision-politique-assure-patrick-kanner) [presse] |
+| Réaction à des violences | 17-18 févr. 2026 | Après la mort de Quentin Deranque à Lyon, [Olivier Faure](/depute/olivier-faure/) : « Le niveau de violence atteint est inacceptable. Dans une démocratie, personne ne devrait mourir pour ses idées » ; puis « LFI ne peut conserver la moindre ambiguïté avec tout mouvement violent » | [Public Sénat](https://www.publicsenat.fr/actualites/politique/on-na-plus-rien-a-faire-avec-lfi-au-ps-les-voix-se-multiplient-pour-couper-les-ponts-avec-jean-luc-melenchon-apres-le-deces-de-quentin-deranque) [presse] |
 
 *Consignes de second tour.* 11 avr. 2022 : Anne Hidalgo appelle à voter Emmanuel Macron (contre le
 RN). 30 juin 2024 : Olivier Faure : les candidats du NFP doivent se retirer « dès lors qu'il y a un
@@ -346,13 +361,13 @@ condamnation de 2019 à Bobigny porte sur la rébellion).
 
 #### Autres faits
 
-| Indicateur | Sens | Date | Fait | Source |
-|---|---|---|---|---|
-| Pluralisme | Dans le sens | 31 mars 2025 | Communiqué de LFI : le mouvement « prend acte » de la décision, tout en refusant qu'un recours soit impossible pour un justiciable ; Jean-Luc Mélenchon : destituer un élu doit relever du peuple (référendum révocatoire, VIe République) | [LCP](https://lcp.fr/actualites/marine-le-pen-les-reactions-politiques-a-l-ineligibilite-prononcee-a-l-encontre-de-la) [presse] |
-| Violence | Dans le sens | 16 févr. 2026 | Après la mort de Quentin Deranque (14 févr., Lyon, en marge d'une conférence de Rima Hassan), [Mathilde Panot](/depute/mathilde-panot/) : « Nous ne cautionnerons jamais qu'on frappe un homme à terre » | [LCP](https://lcp.fr/actualites/mort-de-quentin-a-lyon-mathilde-panot-denonce-une-instrumentalisation-du-drame-visant-a) [presse] |
-| Violence | Dans le sens | 18 févr. 2026 | Le député [Raphaël Arnault](/depute/raphael-arnault/), cofondateur de la Jeune Garde (dissoute en juin 2025), met fin au contrat d'un collaborateur parlementaire interpellé dans l'enquête ; l'avocat de ce collaborateur dément toute responsabilité | [Public Sénat](https://www.publicsenat.fr/actualites/politique/on-na-plus-rien-a-faire-avec-lfi-au-ps-les-voix-se-multiplient-pour-couper-les-ponts-avec-jean-luc-melenchon-apres-le-deces-de-quentin-deranque) [presse] |
-| Violence | Neutre | 7 déc. 2026 | Deux anciens collaborateurs de Raphaël Arnault sont mis en examen pour meurtre et complicité ; Raphaël Arnault « n'est pas mis en cause dans la procédure » ; Mathilde Panot : « Raphaël Arnault ne démissionnera pas. Il a tout mon soutien ». **Une mise en examen n'est pas une condamnation.** Une autre source (AFP) parle de quatorze personnes proches de la Jeune Garde mises en examen : chiffres non recoupés avec un document judiciaire | [AFP/DH](https://www.dhnet.be/dernieres-depeches/2026/12/07/affaire-deranque-la-pression-monte-sur-raphael-arnault-lfi-fait-bloc-JEV7WZLWVZABXJSCJE7HTG67KM/) [presse] |
-| Minorités | Neutre | 26-27 févr. 2026 | Meeting à Lyon : Jean-Luc Mélenchon ironise sur la prononciation du nom « Epstein » (« Epstine », « fait plus russe »). Réactions rapportées : un responsable du Crif parle de « délire complotiste aux vrais relents antisémites » ; Marine Tondelier : « rien ne va dans ces propos » ; Jordan Bardella : un meeting aux « relents ouvertement antisémites » ; Mélenchon dénonce une « manipulation médiatique » | [La Libre / AFP](https://www.lalibre.be/dernieres-depeches/2026/02/27/epstine-melenchon-a-nouveau-accuse-dantisemitisme-2LRZERWQEJCCJOANMYVMPPTT7E/) [presse] |
+| Nature | Date | Fait | Source |
+|---|---|---|---|
+| Réaction à une décision de justice | 31 mars 2025 | Communiqué de LFI : le mouvement « prend acte » de la décision, tout en refusant qu'un recours soit impossible pour un justiciable ; Jean-Luc Mélenchon : destituer un élu doit relever du peuple (référendum révocatoire, VIe République) | [LCP](https://lcp.fr/actualites/marine-le-pen-les-reactions-politiques-a-l-ineligibilite-prononcee-a-l-encontre-de-la) [presse] |
+| Réaction à des violences | 16 févr. 2026 | Après la mort de Quentin Deranque (14 févr., Lyon, en marge d'une conférence de Rima Hassan), [Mathilde Panot](/depute/mathilde-panot/) : « Nous ne cautionnerons jamais qu'on frappe un homme à terre » | [LCP](https://lcp.fr/actualites/mort-de-quentin-a-lyon-mathilde-panot-denonce-une-instrumentalisation-du-drame-visant-a) [presse] |
+| Sanction interne | 18 févr. 2026 | Le député [Raphaël Arnault](/depute/raphael-arnault/), cofondateur de la Jeune Garde (dissoute en juin 2025), met fin au contrat d'un collaborateur parlementaire interpellé dans l'enquête ; l'avocat de ce collaborateur dément toute responsabilité | [Public Sénat](https://www.publicsenat.fr/actualites/politique/on-na-plus-rien-a-faire-avec-lfi-au-ps-les-voix-se-multiplient-pour-couper-les-ponts-avec-jean-luc-melenchon-apres-le-deces-de-quentin-deranque) [presse] |
+| Mise en examen | 7 déc. 2026 | Deux anciens collaborateurs de Raphaël Arnault sont mis en examen pour meurtre et complicité ; Raphaël Arnault « n'est pas mis en cause dans la procédure » ; Mathilde Panot : « Raphaël Arnault ne démissionnera pas. Il a tout mon soutien ». **Une mise en examen n'est pas une condamnation.** Une autre source (AFP) parle de quatorze personnes proches de la Jeune Garde mises en examen : chiffres non recoupés avec un document judiciaire | [AFP/DH](https://www.dhnet.be/dernieres-depeches/2026/12/07/affaire-deranque-la-pression-monte-sur-raphael-arnault-lfi-fait-bloc-JEV7WZLWVZABXJSCJE7HTG67KM/) [presse] |
+| Controverse et réactions | 26-27 févr. 2026 | Meeting à Lyon : Jean-Luc Mélenchon ironise sur la prononciation du nom « Epstein » (« Epstine », « fait plus russe »). Réactions rapportées : un responsable du Crif parle de « délire complotiste aux vrais relents antisémites » ; Marine Tondelier : « rien ne va dans ces propos » ; Jordan Bardella : un meeting aux « relents ouvertement antisémites » ; Mélenchon dénonce une « manipulation médiatique » | [La Libre / AFP](https://www.lalibre.be/dernieres-depeches/2026/02/27/epstine-melenchon-a-nouveau-accuse-dantisemitisme-2LRZERWQEJCCJOANMYVMPPTT7E/) [presse] |
 
 *Consignes de second tour.* 11 avr. 2022 : Jean-Luc Mélenchon : « Pas une seule voix à Madame Le Pen »,
 sans appel explicite à voter Macron (contre le RN). 1er juil. 2024 : « Nulle part nous ne permettrons
@@ -373,11 +388,11 @@ circonstances » (contre le RN). 3 juil. 2024 : un candidat LFI des Yvelines est
 
 ### Parti communiste français (PCF)
 
-| Indicateur | Sens | Date | Fait | Source |
-|---|---|---|---|---|
-| Minorités | Dans le sens | statuts du 39e congrès | Préambule : les luttes émancipatrices sont « féministes, humanistes, antiracistes, écologistes, pacifistes, anticolonialistes et anti-impérialistes, […] contre l'exclusion, les LGBTQI-phobies, et toutes les discriminations » | [Statuts](https://assets.nationbuilder.com/pcf/pages/15897/attachments/original/1684999315/document_-_Statuts_39e_Congr%C3%A8s.pdf) [officiel] |
-| Contre-pouvoirs | Neutre | 31 mars 2025 | Ian Brossat, sénateur : met en garde contre « une justice à 2 vitesses » | [Public Sénat](https://www.publicsenat.fr/actualites/politique/ineligibilite-de-marine-le-pen-decision-previsible-ou-generatrice-dun-malaise-democratique) [presse] |
-| Violence | Dans le sens | févr.-mars 2026 | Le communiqué du PCF condamne « les excès » de certains groupes se réclamant de l'antifascisme ; [Stéphane Peu](/depute/stephane-peu/) dénonce l'« instrumentalisation » du drame de Lyon | [LCP](https://lcp.fr/actualites/mort-de-quentin-quelles-consequences-politiques-a-trois-semaines-des-municipales-431549) [presse] |
+| Nature | Date | Fait | Source |
+|---|---|---|---|
+| Texte du parti | statuts du 39e congrès | Préambule : les luttes émancipatrices sont « féministes, humanistes, antiracistes, écologistes, pacifistes, anticolonialistes et anti-impérialistes, […] contre l'exclusion, les LGBTQI-phobies, et toutes les discriminations » | [Statuts](https://assets.nationbuilder.com/pcf/pages/15897/attachments/original/1684999315/document_-_Statuts_39e_Congr%C3%A8s.pdf) [officiel] |
+| Réaction à une décision de justice | 31 mars 2025 | Ian Brossat, sénateur : met en garde contre « une justice à 2 vitesses » | [Public Sénat](https://www.publicsenat.fr/actualites/politique/ineligibilite-de-marine-le-pen-decision-previsible-ou-generatrice-dun-malaise-democratique) [presse] |
+| Réaction à des violences | févr.-mars 2026 | Le communiqué du PCF condamne « les excès » de certains groupes se réclamant de l'antifascisme ; [Stéphane Peu](/depute/stephane-peu/) dénonce l'« instrumentalisation » du drame de Lyon | [LCP](https://lcp.fr/actualites/mort-de-quentin-quelles-consequences-politiques-a-trois-semaines-des-municipales-431549) [presse] |
 
 *Consigne de second tour.* 11 avr. 2022 : [Fabien Roussel](/depute/fabien-roussel/) appelle à « se servir du seul
 bulletin à notre disposition », c'est-à-dire le bulletin Macron et non le vote blanc (contre le RN).
@@ -387,11 +402,11 @@ Aucune décision de justice ni affirmation relevée.
 
 ### Les Écologistes
 
-| Indicateur | Sens | Date | Fait | Source |
-|---|---|---|---|---|
-| Minorités | Dans le sens | statuts de mars 2024 | Art. 3 (Valeurs) : « non-violence, respect de la diversité » ; art. 16 : cellules d'enquête sur « le harcèlement, les discriminations et les violences » | [Statuts](https://lesecologistes.fr/document/2TLrNhG1CUsDXa42e7GfPw/statuts-les-ecologistes-1.pdf) [officiel] |
-| Minorités / Violence | Dans le sens | févr. 2025 | Annexe 3 « manquements aux règles et grille des sanctions » : constituent des manquements l'« expression publique contraire aux valeurs des Écologistes » et les propos ou actes contraires aux valeurs de lutte contre « toutes les formes de violences, les discriminations et le harcèlement, y compris en dehors du cadre militant » ; sanctions allant jusqu'à l'exclusion | [Annexe 3](https://lesecologistes.fr/document/13C2VKr2vwplCniR6JTctO/annexe-3-manquements-aux-regles-et-grille-des-sanctions-fev2025.pdf) [officiel] |
-| Pluralisme | Dans le sens | 31 mars 2025 | [Cyrielle Chatelain](/depute/cyrielle-chatelain/) : « la preuve d'un système judiciaire qui fonctionne » ; [Guillaume Gontard](/depute/guillaume-gontard/) : « la démocratie, c'est aussi l'état de droit » | [LCP](https://lcp.fr/actualites/marine-le-pen-les-reactions-politiques-a-l-ineligibilite-prononcee-a-l-encontre-de-la) ; [Public Sénat](https://www.publicsenat.fr/actualites/politique/ineligibilite-de-marine-le-pen-decision-previsible-ou-generatrice-dun-malaise-democratique) [presse] |
+| Nature | Date | Fait | Source |
+|---|---|---|---|
+| Texte du parti | statuts de mars 2024 | Art. 3 (Valeurs) : « non-violence, respect de la diversité » ; art. 16 : cellules d'enquête sur « le harcèlement, les discriminations et les violences » | [Statuts](https://lesecologistes.fr/document/2TLrNhG1CUsDXa42e7GfPw/statuts-les-ecologistes-1.pdf) [officiel] |
+| Texte du parti | févr. 2025 | Annexe 3 « manquements aux règles et grille des sanctions » : constituent des manquements l'« expression publique contraire aux valeurs des Écologistes » et les propos ou actes contraires aux valeurs de lutte contre « toutes les formes de violences, les discriminations et le harcèlement, y compris en dehors du cadre militant » ; sanctions allant jusqu'à l'exclusion | [Annexe 3](https://lesecologistes.fr/document/13C2VKr2vwplCniR6JTctO/annexe-3-manquements-aux-regles-et-grille-des-sanctions-fev2025.pdf) [officiel] |
+| Réaction à une décision de justice | 31 mars 2025 | [Cyrielle Chatelain](/depute/cyrielle-chatelain/) : « la preuve d'un système judiciaire qui fonctionne » ; [Guillaume Gontard](/depute/guillaume-gontard/) : « la démocratie, c'est aussi l'état de droit » | [LCP](https://lcp.fr/actualites/marine-le-pen-les-reactions-politiques-a-l-ineligibilite-prononcee-a-l-encontre-de-la) ; [Public Sénat](https://www.publicsenat.fr/actualites/politique/ineligibilite-de-marine-le-pen-decision-previsible-ou-generatrice-dun-malaise-democratique) [presse] |
 
 *Consignes de second tour.* 11 avr. 2022 : Yannick Jadot appelle à voter Emmanuel Macron (contre le
 RN). 1er juil. 2024 : Marine Tondelier annonce le retrait des candidats écologistes arrivés en
@@ -449,8 +464,9 @@ décision juridictionnelle ouverte.
 ## 4. Les votes à l'Assemblée nationale
 
 Les votes sur l'ensemble d'un texte dont l'intitulé parle de haine, de racisme, d'antisémitisme,
-de discrimination ou d'esclavage, de la 15e à la 17e législature, par groupe politique (affiliation du
-député à la date du scrutin). Chaque case donne **pour / contre / abstention**, en nombre de députés
+de discrimination ou d'esclavage, de la 15e à la 17e législature, **par parti** (celui auquel le député
+est affilié à la date du scrutin). Les pages de scrutin du site comptent, elles, par groupe
+parlementaire, qui réunit parfois plusieurs partis : les totaux peuvent donc différer. Chaque case donne **pour / contre / abstention**, en nombre de députés
 **ayant voté** : les absents n'y figurent pas.
 
 | Scrutin | RN | UDR | LR | Ensemble | Horizons | MoDem | PS | Écologistes | PCF | LFI |
@@ -467,8 +483,8 @@ député à la date du scrutin). Chaque case donne **pour / contre / abstention*
 *Lecture.* Un vote sur un texte n'est pas une position sur le racisme : un groupe peut voter contre un
 texte qu'il juge inefficace, trop large ou contraire à une liberté, ou parce qu'il n'a pas obtenu un
 amendement. Les motifs ne sont pas dans le scrutin ; ils sont dans les explications de vote, que ce
-dossier ne reprend pas. Les groupes sont ceux de l'affiliation à la date du scrutin (« Ensemble »
-regroupe La République en Marche, puis Ensemble ; les cases vides indiquent un groupe inexistant ou
+dossier ne reprend pas. Les partis sont ceux de l'affiliation à la date du scrutin (« Ensemble »
+regroupe La République en Marche, puis Ensemble ; les cases vides indiquent un parti inexistant ou
 sans député votant à cette date). Les scrutins sur la restitution de biens culturels spoliés pendant
 les persécutions antisémites (2022, 2023) et sur des textes de discrimination sans lien avec l'origine
 (discrimination capillaire, projet parental) sont exclus de ce tableau.
@@ -483,7 +499,7 @@ les persécutions antisémites (2022, 2023) et sur des textes de discrimination 
   comptés comme des faits de parti seulement lorsque le parti a réagi (exclusion, désinvestiture,
   absence de sanction rapportée).
 - **Les décisions sans lien avec le racisme** (corruption, financement) : elles ne sont mentionnées
-  que lorsqu'elles éclairent la réaction à une décision de justice (Pluralisme, Contre-pouvoirs).
+  que lorsqu'elles éclairent la réaction à une décision de justice.
 - **Les affiliations incertaines** : une condamnation pour injure raciale visant un ancien sénateur
   dont l'appartenance politique à la date des faits n'a pas pu être établie n'est pas rattachée à un
   parti.
@@ -522,8 +538,8 @@ les persécutions antisémites (2022, 2023) et sur des textes de discrimination 
 
 - Citez **le fait, la date et le stade**, pas le qualificatif : « condamné en appel le 22 février
   2024, définitif en septembre 2025 » vaut mieux que « condamné pour racisme ».
-- Vérifiez **le sens de l'indicateur** : une exclusion rapportée n'efface pas les cas sans sanction
-  rapportés pour le même parti, et inversement.
+- Lisez **tous les faits d'un parti ensemble** : une exclusion rapportée n'efface pas les cas sans
+  sanction rapportés pour le même parti, et inversement.
 - Rapprochez **une affirmation d'un parti de ses faits** : chaque parti a ses propres lignes
   « affirmations relevées » ; lorsqu'il n'y en a pas, le dossier n'invente pas de citation.
 - Distinguez **une personne et un parti** : une condamnation de Jean-Marie Le Pen ou d'Éric Zemmour
