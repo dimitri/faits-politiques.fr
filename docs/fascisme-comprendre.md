@@ -303,6 +303,9 @@ décisions de justice documentent. Aucun parti n'est évalué dans ce dossier.
 
 ## 10. Pour aller plus loin
 
+- Sur le site : [Le racisme en France](racisme-france-donnees.md) (cadre juridique, contrôles,
+  chiffres) et la [grille de faits parti par parti](racisme-fascisme-partis.md) (décisions de
+  justice, exclusions, textes, votes, affirmations), qui ne note ni ne classe aucun parti.
 - Robert O. Paxton, *The Anatomy of Fascism*, 2004 (traduit : *Le fascisme en action*).
 - Umberto Eco, « Ur-Fascism », *The New York Review of Books*, 22 juin 1995.
 - Jason Stanley, *How Fascism Works*, 2018.
@@ -412,3 +415,4 @@ La **qualité** de chaque source est précisée entre crochets : *officiel* (ét
 ## Versions
 
 - **Version 1** (30 octobre 2026) : première rédaction.
+- **Version 2** (25 décembre 2026) : renvois vers les dossiers « Le racisme en France » et « Racisme et fascisme : les faits, parti par parti ».
