@@ -613,6 +613,7 @@ var TablesDirectes = []TableDirecte{
 	{"derived.autonomie_alimentaire", "lu directement par internal/sitegen — 1 186 lignes"},
 	{"derived.budget_sous_secteur", "lu directement par internal/sitegen — 124 lignes"},
 	{"derived.calories_par_hectare", "lu directement par internal/sitegen — 14 lignes"},
+	{"derived.depense_fiscale_retenue", "lu directement par internal/sitegen — 3 628 lignes"},
 	{"derived.dossier_budget_programme", "lu directement par internal/sitegen — 140 lignes"},
 	{"derived.fait_dossier_personne", "lu directement par internal/sitegen — 48 lignes"},
 	{"derived.poids_des_niveaux", "lu directement par internal/sitegen — 256 lignes"},

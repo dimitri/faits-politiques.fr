@@ -1234,6 +1234,10 @@ var checks = []check{
 		query: `SELECT count(DISTINCT annee) FROM derived.depense_fiscale_retenue
 		         WHERE nature = 'ENTREPRISES' AND annee BETWEEN 2018 AND 2025`,
 		min: 8,
+		// Les dépenses fiscales viennent de la source « dette », hors de la
+		// chaîne par défaut : sans cette ligne, build-full, qui n'ingère que la
+		// chaîne par défaut, trouvait 0 année et bloquait la publication.
+		sources: []string{"dette"},
 	},
 	{
 		// Le total d'ETP d'un établissement ne peut pas être inférieur à ses
