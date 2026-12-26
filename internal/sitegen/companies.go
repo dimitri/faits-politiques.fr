@@ -279,7 +279,7 @@ func (lv *Live) renderPage(t *template.Template, data any, path string) ([]byte,
 	if err := t.ExecuteTemplate(&buf, "base", data); err != nil {
 		return nil, err
 	}
-	return bytes.ReplaceAll(fixTypography(buf.Bytes()), []byte(placeholderCanonical),
+	return bytes.ReplaceAll(shareRepeatedPaths(fixTypography(buf.Bytes())), []byte(placeholderCanonical),
 		[]byte(lv.layout.CanonicalBase+path)), nil
 }
 

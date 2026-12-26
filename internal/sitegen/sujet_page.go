@@ -393,7 +393,7 @@ func dataOfPage(out, url string) template.HTML {
 	}
 	c := reThread.ReplaceAllString(string(m[1]), "")
 	c = reH1.ReplaceAllString(c, `<h2 class="h2"$1>$2</h2>`)
-	return template.HTML(c)
+	return template.HTML(string(sharedShapesOf(src)) + c)
 }
 
 // donneesCollectivites reprend, pour la page de sujet, une sélection de
@@ -419,7 +419,7 @@ func dataAuthorities(out, root string) template.HTML {
 
 	idx := reH2Any.FindAllStringSubmatchIndex(body, -1)
 	if len(idx) == 0 {
-		return template.HTML(body)
+		return template.HTML(string(sharedShapesOf(src)) + body)
 	}
 	before := body[:idx[0][0]] // la note « aucun président élu directement », avant le premier h2
 	sections := map[string]string{}
@@ -433,6 +433,7 @@ func dataAuthorities(out, root string) template.HTML {
 	}
 
 	var b strings.Builder
+	b.Write(sharedShapesOf(src))
 	b.WriteString(before)
 
 	// Les trois cartes, en onglets plutôt qu'empilées : un seul territoire à

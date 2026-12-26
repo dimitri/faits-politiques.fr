@@ -549,7 +549,7 @@ func writeAlways(t *template.Template, path string, data any) error {
 	if err := t.ExecuteTemplate(&buf, "base", data); err != nil {
 		return err
 	}
-	return os.WriteFile(path, fixTypography(buf.Bytes()), 0o644)
+	return os.WriteFile(path, shareRepeatedPaths(fixTypography(buf.Bytes())), 0o644)
 }
 
 func sources(ctx context.Context, pool *pgxpool.Pool) ([]SourceInfo, error) {

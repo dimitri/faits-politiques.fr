@@ -197,7 +197,7 @@ func (lv *Live) Render(m ScrutinModel, votes []VoteLine, thin bool, dataSrc, peo
 	}
 	// What rewriteCanonical does afterwards to every file of the static build:
 	// the token becomes the actual address of the page.
-	html := bytes.ReplaceAll(fixTypography(buf.Bytes()), []byte(placeholderCanonical),
+	html := bytes.ReplaceAll(shareRepeatedPaths(fixTypography(buf.Bytes())), []byte(placeholderCanonical),
 		[]byte(lv.layout.CanonicalBase+"/scrutin/"+m.S.Slug+"/"))
 	return html, nil
 }
