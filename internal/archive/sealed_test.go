@@ -32,3 +32,31 @@ func TestUsableFiles(t *testing.T) {
 		t.Error("NonEmptyFile : un fichier absent ou vide ne passe pas")
 	}
 }
+
+func TestIsPage(t *testing.T) {
+	dir := t.TempDir()
+	write := func(name, body string) string {
+		path := filepath.Join(dir, name)
+		if err := os.WriteFile(path, []byte(body), 0o644); err != nil {
+			t.Fatal(err)
+		}
+		return path
+	}
+	for _, c := range []struct {
+		name, body string
+		want       bool
+	}{
+		{"page", "<html><head><title>IFI 2025</title></head></html>", true},
+		{"body mentions maintenance", "<title>Budget</title><p>site en maintenance</p>", true},
+		{"data", `{"total": 1}`, true},
+		{"maintenance", "<html><head><title>Impôts.gouv.fr – site en maintenance</title></head></html>", false},
+		{"empty", "", false},
+	} {
+		if got := IsPage(write(c.name, c.body)); got != c.want {
+			t.Errorf("IsPage(%s) = %v, want %v", c.name, got, c.want)
+		}
+	}
+	if IsPage(filepath.Join(dir, "absent")) {
+		t.Error("IsPage: a missing file does not pass")
+	}
+}

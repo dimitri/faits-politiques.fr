@@ -8,10 +8,15 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"regexp"
 )
 
 // ErrEmptyResponse : l'adresse a répondu sans erreur, mais avec un corps vide.
 var ErrEmptyResponse = errors.New("réponse vide")
+
+// ErrDocumentRefused: the publisher answered that it will not serve the
+// document (403, 404, 410). FetchUsable then reads the last sealed copy.
+var ErrDocumentRefused = errors.New("document refused by the publisher")
 
 // FetchUsable télécharge url et, quand l'adresse ne rend plus le document
 // attendu — corps vide, ou fichier que usable refuse : page d'accueil, page de
@@ -22,7 +27,7 @@ var ErrEmptyResponse = errors.New("réponse vide")
 func (a *Archive) FetchUsable(ctx context.Context, sourceID, runID int64, url, ext string,
 	usable func(path string) bool) (*Fetched, error) {
 	f, err := a.Fetch(ctx, sourceID, runID, url, ext)
-	if err != nil && !errors.Is(err, ErrEmptyResponse) {
+	if err != nil && !errors.Is(err, ErrEmptyResponse) && !errors.Is(err, ErrDocumentRefused) {
 		return nil, err
 	}
 	if err == nil && usable(f.Path) {
@@ -30,6 +35,9 @@ func (a *Archive) FetchUsable(ctx context.Context, sourceID, runID int64, url, e
 	}
 	sealed, date, errSealed := a.lastSealed(ctx, url, usable)
 	if errSealed != nil {
+		if err != nil {
+			errSealed = errors.Join(err, errSealed)
+		}
 		return nil, fmt.Errorf("%s ne sert plus le document attendu et aucune copie scellée n'est disponible : %w", url, errSealed)
 	}
 	fmt.Printf("  adresse sans le document attendu, copie scellée du %s relue — %s\n", date, url)
@@ -72,6 +80,26 @@ func NonEmptyFile(path string) bool {
 	info, err := os.Stat(path)
 	return err == nil && info.Size() > 0
 }
+
+// IsPage reports whether the file can be read as the requested page: it is not
+// empty and it is not a maintenance screen. Publishers serve such screens with
+// status 200, so only their title gives them away. A page that changed its text
+// still passes, so that a changed figure is reported and not hidden behind an
+// older copy.
+func IsPage(path string) bool {
+	f, err := os.Open(path)
+	if err != nil {
+		return false
+	}
+	defer f.Close()
+	head, err := io.ReadAll(io.LimitReader(f, 64<<10))
+	if err != nil || len(head) == 0 {
+		return false
+	}
+	return !maintenanceTitle.Match(head)
+}
+
+var maintenanceTitle = regexp.MustCompile(`(?i)<title[^>]*>[^<]*site en maintenance[^<]*</title>`)
 
 // IsPDF : le fichier commence comme un PDF et se termine par sa marque de fin ;
 // un transfert tronqué n'a pas cette dernière.

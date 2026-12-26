@@ -574,6 +574,9 @@ func (a *Archive) fetchOnce(ctx context.Context, sourceID int64, runID int64, ur
 		_, _ = a.Pool.Exec(ctx, `
 			INSERT INTO raw.retrieval (source_id, fetch_run_id, url, http_status)
 			VALUES ($1,$2,$3,$4)`, sourceID, runID, archivedURL, status)
+		if status == http.StatusForbidden || status == http.StatusNotFound || status == http.StatusGone {
+			return nil, fmt.Errorf("%s : HTTP %d : %w", url, status, ErrDocumentRefused)
+		}
 		return nil, fmt.Errorf("%s : HTTP %d", url, status)
 	}
 

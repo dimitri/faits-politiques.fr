@@ -226,9 +226,10 @@ func IngestFacts(ctx context.Context, pool *pgxpool.Pool, arch *archive.Archive)
 						ext = ".pdf"
 					}
 					// Une adresse qui ne rend plus le document (page
-					// d'accueil, PDF coupé, corps vide) laisse la preuve dans
-					// la dernière copie scellée, et le chargement le dit.
-					usable := archive.NonEmptyFile
+					// d'accueil, maintenance, PDF coupé, corps vide) laisse la
+					// preuve dans la dernière copie scellée, et le chargement
+					// le dit.
+					usable := archive.IsPage
 					if ext == ".pdf" {
 						usable = archive.IsPDF
 					}
