@@ -203,7 +203,11 @@ func IngestFacts(ctx context.Context, pool *pgxpool.Pool, arch *archive.Archive)
 			case f.JO != "":
 				q := `SELECT coalesce(titre_complet, titre, '') FROM jo.texte WHERE id = $1`
 				args := []any{f.JO}
-				if f.JOArticle != "" {
+				// "*": the phrase is searched in the whole text, for old laws
+				// whose articles are not numbered in the corpus.
+				if f.JOArticle == "*" {
+					q = `SELECT coalesce(string_agg(contenu, ' ' ORDER BY ordre), '') FROM jo.bloc WHERE texte_id = $1`
+				} else if f.JOArticle != "" {
 					q = `SELECT coalesce(string_agg(contenu, ' '), '') FROM jo.bloc WHERE texte_id = $1 AND article_num = $2`
 					args = append(args, f.JOArticle)
 				}

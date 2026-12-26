@@ -139,12 +139,13 @@ var families = []*Family{
 	// industrielle et les filières stratégiques (« Industrie et
 	// souveraineté », juste après).
 	{ID: "economie-entreprises", Name: "Économie et entreprises", Base: "sujets",
-		Intro: "L'État actionnaire, l'investissement public, l'emploi, la commande publique et les aides aux entreprises.",
+		Intro: "L'État actionnaire, l'investissement public, l'emploi, le temps de travail, la commande publique et les aides aux entreprises.",
 		Cofog: []string{"GF04"}, Topics: []*Topic{
 			{ID: "economie", Name: "Économie et participations de l'État", Doc: "economie-participations-donnees", Pages: []LinkPage{{"Dividendes et participations", "dividendes/"}}},
 			{ID: "investissement", Name: "Investissement et dividendes des entreprises", Doc: "investissement-entreprises-donnees"},
 			{ID: "nationalisation-privatisation", Name: "Nationalisations et privatisations", Doc: "nationalisation-privatisation-donnees"},
 			{ID: "emploi", Name: "Emploi et aides aux entreprises", Doc: "emploi-aides-entreprises-donnees"},
+			{ID: "temps-travail", Name: "Temps de travail", Doc: "temps-travail-donnees"},
 			{ID: "commande-publique", Name: "Commande publique et aides aux entreprises", Doc: "commande-publique-aides-2017-2027-donnees", Sub: []*Topic{
 				{ID: "commande-publique-societes-recentes", Name: "Sociétés créées peu avant un marché ou une aide", Hook: "Combien de sociétés obtiennent un marché public ou une aide d'État d'au moins 400 000 euros dans les huit mois qui suivent leur création, sans les nommer.", Doc: "commande-publique-societes-recentes-donnees"},
 			}},

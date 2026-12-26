@@ -725,6 +725,10 @@ var catalogue = []Source{
 		}},
 
 	// --- economie : appareil productif, commerce, entreprises, numérique.
+	{Nom: "working-time", Categorie: CategorieEconomie, Description: "working time, employment and hourly productivity (Eurostat, OECD)",
+		Executer: func(ctx context.Context, pool *pgxpool.Pool, arch *archive.Archive, rawDir string) error {
+			return macro.IngestWorkingTime(ctx, pool, arch)
+		}},
 	{Nom: "appareil-productif", Categorie: CategorieEconomie, Description: "emploi par secteur (NACE A10) et délocalisations",
 		Executer: func(ctx context.Context, pool *pgxpool.Pool, arch *archive.Archive, rawDir string) error {
 			if err := macro.IngestSectorEmploymentNACE(ctx, pool, arch); err != nil {

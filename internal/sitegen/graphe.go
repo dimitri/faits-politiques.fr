@@ -1093,6 +1093,9 @@ func buildRegistry(env *environment) *pipeline.Registry {
 	addNode(region, "indochine-partition", nil, func(ctx context.Context, _ pipeline.Results) (*StatsIndochinaPartition, error) {
 		return loadIndochinaPartition(ctx, e.pool)
 	})
+	addNode(region, "temps-travail", nil, func(ctx context.Context, _ pipeline.Results) (map[string]template.HTML, error) {
+		return loadWorkingTime(ctx, e.pool)
+	})
 	addNode(region, "medecins-evolution", nil, func(ctx context.Context, _ pipeline.Results) (template.HTML, error) {
 		return loadSeriesDoctors(ctx, e.pool)
 	})
@@ -1107,7 +1110,7 @@ func buildRegistry(env *environment) *pipeline.Registry {
 		"carte-semi-conducteurs", "contributif-non-contributif", "carte-musees", "ecart-prix-dom", "alimentaire-dom",
 		"carte-etudiants", "carte-sru", "sru-prelevement", "effort-recherche", "sipri", "historique-immigration",
 		"age-depart-retraite", "taux-remplacement", "indochine-partition", "medecins-evolution",
-		"incendie-gironde",
+		"incendie-gironde", "temps-travail",
 	}
 	addNode(region, "sujets-data", topicsDeps, func(ctx context.Context, d pipeline.Results) (topicsReady, error) {
 		return topicsReady{}, buildTopicsData(ctx, e, d)
