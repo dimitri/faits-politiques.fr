@@ -500,7 +500,7 @@ var TablesDirectes = []TableDirecte{
 	{"core.dossier", "lu wholesale par dossiers.go/main.go, jamais agrégé — 15 607 lignes"},
 	{"core.topic_assignment", "lu par dossier/texte/scrutin dans europe.go/main.go, jamais agrégé — 86 499 lignes"},
 	{"ref.topic", "table de référence des thèmes EuroVoc — 1 846 lignes"},
-	{"core.protection_sociale", "lu wholesale par budget.go/cotisations.go, jamais agrégé — 15 654 lignes"},
+	{"core.protection_sociale", "lu wholesale par budget.go/cotisations.go, jamais agrégé — 8 826 lignes"},
 	{"core.depense_fiscale", "lu wholesale par depenses_fiscales.go, jamais agrégé — 8 732 lignes"},
 	{"core.depense_environnementale", "lu wholesale par ecologie.go, jamais agrégé — 1 503 lignes"},
 	{"core.texte_author", "lu directement par internal/sitegen — 0 lignes"},
