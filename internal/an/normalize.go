@@ -881,6 +881,17 @@ func copyMandates(ctx context.Context, tx pgx.Tx, batch []mandateRow) (int, erro
 		   AND m.validity && daterange(t.debut::date, t.fin::date, '[]')`); err != nil {
 		return 0, err
 	}
+	// Senate mandates of people the Senate connector also knows are not reset
+	// before this insert. A row with the same start is replaced, so that an end
+	// date published later is not rejected by the older open-ended row.
+	if _, err := tx.Exec(ctx, `
+		DELETE FROM core.mandate m
+		 USING tmp_mandat t
+		 WHERE t.mandate_type = 'SENATEUR' AND m.mandate_type = 'SENATEUR'
+		   AND m.institution = 'SENAT' AND m.person_id = t.person_id
+		   AND lower(m.validity) = t.debut::date`); err != nil {
+		return 0, err
+	}
 	res, err := tx.Exec(ctx, `
 		INSERT INTO core.mandate (person_id, mandate_type, institution, constituency, role, portefeuille, validity)
 		SELECT person_id, mandate_type::core.mandate_type, institution::core.institution,

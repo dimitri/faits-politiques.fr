@@ -25,13 +25,18 @@ func NormalizeMandates(ctx context.Context, pool *pgxpool.Pool) error {
 	}
 	defer tx.Rollback(ctx)
 
-	// Portée bornée à ce que ce connecteur produit : les mandats sénatoriaux
-	// rattachés à une personne portant un matricule du Sénat.
+	// The Assembly file publishes Senate mandates too, and for most senators it
+	// is the only dated source. So only the rows that overlap a period published
+	// by the Senate are replaced, its own earlier ones included; deleting every
+	// row of a known senator lost 1,733 mandates on each full reload.
 	if _, err := tx.Exec(ctx, `
 		DELETE FROM core.mandate m
+		 USING senat_raw.auteur a, core.person_identifier i
 		 WHERE m.mandate_type = 'SENATEUR' AND m.institution = 'SENAT'
-		   AND EXISTS (SELECT 1 FROM core.person_identifier i
-		               WHERE i.person_id = m.person_id AND i.scheme = 'SENAT_MATRICULE')`); err != nil {
+		   AND i.scheme = 'SENAT_MATRICULE' AND i.person_id = m.person_id
+		   AND i.value = trim(a.autmat)
+		   AND a.datdeb IS NOT NULL AND (a.datfin IS NULL OR a.datfin >= a.datdeb)
+		   AND m.validity && daterange(a.datdeb::date, coalesce(a.datfin::date, CURRENT_DATE), '[]')`); err != nil {
 		return err
 	}
 
