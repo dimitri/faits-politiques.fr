@@ -63,6 +63,43 @@ type jsCompany struct {
 	} `json:"accounts"`
 	Shareholders []jsHolding `json:"shareholders"`
 	Holdings     []jsHolding `json:"holdings"`
+
+	ActivityCode  *string `json:"activity_code"`
+	Closed        bool    `json:"closed"`
+	SizeCategory  *string `json:"size_category"`
+	ContractCount int     `json:"contract_count"`
+	Contracts     []struct {
+		Date    *string  `json:"date"`
+		Buyer   *string  `json:"buyer"`
+		Subject *string  `json:"subject"`
+		Amount  *float64 `json:"amount"`
+		Anomaly string   `json:"anomaly"`
+	} `json:"contracts"`
+	AidCount int `json:"aid_count"`
+	Aids     []struct {
+		Date      *string  `json:"date"`
+		Title     *string  `json:"title"`
+		Authority *string  `json:"authority"`
+		Amount    *float64 `json:"amount"`
+	} `json:"aids"`
+	LobbyRegister        bool `json:"lobby_register"`
+	DigitalContractCount int  `json:"digital_contract_count"`
+	ForeignParents       []struct {
+		Group   *string `json:"group"`
+		Country *string `json:"country"`
+	} `json:"foreign_parents"`
+	Officers []struct {
+		ID      int64  `json:"id"`
+		Name    string `json:"name"`
+		Role    string `json:"role"`
+		HasPage bool   `json:"has_page"`
+	} `json:"officers"`
+	CorporateOfficers []struct {
+		SIREN   *string `json:"siren"`
+		Name    *string `json:"name"`
+		Role    string  `json:"role"`
+		HasPage bool    `json:"has_page"`
+	} `json:"corporate_officers"`
 }
 
 type jsShareholder struct {
@@ -101,6 +138,18 @@ type AccountLine struct {
 	Closing, Kind, Revenue, EBITDA, NetIncome string
 }
 
+// ContractLine is one public contract the company was awarded.
+type ContractLine struct{ Date, Buyer, Subject, Amount, Caveat string }
+
+// AidLine is one public aid recorded under the company's SIREN.
+type AidLine struct{ Date, Title, Authority, Amount string }
+
+// OfficerLine is one current office in the company.
+type OfficerLine struct {
+	Name, Role string
+	URL        string // the officer's or the company's page, "" when there is none
+}
+
 // PageCompany is what company.gohtml reads.
 type PageCompany struct {
 	SIREN, Name, LEI, CreatedOn string
@@ -108,6 +157,17 @@ type PageCompany struct {
 	Accounts                    []AccountLine
 	Shareholders                []HoldingDate // who holds this company, by date
 	Holdings                    []HoldingDate // what this company holds, by date
+
+	Activity, Size       string
+	Closed               bool
+	ContractCount        int
+	Contracts            []ContractLine
+	AidCount             int
+	Aids                 []AidLine
+	LobbyRegister        bool
+	DigitalContractCount int
+	ForeignParents       []string
+	Officers             []OfficerLine
 }
 
 // PageShareholder is what shareholder.gohtml reads.
@@ -187,6 +247,51 @@ func CompanyPageFromJSON(b []byte, root string) (*PageCompany, error) {
 	p.Holdings = groupByDate(j.Holdings, func(h jsHolding) (string, string, string) {
 		return h.Company.Name, root + "/societe/" + h.Company.SIREN + "/", ""
 	})
+	p.Activity, p.Size, p.Closed = str(j.ActivityCode), sizeLabels[str(j.SizeCategory)], j.Closed
+	p.ContractCount, p.AidCount = j.ContractCount, j.AidCount
+	p.LobbyRegister, p.DigitalContractCount = j.LobbyRegister, j.DigitalContractCount
+	for _, c := range j.Contracts {
+		l := ContractLine{Date: str(c.Date), Buyer: str(c.Buyer), Subject: str(c.Subject)}
+		// An amount the source itself makes implausible is not shown.
+		switch {
+		case c.Anomaly == "aberrant":
+			l.Caveat = "montant incohérent dans la source"
+		case c.Amount != nil:
+			l.Amount = Amount(*c.Amount)
+			if c.Anomaly == "suspect" {
+				l.Caveat = "montant à vérifier"
+			}
+		}
+		p.Contracts = append(p.Contracts, l)
+	}
+	for _, a := range j.Aids {
+		l := AidLine{Date: str(a.Date), Title: str(a.Title), Authority: str(a.Authority)}
+		if a.Amount != nil {
+			l.Amount = Amount(*a.Amount)
+		}
+		p.Aids = append(p.Aids, l)
+	}
+	for _, f := range j.ForeignParents {
+		label := str(f.Group)
+		if c := str(f.Country); c != "" {
+			label += " (" + c + ")"
+		}
+		p.ForeignParents = append(p.ForeignParents, label)
+	}
+	for _, o := range j.Officers {
+		l := OfficerLine{Name: o.Name, Role: officeLabel(o.Role)}
+		if o.HasPage {
+			l.URL = fmt.Sprintf("%s/dirigeant/%d/", root, o.ID)
+		}
+		p.Officers = append(p.Officers, l)
+	}
+	for _, o := range j.CorporateOfficers {
+		l := OfficerLine{Name: str(o.Name), Role: officeLabel(o.Role)}
+		if o.HasPage && o.SIREN != nil {
+			l.URL = root + "/societe/" + *o.SIREN + "/"
+		}
+		p.Officers = append(p.Officers, l)
+	}
 	// Within a date, the largest holding first, ties by name.
 	for _, g := range p.Shareholders {
 		sortHoldingLines(g.Lines)
@@ -243,7 +348,8 @@ func (lv *Live) CompanySSR(ctx context.Context, src Source, siren string) ([]byt
 	}
 	lp := lv.layout
 	lp.Title = p.Name
-	lp.Description = p.Name + " (SIREN " + p.SIREN + ") : actionnaires déclarés, comptes publiés et participations, sourcés document par document."
+	lp.NoIndex = true
+	lp.Description = p.Name + " (SIREN " + p.SIREN + ") : marchés publics, aides, comptes, actionnaires et dirigeants, d'après les registres publics."
 	return lv.renderPage(lv.tplCompany, struct {
 		Layout
 		C *PageCompany
@@ -265,6 +371,7 @@ func (lv *Live) ShareholderSSR(ctx context.Context, src Source, slug string) ([]
 	}
 	lp := lv.layout
 	lp.Title = p.Name + " : participations déclarées"
+	lp.NoIndex = true
 	lp.Description = "Participations déclarées de " + p.Name + " au capital de sociétés, avec la date et la source de chacune."
 	return lv.renderPage(lv.tplShareholder, struct {
 		Layout
@@ -298,6 +405,7 @@ var viewKeys = []struct{ prefix, query string }{
 	{"ballot/", `SELECT doc FROM export.ballot WHERE slug = $1`},
 	{"municipality/", `SELECT doc FROM export.municipality WHERE code = $1`},
 	{"company/", `SELECT doc FROM export.company WHERE siren = $1`},
+	{"officer/", `SELECT doc FROM export.officer WHERE key = $1`},
 	{"shareholder/", `SELECT doc FROM export.shareholder WHERE slug = $1`},
 }
 

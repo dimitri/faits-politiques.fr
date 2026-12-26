@@ -33,7 +33,7 @@ func build(args []string) {
 	thresholds := fl.String("thresholds", "data/seuils.csv", "data/seuils.csv")
 	root := fl.String("root", "", "URL prefix of the site")
 	jobs := fl.Int("jobs", runtime.NumCPU(), "pages rendered in parallel")
-	kindsFlag := fl.String("kinds", "ballots,municipalities,companies,shareholders", "pages to write: any of ballots, municipalities, companies, shareholders")
+	kindsFlag := fl.String("kinds", "ballots,municipalities,companies,shareholders", "pages to write: any of ballots, municipalities, companies, shareholders, officers")
 	only := fl.String("only", "", "comma-separated keys to write: ballot slugs, INSEE codes, SIRENs, shareholder slugs (default: all)")
 	fl.Parse(args)
 
@@ -49,7 +49,7 @@ func build(args []string) {
 	}
 	opt := sitegen.BuildOptions{Out: *out, Jobs: *jobs,
 		Ballots: strings.Contains(*kindsFlag, "ballots"), Municipalities: strings.Contains(*kindsFlag, "municipalities"),
-		Companies: strings.Contains(*kindsFlag, "companies"), Shareholders: strings.Contains(*kindsFlag, "shareholders"),
+		Companies: strings.Contains(*kindsFlag, "companies"), Shareholders: strings.Contains(*kindsFlag, "shareholders"), Officers: strings.Contains(*kindsFlag, "officers"),
 		Only: map[string]bool{}}
 	for _, x := range strings.Split(*only, ",") {
 		if x = strings.TrimSpace(x); x != "" {

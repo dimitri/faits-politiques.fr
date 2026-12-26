@@ -195,6 +195,7 @@ type BuildOptions struct {
 	Municipalities bool            // write the municipality pages
 	Companies      bool            // write the company pages
 	Shareholders   bool            // write the shareholder pages
+	Officers       bool            // write the officer pages
 	Only           map[string]bool // keys to write: ballot slugs, INSEE codes, SIRENs, shareholder slugs (empty: all)
 }
 
@@ -229,6 +230,9 @@ func (lv *Live) Build(ctx context.Context, src Source, opt BuildOptions, report 
 		{opt.Shareholders, "shareholders",
 			func(ctx context.Context, k string) ([]byte, error) { return lv.ShareholderSSR(ctx, src, k) },
 			func(k string) string { return filepath.Join(opt.Out, "actionnaire", k, "index.html") }},
+		{opt.Officers, "officers",
+			func(ctx context.Context, k string) ([]byte, error) { return lv.OfficerSSR(ctx, src, k) },
+			func(k string) string { return filepath.Join(opt.Out, "dirigeant", k, "index.html") }},
 	}
 	for _, f := range families {
 		if !f.enabled {

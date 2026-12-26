@@ -404,7 +404,13 @@ func (d DirSink) Put(_ context.Context, key string, body []byte) (bool, error) {
 	if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
 		return false, err
 	}
-	return true, os.WriteFile(path, body, 0o644)
+	// Written aside then renamed: the server reads these files while an export
+	// runs, and must never see half an object.
+	tmp := path + ".tmp"
+	if err := os.WriteFile(tmp, body, 0o644); err != nil {
+		return false, err
+	}
+	return true, os.Rename(tmp, path)
 }
 
 // ExportKind describes one family of entities: the view to read, the column
@@ -422,6 +428,7 @@ var ExportKinds = []ExportKind{
 	{"municipalities", "export.municipality", "code", "municipality/"},
 	{"companies", "export.company", "siren", "company/"},
 	{"shareholders", "export.shareholder", "slug", "shareholder/"},
+	{"officers", "export.officer", "key", "officer/"},
 }
 
 // ExportOptions configures ExportViews.
@@ -452,6 +459,11 @@ func ExportViews(ctx context.Context, pool *pgxpool.Pool, sink Sink, opt ExportO
 		}
 		if err := exportKind(ctx, pool, sink, k, opt.Jobs, report); err != nil {
 			return fmt.Errorf("%s: %w", k.Name, err)
+		}
+		if k.Name == "companies" {
+			if err := exportCompanyNames(ctx, pool, sink, report); err != nil {
+				return fmt.Errorf("company names: %w", err)
+			}
 		}
 		if k.Name == "ballots" {
 			if err := exportPeople(ctx, pool, sink, report); err != nil {
@@ -518,7 +530,70 @@ func exportKind(ctx context.Context, pool *pgxpool.Pool, sink Sink, k ExportKind
 	if _, err := sink.Put(ctx, "index/"+k.Name+".json", idx); err != nil {
 		return err
 	}
+	// An entity that left the view (an officer who objected, a company now not
+	// to be disclosed) must not keep its object.
+	// An empty view is far more likely a materialized view not yet refreshed
+	// than every entity gone: nothing is removed then.
+	if p, ok := sink.(pruner); ok && len(keys) > 0 {
+		removed, err := p.Prune(k.Prefix, keys)
+		if err != nil {
+			return err
+		}
+		if removed > 0 {
+			report(fmt.Sprintf("%s: %d stale objects removed", k.Name, removed))
+		}
+	}
 	report(fmt.Sprintf("%s: %d entities, %d written", k.Name, total.Load(), written.Load()))
+	return nil
+}
+
+// pruner is implemented by the sinks that can delete the objects of entities
+// that no longer exist.
+type pruner interface {
+	Prune(prefix string, keys []string) (removed int, err error)
+}
+
+// Prune deletes the objects under prefix whose key is not listed.
+func (d DirSink) Prune(prefix string, keys []string) (int, error) {
+	keep := make(map[string]bool, len(keys))
+	for _, k := range keys {
+		keep[k+".json"] = true
+	}
+	dir := filepath.Join(d.Root, filepath.FromSlash(prefix))
+	entries, err := os.ReadDir(dir)
+	if os.IsNotExist(err) {
+		return 0, nil
+	}
+	if err != nil {
+		return 0, err
+	}
+	removed := 0
+	for _, e := range entries {
+		if e.IsDir() || keep[e.Name()] || !strings.HasSuffix(e.Name(), ".json") {
+			continue
+		}
+		if err := os.Remove(filepath.Join(dir, e.Name())); err != nil {
+			return removed, err
+		}
+		removed++
+	}
+	return removed, nil
+}
+
+func exportCompanyNames(ctx context.Context, pool *pgxpool.Pool, sink Sink, report func(string)) error {
+	var doc []byte
+	if err := pool.QueryRow(ctx, `SELECT coalesce(jsonb_agg(jsonb_build_array(siren, name) ORDER BY siren), '[]') FROM export.company_name`).Scan(&doc); err != nil {
+		return err
+	}
+	doc, err := compact(doc)
+	if err != nil {
+		return err
+	}
+	changed, err := sink.Put(ctx, CompanyNamesKey, doc)
+	if err != nil {
+		return err
+	}
+	report(fmt.Sprintf("%s: %d bytes, written: %v", CompanyNamesKey, len(doc), changed))
 	return nil
 }
 

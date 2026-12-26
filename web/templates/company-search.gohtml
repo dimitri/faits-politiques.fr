@@ -1,0 +1,19 @@
+{{define "content"}}
+<p class="fil"><a href="{{.Root}}/">Accueil</a> › <span>Sociétés</span></p>
+<span class="sur">Sociétés citées sur le site</span>
+<h1>Rechercher une société</h1>
+<p class="lede">Titulaires de marchés publics, bénéficiaires d'aides, inscrits au répertoire des représentants d'intérêts, groupes suivis&nbsp;: chaque société citée dans les données du site a sa page.</p>
+<form class="chercher-societe" method="get" action="{{.Root}}/societe/">
+  <label for="q">Nom ou SIREN</label>
+  <input type="search" id="q" name="q" value="{{.Q}}" minlength="3" maxlength="100" required>
+  <button type="submit">Chercher</button>
+</form>
+{{if .Q}}
+{{if .Matches}}
+{{if .More}}<p>Les {{len .Matches}} premiers résultats&nbsp;; précisez la recherche pour les réduire.</p>{{end}}
+<div class="scroll"><table>
+<thead><tr><th>Société</th><th>SIREN</th></tr></thead>
+<tbody>{{range .Matches}}<tr><td><a href="{{.URL}}">{{.Name}}</a></td><td class="small z">{{.SIREN}}</td></tr>{{end}}</tbody></table></div>
+{{else}}<p class="nodata">Aucune société citée ne correspond à «&nbsp;{{.Q}}&nbsp;» (au moins trois caractères).</p>{{end}}
+{{end}}
+{{end}}

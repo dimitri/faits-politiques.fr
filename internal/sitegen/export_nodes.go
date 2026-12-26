@@ -51,6 +51,7 @@ var exportNodes = []exportNode{
 	{"export-municipalities", "municipalities"},
 	{"export-companies", "companies"},
 	{"export-shareholders", "shareholders"},
+	{"export-officers", "officers"},
 }
 
 // dressingNode names the state of the municipality dressing, written by the node
@@ -64,8 +65,9 @@ const dressingNode = "municipality-dressing"
 var exportFiles = map[string][]string{
 	"export-ballots":        {"internal/sitegen/json_views.go", "internal/sitegen/export_nodes.go", "db/migrations/0217_json_views.sql"},
 	"export-municipalities": {"internal/sitegen/json_views.go", "internal/sitegen/export_nodes.go", "db/migrations/0217_json_views.sql"},
-	"export-companies":      {"internal/sitegen/json_views.go", "internal/sitegen/export_nodes.go", "db/migrations/0218_companies.sql"},
-	"export-shareholders":   {"internal/sitegen/json_views.go", "internal/sitegen/export_nodes.go", "db/migrations/0218_companies.sql"},
+	"export-companies":      {"internal/sitegen/json_views.go", "internal/sitegen/export_nodes.go", "db/migrations/0218_companies.sql", "db/migrations/0219_company_pages.sql"},
+	"export-shareholders":   {"internal/sitegen/json_views.go", "internal/sitegen/export_nodes.go", "db/migrations/0218_companies.sql", "db/migrations/0219_company_pages.sql"},
+	"export-officers":       {"internal/sitegen/json_views.go", "internal/sitegen/export_nodes.go", "db/migrations/0219_company_pages.sql"},
 }
 
 // IsExportNode says whether a section name is an output node.

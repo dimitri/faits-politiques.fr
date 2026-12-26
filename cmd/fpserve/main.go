@@ -128,6 +128,8 @@ type server struct {
 	dataTTL   time.Duration
 	sf        singleflight.Group
 	src       sitegen.Source // the JSON: object store (cached), directory or views
+	root      string         // URL prefix of the site, "" when it is at the root
+	companies companyIndex   // names, for the search of /societe/
 }
 
 func main() {
@@ -153,6 +155,7 @@ func serve(args []string) {
 	pool := fl.Int("pool", 8, "maximum database connections")
 	origin := fl.String("origin", "", "URL of the object store of the static site (proxy mode), e.g. http://s3:8333/fp-site")
 	jsonSrc := fl.String("json", "", "where the JSON objects are: object store URL (http://s3:8333/fp-data) or directory of an export")
+	experiments := fl.Bool("experiments", false, "serve /x/<mode>/, /data/ and /stats (needed by the s3 and pgthin modes); never on a public server")
 	root := fl.String("root", "", "URL prefix under which the site is mounted (staging under a path, e.g. /fp): "+
 		"links of the rendered pages carry it, and requests may carry it too")
 	secondary := fl.String("secondary", "auto", "mode of the secondary pages: "+
@@ -202,6 +205,7 @@ func serve(args []string) {
 		}
 	}
 	*root = strings.TrimRight(*root, "/")
+	s.root = *root
 	lv, err := sitegen.NewLive(*tpl, *layout, filepath.Join(*dataDir, "seuils.csv"), *root, pg)
 	if err != nil {
 		log.Fatal(err)
@@ -210,13 +214,23 @@ func serve(args []string) {
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("/healthz", func(w http.ResponseWriter, r *http.Request) { io.WriteString(w, "ok\n") })
-	mux.HandleFunc("/stats", s.stats)
-	mux.HandleFunc("/data/", s.data)
-	mux.HandleFunc("/x/", s.experiment)
+	// Cache counters, raw JSON objects and forced rendering modes: for
+	// measurements, never on a public server (the JSON carries the officers
+	// without the noindex of their pages).
+	if *experiments {
+		mux.HandleFunc("/stats", s.stats)
+		mux.HandleFunc("/data/", s.data)
+		mux.HandleFunc("/x/", s.experiment)
+	}
 	for _, k := range kinds {
 		mux.HandleFunc(k.prefix, func(w http.ResponseWriter, r *http.Request) { s.secondaryRoute(w, r, s.secondary, r.URL.Path) })
 	}
-	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) { s.primaryPage(w, r, s.primary, r.URL.Path) })
+	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+		if s.addSlash(w, r) {
+			return
+		}
+		s.primaryPage(w, r, s.primary, r.URL.Path)
+	})
 	log.Printf("fpserve: %s, primary=%s secondary=%s static=%s", *listen, *primary, *secondary, *static)
 	var h http.Handler = mux
 	if *root != "" {
@@ -442,6 +456,9 @@ var kinds = []kind{
 	{"company", "/societe/", func(ctx context.Context, lv *sitegen.Live, src sitegen.Source, id string) ([]byte, error) {
 		return lv.CompanySSR(ctx, src, id)
 	}},
+	{"officer", "/dirigeant/", func(ctx context.Context, lv *sitegen.Live, src sitegen.Source, id string) ([]byte, error) {
+		return lv.OfficerSSR(ctx, src, id)
+	}},
 	{"shareholder", "/actionnaire/", func(ctx context.Context, lv *sitegen.Live, src sitegen.Source, id string) ([]byte, error) {
 		return lv.ShareholderSSR(ctx, src, id)
 	}},
@@ -453,14 +470,51 @@ func (s *server) secondaryRoute(w http.ResponseWriter, r *http.Request, mode, p 
 			continue
 		}
 		id := strings.Trim(strings.TrimPrefix(p, k.prefix), "/")
+		// Companies, their officers and shareholders are not for search
+		// engines: the officers are natural persons.
+		if k.name == "company" || k.name == "officer" || k.name == "shareholder" {
+			w.Header().Set("X-Robots-Tag", "noindex, nofollow")
+		}
+		if id == "" && k.name == "company" {
+			s.companySearch(w, r)
+			return
+		}
 		if id == "" || strings.Contains(id, "/") {
 			s.primaryPage(w, r, "static", p) // the index page stays static
+			return
+		}
+		if !strings.HasSuffix(p, "/") && path.Ext(p) == "" {
+			s.redirectWithSlash(w, r, p)
 			return
 		}
 		s.secondaryPage(w, r, mode, p, k, id)
 		return
 	}
 	http.NotFound(w, r)
+}
+
+// addSlash redirects the address of a directory written without its final
+// slash, as a static file server does: the page has one address.
+func (s *server) addSlash(w http.ResponseWriter, r *http.Request) bool {
+	p := r.URL.Path
+	if strings.HasSuffix(p, "/") || path.Ext(p) != "" {
+		return false
+	}
+	st, err := os.Stat(filepath.Join(s.static, filepath.FromSlash(path.Clean("/"+p))))
+	if err != nil || !st.IsDir() {
+		return false
+	}
+	s.redirectWithSlash(w, r, p)
+	return true
+}
+
+func (s *server) redirectWithSlash(w http.ResponseWriter, r *http.Request, p string) {
+	// path.Clean keeps a request like //host from naming another site.
+	target := s.root + path.Clean("/"+p) + "/"
+	if r.URL.RawQuery != "" {
+		target += "?" + r.URL.RawQuery
+	}
+	http.Redirect(w, r, target, http.StatusPermanentRedirect)
 }
 
 // secondaryPage: the mode chooses where the page comes from.
@@ -543,6 +597,7 @@ func (s *server) secondaryPage(w http.ResponseWriter, r *http.Request, mode, p s
 	switch {
 	case errors.Is(err, sitegen.ErrUnknownBallot), errors.Is(err, sitegen.ErrUnknownMunicipality),
 		errors.Is(err, sitegen.ErrUnknownCompany), errors.Is(err, sitegen.ErrUnknownShareholder),
+		errors.Is(err, sitegen.ErrUnknownOfficer),
 		errors.Is(err, sitegen.ErrNotFound):
 		s.notFound(w)
 		return

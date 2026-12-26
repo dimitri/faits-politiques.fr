@@ -50,6 +50,15 @@ var Sections = map[string][]string{
 	},
 	"export-companies": {
 		"core.entreprise", "core.entreprise_comptes", "core.shareholder", "core.shareholding",
+		"core.public_contract", "core.aide_nominative", "core.representant_interet",
+		"core.marche_numerique", "core.filiale_groupe_etranger", "ref.unite_legale",
+		"inpi.entreprise", "inpi.mandat_social", "inpi.personne", "inpi.page_opposition",
+		"mv.company_cited", "mv.officer_scope",
+	},
+	"export-officers": {
+		"ref.unite_legale", "core.entreprise", "inpi.entreprise", "inpi.mandat_social",
+		"inpi.personne", "inpi.page_opposition", "mv.company_cited", "mv.officer_scope",
+		"inpi.lien_elu", "core.person", "core.mandate", "mv.person_actif", "ref.commune",
 	},
 	"export-shareholders": {
 		"core.entreprise", "core.shareholder", "core.shareholding",

@@ -3,18 +3,58 @@
 <p class="fil"><a href="{{.Root}}/">Accueil</a> › <span>Sociétés</span> › <span>{{$c.Name}}</span></p>
 <span class="sur">Société · SIREN {{$c.SIREN}}</span>
 <h1>{{$c.Name}}</h1>
-<p class="lede">Cette page rassemble ce que la société et les registres publics disent de son capital et de ses comptes, avec la date et la source de chaque donnée.</p>
+<p class="lede">Cette page rassemble ce que les registres et les données publiques disent de cette société&nbsp;: ses marchés publics, ses aides, ses comptes, son capital et ses dirigeants. <a href="{{.Root}}/societe/">Chercher une autre société</a>.</p>
 
 <h2>En bref</h2>
 <div class="scroll"><table class="pile"><tbody>
 <tr><th scope="row">SIREN</th><td>{{$c.SIREN}}</td></tr>
 {{if $c.CreatedOn}}<tr><th scope="row">Date de création au registre (INPI)</th><td>{{$c.CreatedOn}}</td></tr>{{end}}
+{{if $c.Closed}}<tr><th scope="row">État au répertoire SIRENE</th><td>cessée</td></tr>{{end}}
+{{if $c.Activity}}<tr><th scope="row">Code d'activité (NAF)</th><td>{{$c.Activity}}</td></tr>{{end}}
+{{if $c.Size}}<tr><th scope="row">Catégorie d'entreprise (INSEE)</th><td>{{$c.Size}}</td></tr>{{end}}
+{{if $c.ForeignParents}}<tr><th scope="row">Groupe étranger de rattachement</th><td>{{range $i, $g := $c.ForeignParents}}{{if $i}}, {{end}}{{$g}}{{end}}</td></tr>{{end}}
+{{if $c.LobbyRegister}}<tr><th scope="row">Répertoire des représentants d'intérêts (HATVP)</th><td><a href="https://www.hatvp.fr/le-repertoire/" target="_blank" rel="noopener">inscrite</a></td></tr>{{end}}
 {{if $c.LEI}}<tr><th scope="row">Identifiant d'entité juridique (LEI)</th><td>{{$c.LEI}}</td></tr>{{end}}
 <tr><th scope="row">Sur les sites publics</th><td>
   <a href="https://annuaire-entreprises.data.gouv.fr/entreprise/{{$c.SIREN}}" target="_blank" rel="noopener">Annuaire des entreprises</a> ·
   <a href="https://data.inpi.fr/entreprises/{{$c.SIREN}}" target="_blank" rel="noopener">INPI</a> ·
   <a href="https://www.bodacc.fr/pages/annonces-commerciales/?q={{$c.SIREN}}" target="_blank" rel="noopener">BODACC</a></td></tr>
 </tbody></table></div>
+
+{{if $c.ContractCount}}
+<h2>Marchés publics</h2>
+<p>{{$c.ContractCount}} marché{{if gt $c.ContractCount 1}}s{{end}} dans les données essentielles de la commande publique (DECP) où cette société figure comme titulaire{{if gt $c.ContractCount (len $c.Contracts)}}&nbsp;; les {{len $c.Contracts}} plus récents sont listés{{end}}. Le montant d'un marché à plusieurs titulaires n'est pas partagé entre eux.{{if $c.DigitalContractCount}} Dont {{$c.DigitalContractCount}} dans le numérique.{{end}}</p>
+<div class="scroll"><table>
+<thead><tr><th>Notification</th><th>Acheteur</th><th>Objet</th><th class="n">Montant</th></tr></thead>
+<tbody>{{range $c.Contracts}}<tr>
+  <td>{{.Date}}</td>
+  <td class="small">{{if .Buyer}}{{.Buyer}}{{else}}<span class="z">non identifié</span>{{end}}</td>
+  <td class="small">{{.Subject}}</td>
+  <td class="n">{{if .Amount}}{{.Amount}}{{else}}—{{end}}{{if .Caveat}} <span class="z small">({{.Caveat}})</span>{{end}}</td>
+</tr>{{end}}</tbody></table></div>
+{{end}}
+
+{{if $c.AidCount}}
+<h2>Aides publiques nominatives</h2>
+<p>{{$c.AidCount}} aide{{if gt $c.AidCount 1}}s{{end}} publiée{{if gt $c.AidCount 1}}s{{end}} sous ce SIREN{{if gt $c.AidCount (len $c.Aids)}}&nbsp;; les {{len $c.Aids}} plus récentes sont listées{{end}}.</p>
+<div class="scroll"><table>
+<thead><tr><th>Octroi</th><th>Autorité</th><th>Intitulé</th><th class="n">Montant nominal</th></tr></thead>
+<tbody>{{range $c.Aids}}<tr>
+  <td>{{.Date}}</td><td class="small">{{.Authority}}</td><td class="small">{{.Title}}</td>
+  <td class="n">{{if .Amount}}{{.Amount}}{{else}}—{{end}}</td>
+</tr>{{end}}</tbody></table></div>
+{{end}}
+
+{{if $c.Officers}}
+<h2>Dirigeants et associés</h2>
+<p>Les fonctions en cours que le registre national des entreprises (INPI) attribue dans cette société. Les commissaires aux comptes ne sont pas repris. Un nom mène à une fiche lorsqu'il a pu être rapproché d'un élu (même nom, même premier prénom, même mois de naissance), rapprochement non vérifié pièce par pièce.</p>
+<div class="scroll"><table>
+<thead><tr><th>Nom</th><th>Fonction</th></tr></thead>
+<tbody>{{range $c.Officers}}<tr>
+  <td>{{if .URL}}<a href="{{.URL}}" rel="nofollow">{{.Name}}</a>{{else}}{{.Name}}{{end}}</td>
+  <td class="small">{{.Role}}</td>
+</tr>{{end}}</tbody></table></div>
+{{end}}
 
 <h2>Actionnaires déclarés</h2>
 {{if $c.Shareholders}}

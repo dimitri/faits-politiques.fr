@@ -329,8 +329,8 @@ temps de construction et de transfert plutôt qu'un seuil franchi.
   la même passe de ponctuation que la construction (`internal/sitegen/live.go`), et sert les mêmes CSS et
   JS à empreinte. `/data/…` relaie les JSON par révision (`immutable`). Chaque réponse porte un
   `Server-Timing` qui sépare lecture des données et rendu. Compression gzip si le client l'accepte.
-- Cinq régimes de rendu, joignables séparément sous `/x/<régime>/…` et choisis pour la route normale par
-  `-secondaire` :
+- Cinq régimes de rendu, joignables séparément sous `/x/<régime>/…` (option `-experiments`, jamais sur un
+  serveur public) et choisis pour la route normale par `-secondaire` :
 
 | Régime | Données de la page | Relevé nominatif |
 |---|---|---|
