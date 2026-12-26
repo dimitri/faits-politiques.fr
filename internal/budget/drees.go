@@ -29,25 +29,26 @@ var SourceDREES = archive.Source{
 		"Le jeu est HIÉRARCHIQUE sur deux axes (ps_niveau 0-4, si_niveau 0-2) : sommer " +
 		"toutes les lignes compte chaque euro plusieurs fois. " +
 		"L'API Opendatasoft refuse offset + limit > 10 000 ; le chargement passe par " +
-		"/exports/json, qui rend les 15 654 lignes en un appel.",
+		"/exports/json, qui rend toutes les lignes en un appel. Depuis décembre 2026 " +
+		"l'export ne ventile plus par régime.",
 }
 
+// The export had a scheme dimension (nom_regime, then regime_nom) until
+// December 2026, when DREES removed it: since then each row is the total of one
+// financing sector over all schemes. It is stored under the label the source
+// used for that total.
+const allSchemes = "Total tous régimes"
+
 type dreesRow struct {
-	Annee     string `json:"annee"`
-	PsNiveau  string `json:"ps_niveau"`
-	PsCode    string `json:"ps_code"`
-	PsLib     string `json:"ps_lib"`
-	Risque    string `json:"risque"`
-	NomRegime string `json:"nom_regime"`
-	// RegimeNom : le même champ sous son nom actuel. La DREES l'a renommé
-	// (nom_regime -> regime_nom) entre le 16 et le 28 octobre 2026 sans rien
-	// annoncer ; décodé sous l'ancien nom seul, le régime de CHAQUE ligne devient
-	// vide, la clé de fusion s'effondre et 4 386 lignes entrent en collision.
-	RegimeNom string   `json:"regime_nom"`
-	SiNiveau  string   `json:"si_niveau"`
-	SiCode    string   `json:"si_code"`
-	SiNom     string   `json:"si_nom"`
-	Val       *float64 `json:"val"`
+	Annee    string   `json:"annee"`
+	PsNiveau string   `json:"ps_niveau"`
+	PsCode   string   `json:"ps_code"`
+	PsLib    string   `json:"ps_lib"`
+	Risque   string   `json:"risque"`
+	SiNiveau string   `json:"si_niveau"`
+	SiCode   string   `json:"si_code"`
+	SiNom    string   `json:"si_nom"`
+	Val      *float64 `json:"val"`
 }
 
 func IngestProtectionSociale(ctx context.Context, pool *pgxpool.Pool, arch *archive.Archive) error {
@@ -87,6 +88,7 @@ func IngestProtectionSociale(ctx context.Context, pool *pgxpool.Pool, arch *arch
 
 	rows := make([][]any, 0, len(records))
 	var skipped int
+	seen := make(map[[3]string]bool, len(records))
 	for _, l := range records {
 		year, err := strconv.Atoi(l.Annee)
 		if err != nil {
@@ -100,15 +102,13 @@ func IngestProtectionSociale(ctx context.Context, pool *pgxpool.Pool, arch *arch
 		if err != nil {
 			return fail(fmt.Errorf("DREES : si_niveau illisible %q", l.SiNiveau))
 		}
-		if l.NomRegime == "" {
-			l.NomRegime = l.RegimeNom
+		// One row per year, item and sector. A second one means the export has a
+		// breakdown again, which must not be loaded as if each part were a total.
+		key := [3]string{l.Annee, l.PsCode, l.SiCode}
+		if seen[key] {
+			return fail(fmt.Errorf("DREES: two rows for %s/%s/%s, the export schema has changed", l.Annee, l.PsCode, l.SiCode))
 		}
-		if l.NomRegime == "" {
-			// Un régime vide n'existe pas dans ce jeu : c'est un champ renommé ou
-			// retiré. Mieux vaut échouer ici, nommément, que laisser la fusion
-			// s'effondrer sur des doublons sans rapport apparent avec la cause.
-			return fail(fmt.Errorf("DREES : régime absent (ligne %s/%s/%s) — le schéma de l'export a changé", l.Annee, l.PsCode, l.SiCode))
-		}
+		seen[key] = true
 		if l.Val == nil {
 			// Rien n'est inventé : une valeur absente ne devient pas zéro, la
 			// ligne n'est simplement pas chargée, et le compte est affiché.
@@ -117,7 +117,7 @@ func IngestProtectionSociale(ctx context.Context, pool *pgxpool.Pool, arch *arch
 		}
 		rows = append(rows, []any{
 			year, psn, l.PsCode, l.PsLib, l.Risque,
-			sin, l.SiCode, l.SiNom, l.NomRegime, *l.Val,
+			sin, l.SiCode, l.SiNom, allSchemes, *l.Val,
 			"PROTECTION_SOCIALE", "NATIONALE", "EXECUTION", srcID, f.DocumentID,
 		})
 	}

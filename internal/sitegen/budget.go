@@ -311,9 +311,7 @@ type StatsSocial struct {
 	Series                    []PointYear
 	Curve                     template.HTML
 	SubRisks                  []RiskSocial
-	CountRegimes              int
 	ShareSocialSecurityStrict float64
-	Break                     int
 	Population                []PointYear
 	CurveWithPop              template.HTML
 	Donut                     template.HTML
@@ -334,8 +332,8 @@ func loadSocial(ctx context.Context, pool *pgxpool.Pool) (*StatsSocial, error) {
 	// sociale encore ingérée, avec une année NULL.
 	var yearN sql.NullInt64
 	err := pool.QueryRow(ctx, `
-		SELECT max(annee)::int, count(DISTINCT regime) FROM core.protection_sociale`).
-		Scan(&yearN, &st.CountRegimes)
+		SELECT max(annee)::int FROM core.protection_sociale`).
+		Scan(&yearN)
 	if err != nil {
 		return nil, err
 	}
@@ -373,11 +371,7 @@ func loadSocial(ctx context.Context, pool *pgxpool.Pool) (*StatsSocial, error) {
 	st.Donut = donutRisks(st.Risks, st.Total, mdEur(st.Total))
 
 	// La série longue vient de la vue derived.protection_sociale_total, somme
-	// des six risques : elle rejoint EXACTEMENT le total « tous régimes » à
-	// partir de 1981 (127,4 Md€) et le prolonge jusqu'en 1959. Avant 1981, le
-	// libellé du périmètre change dans la source — « tous secteurs
-	// institutionnels » au lieu de « total tous régimes » — et l'année de
-	// rupture est affichée sur la page plutôt que lissée.
+	// des six risques : elle rejoint EXACTEMENT le total et remonte à 1959.
 	srows, err := pool.Query(ctx, `
 		SELECT annee::int, sum(prestations_meur)*1e6 FROM derived.protection_sociale_total
 		GROUP BY annee ORDER BY annee`)
@@ -392,9 +386,6 @@ func loadSocial(ctx context.Context, pool *pgxpool.Pool) (*StatsSocial, error) {
 		st.Series = append(st.Series, p)
 	}
 	srows.Close()
-	_ = pool.QueryRow(ctx, `
-		SELECT min(annee) FROM core.protection_sociale
-		WHERE ps_niveau=0 AND si_code='S1' AND regime='Total tous régimes'`).Scan(&st.Break)
 	if len(st.Series) > 0 {
 		st.Start = st.Series[0].Year
 	}

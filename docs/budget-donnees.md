@@ -439,7 +439,7 @@ documenté en données ouvertes.
 
 | Source | Ce qu'elle donne | Couverture | Format / licence |
 | --- | --- | --- | --- |
-| **[DREES — Les comptes de la protection sociale](https://data.drees.solidarites-sante.gouv.fr/explore/dataset/305_les-comptes-de-la-protection-sociale)** | dépenses et recettes par **risque** et par **régime** | **15 654 lignes, séries depuis 1959**, maj 18 décembre 2025 | Opendatasoft, **Licence Ouverte v2.0** |
+| **[DREES — Les comptes de la protection sociale](https://data.drees.solidarites-sante.gouv.fr/explore/dataset/305_les-comptes-de-la-protection-sociale)** | dépenses et recettes par **risque** et par **secteur financeur** (le détail par **régime** a été retiré en décembre 2026) | **8 826 lignes, séries depuis 1959**, maj 17 décembre 2026 | Opendatasoft, **Licence Ouverte v2.0** |
 | **Rapports de la commission des comptes de la sécurité sociale (CCSS)** | comptes détaillés, deux fois par an (printemps, automne) | depuis 1979 | **PDF** |
 | **LACSS** (depuis 2023) | comptes du dernier exercice clos, approuvés par le Parlement | annuel | texte de loi |
 | **[URSSAF — encaissements annuels](https://open.urssaf.fr/explore/dataset/encaissements-annuels-des-urssaf)** | cotisations et contributions encaissées, par région | 525 lignes, **dernière maj 5 juillet 2023** | **ODbL** |
@@ -555,7 +555,7 @@ Chargé le 13 septembre 2026, les huit sources suivantes.
 | # | Source | État | Volume chargé |
 | --- | --- | --- | --- |
 | **1** | Eurostat `gov_10a_main`, dimension `sector` | **chargé** | 12 séries × 31 ans (1995 → 2025) : dépenses, recettes et solde pour S13, S1311, S1313, S1314 |
-| **2** | DREES, comptes de la protection sociale | **chargé** | 15 654 lignes, 66 millésimes (1959 → 2024) |
+| **2** | DREES, comptes de la protection sociale | **chargé** | 8 826 lignes, 1959 → 2025 ; plus de ventilation par régime depuis décembre 2026 |
 | **3** | `situations-mensuelles-budgetaires-series-longues` | **chargé** | 26 postes × 31 arrêtés = 806 lignes (janvier 2024 → juillet 2026) |
 | **4** | URSSAF, exonérations par mesure | **chargé** | 890 mesures, 22 millésimes (2004 → 2025) |
 | **5** | Soldes votés, LFI et LFSS | **liste semée, chiffres non chargés** | voir ci-dessous |
