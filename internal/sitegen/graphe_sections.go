@@ -113,9 +113,11 @@ func buildMunicipalitiesAndEPCI(ctx context.Context, e *environment, d pipeline.
 	}
 	// Dressing only (no page to write): the state kept by the target is enough,
 	// whatever the site published before.
-	if jsonExport.Sink != nil && jsonExport.SkipSecondary && dressingUpToDate {
-		fmt.Println("    communes : dressing objects up to date in the export target, nothing to write")
-		return nil
+	// The municipality pages and their dressing are then all up to date, but the
+	// intercommunality pages are main pages, written below whatever the target says.
+	dressingOnly := jsonExport.Sink != nil && jsonExport.SkipSecondary && dressingUpToDate
+	if dressingOnly {
+		fmt.Println("    communes : dressing objects up to date in the export target, nothing to write for the municipalities")
 	}
 	if municipalitiesUnchanged && dressingUpToDate && !jsonExport.SkipSecondary {
 		fmt.Println("    communes : données et gabarits inchangés, recopiées depuis le site précédent")
@@ -132,61 +134,63 @@ func buildMunicipalitiesAndEPCI(ctx context.Context, e *environment, d pipeline.
 		return nil
 	}
 
-	pagesCom, err := loadPagesMunicipalities(ctx, e.pool, places, id.WithProfile)
-	if err != nil {
-		return err
-	}
-	fmt.Printf("    pages communes chargées : %s écoulées\n", time.Since(e.start).Round(time.Second))
-	sponsors := dep[*SponsorshipsMayors](d, "parrainages-maires")
-	for code, pc := range pagesCom {
-		pc.Situation = background.forMunicipality(code, pc.Name)
-		if sponsors != nil {
-			pc.Sponsorships = sponsors.Mayor[code]
-		}
-	}
-	tcom := e.page("commune.gohtml")
-	if jsonExport.Sink != nil {
-		if err := ExportMunicipalityDressing(ctx, jsonExport.Sink, pagesCom); err != nil {
+	if !dressingOnly {
+		pagesCom, err := loadPagesMunicipalities(ctx, e.pool, places, id.WithProfile)
+		if err != nil {
 			return err
 		}
-		if dressingState.DataHash != "" {
-			body, _ := json.Marshal(dressingState)
-			if _, err := jsonExport.Sink.Put(ctx, exportStateKey(dressingNode), body); err != nil {
+		fmt.Printf("    pages communes chargées : %s écoulées\n", time.Since(e.start).Round(time.Second))
+		sponsors := dep[*SponsorshipsMayors](d, "parrainages-maires")
+		for code, pc := range pagesCom {
+			pc.Situation = background.forMunicipality(code, pc.Name)
+			if sponsors != nil {
+				pc.Sponsorships = sponsors.Mayor[code]
+			}
+		}
+		tcom := e.page("commune.gohtml")
+		if jsonExport.Sink != nil {
+			if err := ExportMunicipalityDressing(ctx, jsonExport.Sink, pagesCom); err != nil {
+				return err
+			}
+			if dressingState.DataHash != "" {
+				body, _ := json.Marshal(dressingState)
+				if _, err := jsonExport.Sink.Put(ctx, exportStateKey(dressingNode), body); err != nil {
+					return err
+				}
+			}
+			fmt.Println("    municipality dressing exported")
+		}
+		var refsCom map[string]string
+		if jsonExport.Active {
+			if refsCom, err = exportThinMunicipalities(e.out, pagesCom); err != nil {
 				return err
 			}
 		}
-		fmt.Println("    municipality dressing exported")
-	}
-	var refsCom map[string]string
-	if jsonExport.Active {
-		if refsCom, err = exportThinMunicipalities(e.out, pagesCom); err != nil {
+		g := new(errgroup.Group)
+		g.SetLimit(runtime.NumCPU())
+		for code, pc := range pagesCom {
+			code, pc := code, pc
+			if (len(jsonExport.SampleMunicipalities) > 0 && !jsonExport.SampleMunicipalities[code]) || jsonExport.SkipSecondary {
+				continue
+			}
+			g.Go(func() error {
+				lp := e.layout
+				lp.Title = pc.Name + " (" + pc.Dept.Code + ")"
+				lp.Description = pc.Name + " (" + pc.Dept.Name + ") : " + Count(pc.Population) + " habitants, conseil municipal, finances et sécurité — sourcés document par document."
+				ref, mince := refsCom[code]
+				return e.writeAlways(tcom, filepath.Join(e.out, "collectivites", "commune", code, "index.html"), struct {
+					Layout
+					C       *PageMunicipality
+					Thin    bool
+					DataSrc string
+				}{lp, pc, mince, lp.Root + ref})
+			})
+		}
+		if err := g.Wait(); err != nil {
 			return err
 		}
+		fmt.Printf("    pages communes écrites : %s écoulées\n", time.Since(e.start).Round(time.Second))
 	}
-	g := new(errgroup.Group)
-	g.SetLimit(runtime.NumCPU())
-	for code, pc := range pagesCom {
-		code, pc := code, pc
-		if (len(jsonExport.SampleMunicipalities) > 0 && !jsonExport.SampleMunicipalities[code]) || jsonExport.SkipSecondary {
-			continue
-		}
-		g.Go(func() error {
-			lp := e.layout
-			lp.Title = pc.Name + " (" + pc.Dept.Code + ")"
-			lp.Description = pc.Name + " (" + pc.Dept.Name + ") : " + Count(pc.Population) + " habitants, conseil municipal, finances et sécurité — sourcés document par document."
-			ref, mince := refsCom[code]
-			return e.writeAlways(tcom, filepath.Join(e.out, "collectivites", "commune", code, "index.html"), struct {
-				Layout
-				C       *PageMunicipality
-				Thin    bool
-				DataSrc string
-			}{lp, pc, mince, lp.Root + ref})
-		})
-	}
-	if err := g.Wait(); err != nil {
-		return err
-	}
-	fmt.Printf("    pages communes écrites : %s écoulées\n", time.Since(e.start).Round(time.Second))
 
 	pagesEPCI, err := loadPagesEPCI(ctx, e.pool, places, cb.Col, id.WithProfile)
 	if err != nil {

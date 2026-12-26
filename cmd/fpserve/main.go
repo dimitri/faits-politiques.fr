@@ -153,6 +153,8 @@ func serve(args []string) {
 	pool := fl.Int("pool", 8, "maximum database connections")
 	origin := fl.String("origin", "", "URL of the object store of the static site (proxy mode), e.g. http://s3:8333/fp-site")
 	jsonSrc := fl.String("json", "", "where the JSON objects are: object store URL (http://s3:8333/fp-data) or directory of an export")
+	root := fl.String("root", "", "URL prefix under which the site is mounted (staging under a path, e.g. /fp): "+
+		"links of the rendered pages carry it, and requests may carry it too")
 	secondary := fl.String("secondary", "auto", "mode of the secondary pages: "+
 		"auto (static file if it exists, else rendered from the JSON), static, proxy, s3ssr (rendered from the JSON), "+
 		"pgjson (rendered from the export.* views), s3 (roll call written by the browser), pg and pgthin (from the tables; ballots only)")
@@ -199,7 +201,8 @@ func serve(args []string) {
 			*layout = filepath.Join(dir, "layout.json")
 		}
 	}
-	lv, err := sitegen.NewLive(*tpl, *layout, filepath.Join(*dataDir, "seuils.csv"), "", pg)
+	*root = strings.TrimRight(*root, "/")
+	lv, err := sitegen.NewLive(*tpl, *layout, filepath.Join(*dataDir, "seuils.csv"), *root, pg)
 	if err != nil {
 		log.Fatal(err)
 	}
@@ -215,7 +218,21 @@ func serve(args []string) {
 	}
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) { s.primaryPage(w, r, s.primary, r.URL.Path) })
 	log.Printf("fpserve: %s, primary=%s secondary=%s static=%s", *listen, *primary, *secondary, *static)
-	log.Fatal((&http.Server{Addr: *listen, Handler: compress(mux), ReadHeaderTimeout: 5 * time.Second}).ListenAndServe())
+	var h http.Handler = mux
+	if *root != "" {
+		// A reverse proxy may forward the path as received, prefix included;
+		// paths without it (/healthz, a proxy that strips) are served as they are.
+		h = http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			if rest, ok := strings.CutPrefix(r.URL.Path, *root+"/"); ok {
+				r2 := r.Clone(r.Context())
+				r2.URL.Path = "/" + rest
+				r2.URL.RawPath = ""
+				r = r2
+			}
+			mux.ServeHTTP(w, r)
+		})
+	}
+	log.Fatal((&http.Server{Addr: *listen, Handler: compress(h), ReadHeaderTimeout: 5 * time.Second}).ListenAndServe())
 }
 
 func (s *server) stats(w http.ResponseWriter, r *http.Request) {

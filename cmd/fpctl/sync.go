@@ -56,6 +56,9 @@ func syncTo(ctx context.Context, defaultBucket, defaultRoot string, args []strin
 	fs := flag.NewFlagSet("sync", flag.ContinueOnError)
 	bucket := fs.String("bucket", "fp-"+defaultBucket, "bucket de destination")
 	root := fs.String("dir", defaultRoot, "répertoire local à envoyer")
+	// A page rebuilt with the same size but other content (a stylesheet hash
+	// has a fixed length) would otherwise stay stale in the bucket.
+	force := fs.Bool("force", false, "send every file again, even one already there at the same size")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
@@ -69,7 +72,7 @@ func syncTo(ctx context.Context, defaultBucket, defaultRoot string, args []strin
 	// résultat après — sans lui, une synchronisation de plusieurs milliers
 	// de fichiers reste muette jusqu'à la fin.
 	logs.Notice(fmt.Sprintf("syncing %s to object store bucket %s", *root, *bucket))
-	n, bytes, err := objectstore.SyncDir(ctx, c, *bucket, *root)
+	n, bytes, err := objectstore.SyncDir(ctx, c, *bucket, *root, *force)
 	if err != nil {
 		return err
 	}

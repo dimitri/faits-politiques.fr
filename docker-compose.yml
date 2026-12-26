@@ -168,6 +168,43 @@ services:
       - "${FP_SERVE_SITE:-./site}:/site:ro"
       - "${FP_EXPORT:-./export}:/export:ro"
 
+  # Staging under /fp (docs.<domain>/fp, served by the "docs" reverse proxy of
+  # the development machine, which forwards every /fp/ request here). The
+  # production topology in miniature: main pages relayed from the fp-site-staging
+  # bucket, secondary pages rendered from the fp-data JSON objects, no database.
+  # Profile "staging": make staging builds, uploads and starts it. Bound to
+  # 127.0.0.1 only: the proxy is the sole door, with its password.
+  fpserve-staging:
+    profiles: ["staging"]
+    build:
+      context: .
+      dockerfile: docker/fpserve.Dockerfile
+    image: faits-politiques/fpserve:dev
+    container_name: fp_serve_staging
+    network_mode: host
+    depends_on:
+      s3:
+        condition: service_healthy
+    command:
+      - serve
+      - -listen=127.0.0.1:8147
+      - -root=/fp
+      - -static=/site
+      - -layout=/export/layout.json
+      - -templates=/app/web/templates
+      - -data=/app/data
+      - -primary=proxy
+      - -origin=http://localhost:9092/fp-site-staging
+      - -json=http://localhost:9092/fp-data
+      - -secondary=s3ssr
+      - -cache-mb=256
+      - -cache-pages-mb=128
+    volumes:
+      # Only 404.html is read from the site directory; layout.json (the
+      # stylesheet and script names of the build) from the export directory.
+      - "${FP_STAGING_SITE:-./site}:/site:ro"
+      - "${FP_STAGING_EXPORT:-./export}:/export:ro"
+
 volumes:
   fp_pgdata_debian:
   fp_minio_data:

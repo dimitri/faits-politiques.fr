@@ -90,8 +90,9 @@ func EnsureBucket(ctx context.Context, c *minio.Client, bucket string) error {
 // même taille : l'archive est immuable et adressée par empreinte
 // (internal/archive), un fichier qui n'a pas changé de taille n'a pas
 // changé — cette hypothèse serait fausse pour un contenu muable, mais rien
-// de ce que ce paquet synchronise ne l'est.
-func SyncDir(ctx context.Context, c *minio.Client, bucket, localRoot string) (sent int, bytes int64, err error) {
+// de ce que ce paquet synchronise ne l'est. Sauf les pages d'un site
+// reconstruit : force=true renvoie tout, sans comparer les tailles.
+func SyncDir(ctx context.Context, c *minio.Client, bucket, localRoot string, force bool) (sent int, bytes int64, err error) {
 	if err := EnsureBucket(ctx, c, bucket); err != nil {
 		return 0, 0, err
 	}
@@ -156,7 +157,7 @@ func SyncDir(ctx context.Context, c *minio.Client, bucket, localRoot string) (se
 	for _, f := range fichiers {
 		f := f
 		g.Go(func() error {
-			ok, err := envoyer(gctx, f, false)
+			ok, err := envoyer(gctx, f, force)
 			if ok {
 				nSent.Add(1)
 				nBytes.Add(f.size)
