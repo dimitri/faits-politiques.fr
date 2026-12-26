@@ -1,0 +1,36 @@
+{{define "content"}}
+{{$o := .O}}
+<p class="fil"><a href="{{.Root}}/">Accueil</a> › <a href="{{.Root}}/societe/">Sociétés</a> › <span>{{$o.Name}}</span></p>
+<span class="sur">Mandats politiques et fonctions dans des sociétés</span>
+<h1>{{$o.Name}}</h1>
+<p class="lede">Le registre national des entreprises (INPI) attribue à ce nom des fonctions dans des sociétés citées sur ce site. Un élu porte le même nom et le même premier prénom, et il est né le même mois.</p>
+<p><strong>Ce rapprochement est automatique&nbsp;: il n'a pas été vérifié pièce par pièce.</strong> Deux personnes différentes peuvent réunir ces trois éléments.</p>
+
+<h2>Mandats de l'élu rapproché</h2>
+<p>{{if $o.ElectedURL}}<a href="{{$o.ElectedURL}}">{{$o.ElectedName}}</a>{{else}}{{$o.ElectedName}}{{end}}</p>
+<div class="scroll"><table>
+<thead><tr><th>Mandat</th><th>Commune ou circonscription</th><th>Période</th></tr></thead>
+<tbody>{{range $o.Mandates}}<tr>
+  <td>{{.Label}}</td>
+  <td class="small">{{if .Place}}{{.Place}}{{else}}—{{end}}</td>
+  <td class="small">{{.Period}}</td>
+</tr>{{end}}</tbody></table></div>
+
+<h2>Fonctions dans des sociétés</h2>
+<div class="scroll"><table>
+<thead><tr><th>Société</th><th>Fonction</th></tr></thead>
+<tbody>{{range $o.Offices}}<tr>
+  <td><a href="{{.URL}}">{{.Name}}</a></td>
+  <td class="small">{{.Role}}</td>
+</tr>{{end}}</tbody></table></div>
+{{if $o.OtherCompanies}}<p>Le registre attribue aussi à ce nom des fonctions dans {{$o.OtherCompanies}} autre{{if gt $o.OtherCompanies 1}}s{{end}} société{{if gt $o.OtherCompanies 1}}s{{end}}, non citée{{if gt $o.OtherCompanies 1}}s{{end}} sur ce site.</p>{{end}}
+
+<h2>Ce que cette page ne dit pas</h2>
+<ul>
+<li>Elle n'établit pas que l'élu et la personne inscrite au registre sont la même&nbsp;: elle signale une concordance de nom, de premier prénom et de mois de naissance.</li>
+<li>Exercer une fonction dans une société n'établit rien d'autre que cette fonction&nbsp;: ni conflit d'intérêts, ni manquement.</li>
+<li>Seules les fonctions en cours au dernier chargement du registre apparaissent, et elles ne disent pas depuis quand elles sont exercées&nbsp;; les commissaires aux comptes ne sont pas repris.</li>
+<li>Seuls les dirigeants rapprochés d'un mandat politique ont une page.</li>
+{{if $o.Contact}}<li>Pour demander une correction ou le retrait de cette page&nbsp;: <a href="mailto:{{$o.Contact}}">{{$o.Contact}}</a>.</li>{{end}}
+</ul>
+{{end}}

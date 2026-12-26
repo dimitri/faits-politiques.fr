@@ -1260,6 +1260,7 @@ var sectionNodes = map[string][]string{
 	"export-municipalities": {"export-municipalities"},
 	"export-companies":      {"export-companies"},
 	"export-shareholders":   {"export-shareholders"},
+	"export-officers":       {"export-officers"},
 }
 
 // Sections lists every section name a caller may request (cmd/fpctl builds

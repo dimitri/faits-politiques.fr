@@ -35,6 +35,8 @@ type Live struct {
 	tplMunicipality *template.Template
 	tplCompany      *template.Template
 	tplShareholder  *template.Template
+	tplOfficer      *template.Template
+	tplSearch       *template.Template
 	layout          Layout
 	thresholds      map[string]Threshold
 	peopleCache     atomic.Pointer[loadedPeople]
@@ -93,7 +95,15 @@ func NewLive(tplDir, layoutPath, thresholdsPath, root string, pool *pgxpool.Pool
 	if err != nil {
 		return nil, err
 	}
-	return &Live{pool: pool, tpl: t, tplMunicipality: tc, tplCompany: tco, tplShareholder: tsh, layout: l, thresholds: th}, nil
+	tof, err := page("officer.gohtml")
+	if err != nil {
+		return nil, err
+	}
+	tse, err := page("company-search.gohtml")
+	if err != nil {
+		return nil, err
+	}
+	return &Live{pool: pool, tpl: t, tplMunicipality: tc, tplCompany: tco, tplShareholder: tsh, tplOfficer: tof, tplSearch: tse, layout: l, thresholds: th}, nil
 }
 
 // ErrUnknownBallot means there is no ballot with that identifier.

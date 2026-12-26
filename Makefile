@@ -120,18 +120,25 @@ build-secondary:          ## step 3, static option: write the secondary pages in
 
 # --- Staging under /fp ----------------------------------------------------------
 # The site built with the /fp prefix, its main pages in the bucket
-# fp-site-staging and its JSON objects in fp-data, served by the fpserve-staging
-# container (docker-compose.yml, profile "staging"). The "docs" reverse proxy of
+# fp-site-staging and its JSON objects in $(STAGING_DIR)/export, served by the
+# fpserve-staging container (docker-compose.yml, profile "staging"). The "docs" reverse proxy of
 # the development machine forwards /fp/ to 127.0.0.1:8147.
 # DATABASE_URL must point at the development database (the host cluster, port 5433).
 STAGING_DIR ?= $(HOME)/dev/temp/fp-staging
 STAGING_ENV  = FP_S3_ENDPOINT=localhost:9092 FP_STAGING_SITE=$(STAGING_DIR)/site FP_STAGING_EXPORT=$(STAGING_DIR)/export
-staging: fpctl     ## build with root /fp, upload to the S3 buckets, (re)start fpserve-staging
+staging: fpctl     ## build with root /fp, export the JSON, upload the pages, (re)start fpserve-staging
 	mkdir -p $(STAGING_DIR)/export
-	$(STAGING_ENV) ./bin/fpctl build site -root /fp -skip-secondary-pages -export-bucket fp-data -out $(STAGING_DIR)/site
+	$(STAGING_ENV) ./bin/fpctl build site -root /fp -skip-secondary-pages -export-dir $(STAGING_DIR)/export -out $(STAGING_DIR)/site
 	$(STAGING_ENV) ./bin/fpctl sync site -force -dir $(STAGING_DIR)/site -bucket fp-site-staging
-	curl -fsS http://localhost:9092/fp-data/layout.json -o $(STAGING_DIR)/export/layout.json
 	$(STAGING_ENV) docker compose --profile staging up -d --build --force-recreate fpserve-staging
+
+# --- Production -----------------------------------------------------------------
+# The server of faits-politiques.fr (docs/production-fpserve.md). To run after
+# every publication of the static pages: it reads layout.json, hence the name of
+# the stylesheet, at start-up.
+PROD_DIR ?= $(HOME)/prod/faits-politiques
+production-server:        ## (re)start the production fpserve container
+	FP_PROD_EXPORT=$(PROD_DIR)/export docker compose --profile production up -d --build --force-recreate fpserve-production
 
 verify: fpctl           ## contrôles de cohérence des données chargées
 	./bin/fpctl verify data

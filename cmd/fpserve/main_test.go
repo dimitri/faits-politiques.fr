@@ -115,3 +115,55 @@ func TestSecondaryAuto(t *testing.T) {
 		}
 	}
 }
+
+func TestCompanySearchAndOfficers(t *testing.T) {
+	root := t.TempDir()
+	static, data := filepath.Join(root, "site"), filepath.Join(root, "data")
+	write := func(p, c string) {
+		p = filepath.Join(root, p)
+		if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(p, []byte(c), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write("site/sujets/index.html", "STATIC")
+	write("site/404.html", "MISSING")
+	write("layout.json", `{"CSS":"style.x.css","JS":"site.x.js","CanonicalBase":"https://example.test"}`)
+	write("data/search/companies.json", `[["378901946","WORLDLINE"]]`)
+	write("data/officer/7.json", `{"id":7,"name":"Camille Exemple","offices":[{"siren":"378901946","name":"WORLDLINE","role":"65"}]}`)
+
+	lv, err := sitegen.NewLive("../../web/templates", filepath.Join(root, "layout.json"), "", "", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := &server{static: static, dataURL: data, secondary: "auto", live: lv, dataTTL: time.Minute, root: "/fp",
+		src: timed{sitegen.DirSource{Root: data}}, pages: newLRU(0), cache: newLRU(0)}
+	get := func(p string) *httptest.ResponseRecorder {
+		w := httptest.NewRecorder()
+		r := httptest.NewRequest("GET", p, nil)
+		s.secondaryRoute(w, r, "auto", r.URL.Path)
+		return w
+	}
+	if w := get("/dirigeant/7/"); w.Code != 200 || !strings.Contains(w.Body.String(), "Camille Exemple") ||
+		!strings.Contains(w.Header().Get("X-Robots-Tag"), "noindex") || !strings.Contains(w.Body.String(), `content="noindex`) {
+		t.Errorf("officer page: %d %q", w.Code, w.Header().Get("X-Robots-Tag"))
+	}
+	if w := get("/societe/?q=world"); w.Code != 200 || !strings.Contains(w.Body.String(), "/societe/378901946/") {
+		t.Errorf("search: %d", w.Code)
+	}
+	if w := get("/societe/?q=378+901+946"); w.Code != 303 || w.Header().Get("Location") != "/fp/societe/378901946/" {
+		t.Errorf("search by SIREN: %d %q", w.Code, w.Header().Get("Location"))
+	}
+	if w := get("/dirigeant/7"); w.Code != 308 || w.Header().Get("Location") != "/fp/dirigeant/7/" {
+		t.Errorf("missing slash: %d %q", w.Code, w.Header().Get("Location"))
+	}
+	w := httptest.NewRecorder()
+	if !s.addSlash(w, httptest.NewRequest("GET", "/sujets?x=1", nil)) || w.Header().Get("Location") != "/fp/sujets/?x=1" {
+		t.Errorf("directory: %d %q", w.Code, w.Header().Get("Location"))
+	}
+	if s.addSlash(httptest.NewRecorder(), httptest.NewRequest("GET", "/nothing", nil)) {
+		t.Error("no redirect for a path that is not a directory")
+	}
+}

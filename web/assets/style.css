@@ -2237,3 +2237,10 @@ ul.vg-limites{padding-left:1.1rem;display:grid;gap:.6rem;max-width:46rem}
   outline:2px solid var(--accent);outline-offset:2px}
 .onglets-vsa details{margin-top:.7rem;font-size:.84rem}
 .onglets-vsa details summary{cursor:pointer;color:var(--accent)}
+
+/* Search of the company pages (/societe/). */
+.chercher-societe{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:1.2rem 0}
+.chercher-societe input{flex:1 1 16rem;max-width:28rem;font:inherit;padding:.55rem .75rem;
+  color:var(--encre);background:var(--carte);border:1px solid var(--filet);border-radius:8px}
+.chercher-societe button{font:inherit;padding:.55rem 1rem;cursor:pointer;
+  color:var(--papier);background:var(--accent);border:1px solid var(--accent);border-radius:8px}

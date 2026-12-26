@@ -412,6 +412,61 @@ var Catalogue = []Definition{
 	 GROUP BY ct.tier, d.indicator_code`,
 	},
 	{
+		// The companies with a page (db/migrations/0219_company_pages.sql).
+		Nom:       "company_cited",
+		OutsideCI: true,
+		Tables: []string{"core.entreprise_comptes", "core.aide_nominative", "core.representant_interet",
+			"core.marche_public_cible", "core.marche_numerique", "core.filiale_groupe_etranger",
+			"core.public_contract", "core.entreprise", "ref.unite_legale", "inpi.entreprise"},
+		SQL: `  WITH cited AS (
+    SELECT siren FROM core.entreprise_comptes
+    UNION SELECT siren FROM core.aide_nominative WHERE siren ~ '^[0-9]{9}$'
+    UNION SELECT siren FROM core.representant_interet WHERE siren ~ '^[0-9]{9}$'
+    UNION SELECT siren FROM core.marche_public_cible WHERE siren ~ '^[0-9]{9}$'
+    UNION SELECT siren FROM core.marche_numerique WHERE siren ~ '^[0-9]{9}$'
+    UNION SELECT siren FROM core.filiale_groupe_etranger
+    UNION SELECT left(titulaire_siret, 9) FROM core.public_contract WHERE titulaire_siret ~ '^[0-9]{14}$'
+    UNION SELECT siren FROM core.entreprise)
+  SELECT c.siren
+    FROM cited c
+    LEFT JOIN ref.unite_legale u ON u.siren = c.siren
+    LEFT JOIN inpi.entreprise i ON i.siren = c.siren
+   WHERE (u.siren IS NOT NULL OR (i.siren IS NOT NULL AND i.forme_juridique <> '1000'))
+     AND coalesce(u.denomination, '') NOT LIKE '%[ND]%'
+     AND coalesce(i.denomination, '') NOT LIKE '%[ND]%'`,
+	},
+	{
+		// The people with an officer page (db/migrations/0219_company_pages.sql).
+		Nom:       "officer_scope",
+		OutsideCI: true,
+		Tables: []string{"mv.company_cited", "inpi.mandat_social", "inpi.personne", "inpi.page_opposition",
+			"inpi.lien_elu", "core.person", "core.mandate"},
+		SQL: `  WITH officer AS (
+    SELECT DISTINCT p.id, p.nom, p.prenom, p.nom_usage
+      FROM mv.company_cited c
+      JOIN inpi.mandat_social m ON m.siren = c.siren
+      JOIN inpi.personne p ON p.id = m.personne_id
+     WHERE m.actif IS DISTINCT FROM false
+       AND m.role_code NOT IN ('71', '72')
+       AND p.mois_naissance <> ''
+       AND p.libelle NOT LIKE '%[ND]%'
+       AND NOT EXISTS (SELECT 1 FROM inpi.page_opposition o
+                        WHERE (o.nom, o.prenom, o.mois_naissance) = (p.nom, p.prenom, p.mois_naissance))),
+  -- Two elected officials for one officer: no page, we cannot tell which.
+  link AS (
+    SELECT personne_id, min(person_id) AS person_id
+      FROM inpi.lien_elu GROUP BY personne_id HAVING count(*) = 1)
+  SELECT o.id AS personne_id, e.id AS person_id
+    FROM officer o
+    JOIN link l ON l.personne_id = o.id
+    JOIN core.person e ON e.id = l.person_id AND e.death_date IS NULL
+   WHERE EXISTS (SELECT 1 FROM core.mandate m
+                  WHERE m.person_id = e.id
+                    AND m.mandate_type IN ('DEPUTE', 'SENATEUR', 'MINISTRE', 'DEPUTE_EUROPEEN', 'PRESIDENT_REPUBLIQUE'))
+      OR greatest((SELECT count(*) FROM inpi.personne h WHERE h.nom = o.nom AND h.prenom = o.prenom),
+                  (SELECT count(*) FROM inpi.personne h WHERE h.nom = nullif(o.nom_usage, '') AND h.prenom = o.prenom)) <= 3`,
+	},
+	{
 		Nom:    "commune_delinquance_dernier",
 		Tables: []string{"core.commune_delinquance"},
 		SQL: `SELECT DISTINCT ON (commune_code, indicateur_code)

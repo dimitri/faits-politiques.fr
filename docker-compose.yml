@@ -171,7 +171,8 @@ services:
   # Staging under /fp (docs.<domain>/fp, served by the "docs" reverse proxy of
   # the development machine, which forwards every /fp/ request here). The
   # production topology in miniature: main pages relayed from the fp-site-staging
-  # bucket, secondary pages rendered from the fp-data JSON objects, no database.
+  # bucket, secondary pages rendered from the JSON objects of the export
+  # directory, no database.
   # Profile "staging": make staging builds, uploads and starts it. Bound to
   # 127.0.0.1 only: the proxy is the sole door, with its password.
   fpserve-staging:
@@ -182,6 +183,8 @@ services:
     image: faits-politiques/fpserve:dev
     container_name: fp_serve_staging
     network_mode: host
+    environment:
+      FP_CONTACT: ${FP_CONTACT:-}
     depends_on:
       s3:
         condition: service_healthy
@@ -195,7 +198,7 @@ services:
       - -data=/app/data
       - -primary=proxy
       - -origin=http://localhost:9092/fp-site-staging
-      - -json=http://localhost:9092/fp-data
+      - -json=/export
       - -secondary=s3ssr
       - -cache-mb=256
       - -cache-pages-mb=128
@@ -204,6 +207,39 @@ services:
       # stylesheet and script names of the build) from the export directory.
       - "${FP_STAGING_SITE:-./site}:/site:ro"
       - "${FP_STAGING_EXPORT:-./export}:/export:ro"
+
+  # Production (docs/production-fpserve.md): Caddy terminates TLS for the domain
+  # and forwards every request here. Static pages from the published directory,
+  # company, officer and shareholder pages rendered from the JSON objects of the
+  # export directory. No database. Its own image tag: rebuilding staging must not
+  # change what production runs.
+  fpserve-production:
+    profiles: ["production"]
+    build:
+      context: .
+      dockerfile: docker/fpserve.Dockerfile
+    image: faits-politiques/fpserve:production
+    container_name: fp_serve_production
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      # Address shown on the officer pages to object to them.
+      FP_CONTACT: ${FP_CONTACT:-}
+    command:
+      - serve
+      - -listen=127.0.0.1:8148
+      - -static=/site
+      - -layout=/export/layout.json
+      - -templates=/app/web/templates
+      - -data=/app/data
+      - -primary=static
+      - -json=/export
+      - -secondary=auto
+      - -cache-mb=256
+      - -cache-pages-mb=128
+    volumes:
+      - "/var/www/faits-politiques.fr:/site:ro"
+      - "${FP_PROD_EXPORT:-./export}:/export:ro"
 
 volumes:
   fp_pgdata_debian:

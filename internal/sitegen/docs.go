@@ -120,6 +120,9 @@ func GroupDocsByFamily(docs []*Doc) []GroupDocs {
 var outsideSite = map[string]string{
 	"decisions": "journal des arbitrages — retiré du site le temps d'en revoir la forme",
 	"README":    "index du répertoire docs/, sans objet hors du dépôt",
+
+	"plan-deploiement-production": "document de travail : procédure de mise à jour du serveur",
+	"production-fpserve":          "document de travail : exploitation du serveur de production",
 }
 
 func loadDocs(dir string) ([]*Doc, error) {

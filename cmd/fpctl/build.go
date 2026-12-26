@@ -154,8 +154,8 @@ var buildGroups = []struct {
 	{"gouvernance", "qui décide, les groupes votent ensemble, présidentielle 2027, gouvernement, collectivités, circonscriptions, argent public",
 		[]string{"qui-decide", "votes-groupes", "election2027", "gouvernement", "collectivites", "circonscriptions", "argent-public"}},
 	{"fiches", "fiches personnes, candidats, organisations, référentiels, groupes parlementaires", []string{"fiches"}},
-	{"export", "writes the JSON objects of the pages rendered on the fly (ballots, municipalities, companies, shareholders) to the target given by -export-bucket or -export-dir",
-		[]string{"export-ballots", "export-municipalities", "export-companies", "export-shareholders"}},
+	{"export", "writes the JSON objects of the pages rendered on the fly (ballots, municipalities, companies, shareholders, officers) to the target given by -export-bucket or -export-dir",
+		[]string{"export-ballots", "export-municipalities", "export-companies", "export-shareholders", "export-officers"}},
 	{"dossiers", "accueil, index des sujets de campagne, documents de méthode, index de recherche (pas chaque sujet — voir « fpctl build topic »)",
 		[]string{"accueil", "sujets", "comprendre", "recherche"}},
 }
@@ -187,6 +187,7 @@ var ingestPrerequisites = map[string][]string{
 	"export-municipalities": {"normalize", "communes", "associations"},
 	"export-companies":      {"entreprises", "shareholdings"},
 	"export-shareholders":   {"shareholdings"},
+	"export-officers":       {"entreprises"},
 }
 
 // buildSection ingère les préalables de name (déclarés dans
