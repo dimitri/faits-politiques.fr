@@ -655,6 +655,18 @@ func inBrief(ctx context.Context, pool *pgxpool.Pool, s *Topic, acc *DataHome, c
 		query(`SELECT annee, ratio_demographique::float8 FROM core.cotisants_retraites_ratio ORDER BY annee DESC LIMIT 1`, "cotisants par retraité", "Insee, tous régimes", func(v float64) string { return Decimal(v, 2) })
 	case "sante":
 		cofog("GF07")
+	case "temps-travail":
+		last := func(series string) string {
+			return `SELECT year, value::float8 FROM core.working_time WHERE series='` + series + `' AND geo_code='FR' ORDER BY year DESC LIMIT 1`
+		}
+		oneDecimal := func(v float64) string { return Decimal(v, 1) + "\u00a0h" }
+		query(last("weekly_hours_usual_full_time"), "semaine habituelle d'un salarié à temps complet", "Eurostat", oneDecimal)
+		query(last("weekly_hours_usual_part_time"), "semaine habituelle d'un salarié à temps partiel", "Eurostat", oneDecimal)
+		query(`SELECT h.year, h.value::float8/p.value::float8 FROM core.working_time h
+			JOIN core.working_time p ON p.series='population_thousand' AND p.geo_code=h.geo_code AND p.year=h.year
+			WHERE h.series='hours_worked_thousand' AND h.geo_code='FR' ORDER BY h.year DESC LIMIT 1`,
+			"heures travaillées par habitant : un rapport, pas une durée de travail", "Eurostat",
+			func(v float64) string { return Count(int(v+0.5)) + "\u00a0h" })
 	case "chomage":
 		macro("chomage.taux", "taux de chômage", "Eurostat, au sens du BIT", pct)
 		macro("chomeurs.nombre", "chômeurs", "Eurostat", func(v float64) string {

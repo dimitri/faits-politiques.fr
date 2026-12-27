@@ -344,6 +344,9 @@ func buildTopicsData(ctx context.Context, e *environment, deps pipeline.Results)
 					`supérieur à 10&nbsp;%. L'axe part de zéro.`+
 					`</figcaption></figure>`))
 		}
+		for name, figures := range dep[map[string]template.HTML](deps, "temps-travail") {
+			d.Body = template.HTML(strings.ReplaceAll(string(d.Body), "<!-- schema:"+name+" -->", string(figures)))
+		}
 		if schemaRatePoverty != "" && strings.Contains(string(d.Body), "<!-- schema:taux-pauvrete-serie -->") {
 			d.Body = template.HTML(strings.ReplaceAll(string(d.Body), "<!-- schema:taux-pauvrete-serie -->",
 				`<figure class="schema"><div class="carte-pleine">`+string(schemaRatePoverty)+`</div>`+

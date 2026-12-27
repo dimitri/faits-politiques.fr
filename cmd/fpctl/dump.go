@@ -10,6 +10,7 @@ import (
 	"strings"
 
 	"github.com/faits-politiques/faits-politiques/internal/matview"
+	"github.com/faits-politiques/faits-politiques/internal/migrate"
 	"github.com/faits-politiques/faits-politiques/internal/objectstore"
 	"github.com/faits-politiques/faits-politiques/internal/sitegen"
 	"github.com/faits-politiques/faits-politiques/internal/store"
@@ -19,13 +20,13 @@ import (
 	"github.com/spf13/cobra"
 )
 
-// commandDump : fpctl dump ci, fpctl dump restore. Le périmètre CI —
-// internal/matview.Perimetre(), le schéma mv plus les TablesDirectes —
-// exporté vers un fichier pg_dump -Fc puis restauré dans une base vide, pour
-// valider fpctl build site sans les ~10 Go de core/ref/geo/raw ni les
-// connecteurs d'ingestion qui les remplissent (voir docs/ci-pipeline.md).
+// commandDump: fpctl dump ci, restore and check. The CI perimeter —
+// internal/matview.Perimetre(), schema mv plus TablesDirectes — is exported to
+// a pg_dump -Fc file, then restored over the migrated schema of a branch, so
+// that fpctl build site runs without the ~10 GB of core/ref/geo/raw nor the
+// ingestion connectors (see docs/ci-pipeline.md).
 func commandDump() *cobra.Command {
-	cmd := &cobra.Command{Use: "dump", Short: "Exporte ou restaure le périmètre CI (schéma mv + TablesDirectes)"}
+	cmd := &cobra.Command{Use: "dump", Short: "Export, restore and check the CI perimeter (schema mv + TablesDirectes)"}
 	cmd.AddCommand(
 		&cobra.Command{
 			Use:   "ci [options]",
@@ -58,22 +59,35 @@ func commandDump() *cobra.Command {
 		},
 		&cobra.Command{
 			Use:   "restore [options]",
-			Short: "Restaure un export CI dans la base ciblée par DATABASE_URL",
-			Long: "Restaure le schéma jetable de fpctl dump ci puis remet chaque table à\n" +
-				"sa place réelle (core.mandate, mv.person_actif...) — la base cible\n" +
-				"n'a besoin d'aucun schéma core/ref/mv préexistant, seulement d'être\n" +
-				"vide et joignable. Pensé pour une base CI fraîche, mais tout aussi\n" +
-				"utile pour rejouer localement la méthode qui referme le périmètre :\n" +
-				"restaurer, lancer fpctl build site, ajouter à internal/matview ce\n" +
-				"qu'une erreur de relation manquante désigne, recommencer.\n\n" +
-				"-download récupère d'abord le fichier depuis l'object storage\n" +
-				"(-bucket/-key) avant de le restaurer.",
+			Short: "Migrate an empty database, then load a CI export into it",
+			Long: "Applies the migrations of this checkout to the database named by\n" +
+				"DATABASE_URL, then loads the file made by « fpctl dump ci » into it:\n" +
+				"each relation the file carries replaces the migrated one. A table or\n" +
+				"a column added since the export stays empty, so a branch that adds\n" +
+				"one still builds.\n\n" +
+				"The database must be empty: relations are dropped and replaced.\n\n" +
+				"-download first fetches the file from object storage (-bucket/-key).",
 			DisableFlagParsing: true,
 			RunE: func(cmd *cobra.Command, args []string) error {
 				if isHelpRequested(args) {
 					return showManual("fpctl-dump")
 				}
 				return runInternal(cmd.Context(), runRestoreCI(cmd.Context(), args))
+			},
+		},
+		&cobra.Command{
+			Use:   "check",
+			Short: "Fail if the last site build read a table outside the CI perimeter",
+			Long: "Compares what the last « fpctl build site » really read\n" +
+				"(core.sitegen_table_usage) with internal/matview.Perimetre(). A table\n" +
+				"outside the perimeter is empty after « fpctl dump restore »: without\n" +
+				"this check the page would build, with nothing in it.",
+			DisableFlagParsing: true,
+			RunE: func(cmd *cobra.Command, args []string) error {
+				if isHelpRequested(args) {
+					return showManual("fpctl-dump")
+				}
+				return runInternal(cmd.Context(), runCheckCI(cmd.Context()))
 			},
 		},
 	)
@@ -172,6 +186,11 @@ func verifyCIPerimeter(ctx context.Context, pool *pgxpool.Pool) error {
 	}
 	missing := map[string][]string{}
 	for node, tables := range byNode {
+		// The JSON export nodes read the export views for fpserve: they are
+		// not part of the site build and need nothing from the CI perimeter.
+		if sitegen.IsExportNode(node) {
+			continue
+		}
 		for _, t := range tables {
 			if strings.HasPrefix(t, "mv.") {
 				continue // le schéma mv entier fait déjà partie du périmètre.
@@ -200,6 +219,28 @@ func verifyCIPerimeter(ctx context.Context, pool *pgxpool.Pool) error {
 			"d'internal/matview.TablesDirectes (ajoutez-les, ou une matvue si la table est "+
 			"trop grosse pour le périmètre CI — voir le commentaire de TablesDirectes) :\n%s",
 		len(missing), strings.Join(lines, "\n"))
+}
+
+// runCheckCI is verifyCIPerimeter as a command of its own, run by CI after the
+// site build. No recorded read means nothing was checked: that is an error.
+func runCheckCI(ctx context.Context) error {
+	pool, err := store.Open(ctx)
+	if err != nil {
+		return err
+	}
+	defer pool.Close()
+	byNode, err := sitegen.TablesPublished(ctx, pool)
+	if err != nil {
+		return fmt.Errorf("reading core.sitegen_table_usage: %w", err)
+	}
+	if len(byNode) == 0 {
+		return fmt.Errorf("no table read is recorded: run fpctl build site first")
+	}
+	if err := verifyCIPerimeter(ctx, pool); err != nil {
+		return err
+	}
+	fmt.Printf("CI perimeter covers the tables read by %d build steps\n", len(byNode))
+	return nil
 }
 
 // uploadDumpFile envoie chemin sous bucket/cle — internal/objectstore ne
@@ -247,6 +288,7 @@ func runRestoreCI(ctx context.Context, args []string) error {
 	download := fs.Bool("download", false, "récupère d'abord le fichier depuis l'object storage (-bucket/-key)")
 	bucket := fs.String("bucket", ciBucket, "bucket source (avec -download)")
 	key := fs.String("key", ciKey, "clé source dans le bucket (avec -download)")
+	migrations := fs.String("migrations", "db/migrations", "migrations directory")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
@@ -262,6 +304,22 @@ func runRestoreCI(ctx context.Context, args []string) error {
 		fmt.Printf("%s/%s → %s\n", *bucket, *key, *inFile)
 	}
 
+	pool, err := store.Open(ctx)
+	if err != nil {
+		return err
+	}
+	defer pool.Close()
+	var migrated bool
+	if err := pool.QueryRow(ctx, `SELECT to_regclass('schema_migrations') IS NOT NULL`).Scan(&migrated); err != nil {
+		return err
+	}
+	if migrated {
+		return fmt.Errorf("dump restore needs an empty database: this one is already migrated, and the restore drops relations")
+	}
+	if err := migrate.Up(ctx, pool, *migrations); err != nil {
+		return err
+	}
+
 	if err := (toolrun.Cmd{
 		Name: "pg_restore",
 		Args: []string{"-d", store.DSN(), "--clean", "--if-exists", "--no-owner", *inFile},
@@ -270,11 +328,6 @@ func runRestoreCI(ctx context.Context, args []string) error {
 		return err
 	}
 
-	pool, err := store.Open(ctx)
-	if err != nil {
-		return err
-	}
-	defer pool.Close()
 	if err := matview.RestoreExported(ctx, pool); err != nil {
 		return err
 	}

@@ -67,7 +67,7 @@ func IngestActors(ctx context.Context, pool *pgxpool.Pool, arch *archive.Archive
 			case "PAGE":
 				t, ok := pages[a.URL]
 				if !ok {
-					f, err := arch.FetchUsable(ctx, srcID, runID, a.URL, ".html", archive.NonEmptyFile)
+					f, err := arch.FetchUsable(ctx, srcID, runID, a.URL, ".html", archive.IsPage)
 					if err != nil {
 						return nil, fmt.Errorf("%s : %w", a.Name, err)
 					}

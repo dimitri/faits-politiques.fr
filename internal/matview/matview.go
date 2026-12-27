@@ -532,6 +532,7 @@ var TablesDirectes = []TableDirecte{
 	{"core.legislature", "lu par scrutins.go (electionSelect) pour le numéro de législature affiché sur chaque scrutin — 5 lignes"},
 	{"core.macro_value", "lu par serie_code dans onze fichiers, jamais agrégé — 1 988 lignes"},
 	{"ref.macro_serie", "table de libellés pour macro_value — 61 lignes"},
+	{"core.working_time", "yearly series read as they are by the working-time dossier, a few thousand rows"},
 	{"core.organization", "table de référence (nom, slug, type) largement réutilisée, sans agrégation dominante — 5 650 lignes"},
 	// core.mandate/core.person : le sous-ensemble « national » (députés,
 	// sénateurs, ministres...) est réductible et sert de base à mv.

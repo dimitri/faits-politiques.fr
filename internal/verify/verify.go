@@ -1028,6 +1028,16 @@ var checks = []check{
 		sources: []string{"socle"},
 	},
 	{
+		name:    "weekly hours cover France over at least ten years",
+		query:   `SELECT count(*) FROM core.working_time WHERE series = 'weekly_hours_usual_full_time' AND geo_code = 'FR'`,
+		min:     10,
+		sources: []string{"working-time"},
+	},
+	{
+		name:  "weekly hours stay plausible",
+		query: `SELECT count(*) FROM core.working_time WHERE series LIKE 'weekly_hours_%' AND value NOT BETWEEN 5 AND 70`,
+	},
+	{
 		// Un taux de risque de pauvreté est un pourcentage de population :
 		// hors de cette fourchette, une colonne a été mal lue.
 		name:  "le taux de pauvreté européen reste une proportion plausible",
