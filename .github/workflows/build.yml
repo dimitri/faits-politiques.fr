@@ -375,11 +375,20 @@ jobs:
             exit 1
           fi
 
+      # Applies every migration of this branch to the empty database, then loads
+      # what main published: a table or a column the branch adds is there,
+      # empty, instead of breaking the build.
       - name: Restaurer le périmètre CI dans Postgres
         run: ./bin/fpctl dump restore -fichier ci.dump
 
       - name: Génération du site
         run: ./bin/fpctl build site
+
+      # The restore creates the whole schema of this branch, so a table that is
+      # read but not exported is empty here instead of missing: this step is
+      # what catches it.
+      - name: Vérifier le périmètre CI
+        run: ./bin/fpctl dump check
 
       - name: Taille produite
         run: |

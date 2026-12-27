@@ -3,18 +3,20 @@ title: FPCTL-DUMP
 section: 1
 header: Manuel fpctl
 footer: faits-politiques.fr
-date: 2026-09-21
+date: 2026-12-27
 ---
 
 # NOM
 
-fpctl-dump - exporte ou restaure le périmètre CI (schéma mv + TablesDirectes)
+fpctl-dump - exporte, restaure ou contrôle le périmètre CI (schéma mv + TablesDirectes)
 
 # SYNOPSIS
 
 **fpctl dump ci** [**-out** *fichier*] [**-upload**] [**-bucket** *nom*] [**-key** *clé*]
 
-**fpctl dump restore** [**-fichier** *fichier*] [**-download**] [**-bucket** *nom*] [**-key** *clé*]
+**fpctl dump restore** [**-fichier** *fichier*] [**-migrations** *répertoire*] [**-download**] [**-bucket** *nom*] [**-key** *clé*]
+
+**fpctl dump check**
 
 # DESCRIPTION
 
@@ -50,13 +52,28 @@ lancer **fpctl dump ci** hors de la séquence **fpctl ingest default** (qui
 actualise déjà les matvues en dernière étape) capturerait silencieusement le
 contenu d'un cycle d'ingestion antérieur, jamais signalé comme périmé.
 
-**fpctl dump restore** restaure ce fichier dans la base ciblée par
-**DATABASE_URL** (**pg_restore --clean --if-exists --no-owner**), puis
-remet chaque table à sa place réelle (**core.mandate**, **mv.
-person_actif**...) — la base cible n'a besoin d'aucun schéma préexistant,
-seulement d'être vide et joignable. **fpctl build site** ne fait ensuite
-aucune différence entre une vraie matvue et cette table ordinaire : ni
-REFRESH ni écriture n'ont lieu pendant une construction.
+**fpctl dump restore** part d'une base **vide** et joignable
+(**DATABASE_URL**). Il applique d'abord toutes les migrations de la copie de
+travail, puis charge le fichier (**pg_restore --clean --if-exists
+--no-owner**) : chaque relation qu'il contient remplace celle que les
+migrations ont créée (**core.mandate**, **mv.person_actif**...), avec ses
+colonnes et ses types. **fpctl build site** ne fait ensuite aucune
+différence entre une vraie matvue et cette table ordinaire : ni REFRESH ni
+écriture n'ont lieu pendant une construction.
+
+Le fichier vient de **main**. Une table ou une colonne qu'une branche ajoute
+n'y est pas : elle existe, vide (la colonne prend sa valeur par défaut), et
+le site se construit quand même. Avant cela, la base restaurée ne contenait
+que le fichier, et toute PR ajoutant une table échouait en CI jusqu'à sa
+fusion.
+
+La commande refuse une base déjà migrée : elle supprime et remplace des
+relations.
+
+**fpctl dump check** se lance après **fpctl build site** et échoue si une
+page a lu une table hors périmètre. Sur une base restaurée, cette table
+existe mais reste vide : la page se construirait sans rien afficher, et seul
+ce contrôle le signale.
 
 **-upload**/**-download** parlent à un object storage compatible S3 par les
 mêmes variables d'environnement que **fpctl sync** (voir
@@ -81,14 +98,9 @@ lacune signalée ainsi :
 2. **fpctl build site** une fois pour réécrire **core.sitegen_table_usage**
    avec la page corrigée, puis **fpctl dump ci** de nouveau.
 
-Si **core.sitegen_table_usage** n'existe pas encore (migration pas encore
-appliquée) ou si aucune construction n'a encore tourné depuis, ce contrôle
-ne s'applique pas — repli sur la méthode manuelle d'avant ce contrôle :
-
-1. **fpctl dump ci** puis **fpctl dump restore** dans une base de test.
-2. **DATABASE_URL=... fpctl build site** contre cette base : une relation
-   manquante y échoue explicitement, avec son nom.
-3. Ajouter cette relation à **internal/matview**, recommencer depuis 1.
+**fpctl dump check** fait la même comparaison, sans exporter. Les étapes
+d'export JSON (**export-officers**...) sont ignorées : elles lisent les vues
+**export.\*** pour **fpserve**, pas pour la construction du site.
 
 # OPTIONS
 
@@ -100,6 +112,9 @@ ne s'applique pas — repli sur la méthode manuelle d'avant ce contrôle :
 
 **-fichier** *fichier*
 :   (dump restore) Fichier à restaurer. Défaut : **ci.dump**.
+
+**-migrations** *répertoire*
+:   (dump restore) Répertoire des migrations. Défaut : **db/migrations**.
 
 **-download**
 :   (dump restore) Récupère d'abord le fichier depuis l'object storage
