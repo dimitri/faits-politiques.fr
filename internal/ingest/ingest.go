@@ -609,6 +609,9 @@ var runAllSupplement = []string{
 	"macro-eurostat", "macro-rsa", "macro-prestations-solidarite", "macro-recettes-fiscales",
 	"macro-chomage-insee", "macro-minima-sociaux", "macro-age-retraite", "macro-demandeurs-emploi",
 	"macro-prime-activite", "macro-taux-remplacement", "macro-cotisants-retraites", "macro",
+	// Two small API calls (Eurostat, OECD) and no dependency: the figures of
+	// the working-time dossier.
+	"working-time",
 	// La chaîne communes-* d'abord (son propre ordre, déclaré dans
 	// Source.Dependances), puis l'alias "communes" qui la ferme — ajouter
 	// ne résout PAS les dépendances transitivement (contrairement à
